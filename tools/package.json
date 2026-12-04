@@ -1,0 +1,13 @@
+{
+  "name": "webgrab-ci",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CI 网站源码提取器（Playwright + 原生 BFS）",
+  "scripts": {
+    "extract": "node extract.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

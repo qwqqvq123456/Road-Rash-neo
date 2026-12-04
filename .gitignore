@@ -16,3 +16,4 @@ local.properties
 # 编译出来的安装包不进源码仓库
 *.apk
 *.aab
+node_modules/
