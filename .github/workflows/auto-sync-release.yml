@@ -125,7 +125,7 @@ jobs:
         run: |
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk \
-             "dist/暴力摩托-自动构建-$(date +%Y%m%d).apk"
+             "dist/RoadRash-neo-$(date +%Y%m%d)-r${{ github.run_number }}.apk"
 
       - name: 上传 APK 构件
         uses: actions/upload-artifact@v4
