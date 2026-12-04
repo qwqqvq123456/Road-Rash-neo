@@ -1,0 +1,166 @@
+{
+  "id": "city-flagger",
+  "startMarshal": true,
+  "frameTicks": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+  ],
+  "nycFrames": [
+    {
+      "file": "nyc-starter/city.webp",
+      "canvasWidth": 30.203619909502265,
+      "canvasHeight": 76.01809954751131,
+      "anchorX": 19.343891402714934,
+      "anchorY": 76.01809954751131,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.10286458333333333,
+        0.0322265625,
+        0.21875,
+        0.4697265625
+      ]
+    },
+    {
+      "file": "nyc-starter/city.webp",
+      "canvasWidth": 55.14705882352941,
+      "canvasHeight": 79.75113122171946,
+      "anchorX": 39.87556561085973,
+      "anchorY": 79.75113122171946,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.3600260416666667,
+        0.0107421875,
+        0.5716145833333334,
+        0.4697265625
+      ]
+    },
+    {
+      "file": "nyc-starter/city.webp",
+      "canvasWidth": 50.2262443438914,
+      "canvasHeight": 62.10407239819005,
+      "anchorX": 34.61538461538462,
+      "anchorY": 62.10407239819005,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.703125,
+        0.1123046875,
+        0.8958333333333334,
+        0.4697265625
+      ]
+    },
+    {
+      "file": "nyc-starter/city.webp",
+      "canvasWidth": 40.89366515837104,
+      "canvasHeight": 63.800904977375566,
+      "anchorX": 13.914027149321267,
+      "anchorY": 63.800904977375566,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.11588541666666667,
+        0.6015625,
+        0.2727864583333333,
+        0.96875
+      ]
+    },
+    {
+      "file": "nyc-starter/city.webp",
+      "canvasWidth": 37.839366515837106,
+      "canvasHeight": 71.43665158371041,
+      "anchorX": 14.423076923076923,
+      "anchorY": 71.43665158371041,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.4420572916666667,
+        0.5576171875,
+        0.5872395833333334,
+        0.96875
+      ]
+    },
+    {
+      "file": "nyc-starter/city.webp",
+      "canvasWidth": 35.63348416289593,
+      "canvasHeight": 80.09049773755656,
+      "anchorX": 16.798642533936654,
+      "anchorY": 80.09049773755656,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.763671875,
+        0.5078125,
+        0.900390625,
+        0.96875
+      ]
+    }
+  ],
+  "fallFrames": [
+    {
+      "file": "nyc-starter/fall179.webp",
+      "canvasWidth": 57.33,
+      "canvasHeight": 66.99,
+      "anchorX": 21.2121,
+      "anchorY": 66.99,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.0030241935483870967,
+        0.0036496350364963502,
+        0.23387096774193547,
+        0.32968369829683697
+      ]
+    },
+    {
+      "file": "nyc-starter/fall179.webp",
+      "canvasWidth": 54.35941176470588,
+      "canvasHeight": 47.74,
+      "anchorX": 21.200170588235295,
+      "anchorY": 47.74,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.2399193548387097,
+        0.0036496350364963502,
+        0.5131048387096774,
+        0.29318734793187345
+      ]
+    },
+    {
+      "file": "nyc-starter/fall179.webp",
+      "canvasWidth": 75.46,
+      "canvasHeight": 31.86902912621359,
+      "anchorX": 21.883399999999998,
+      "anchorY": 31.86902912621359,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.5191532258064516,
+        0.0036496350364963502,
+        0.8014112903225806,
+        0.14720194647201945
+      ]
+    },
+    {
+      "file": "nyc-starter/fall179.webp",
+      "canvasWidth": 36.96,
+      "canvasHeight": 55.44,
+      "anchorX": 14.4144,
+      "anchorY": 55.44,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.8074596774193549,
+        0.0036496350364963502,
+        0.9879032258064516,
+        0.32968369829683697
+      ]
+    }
+  ]
+}

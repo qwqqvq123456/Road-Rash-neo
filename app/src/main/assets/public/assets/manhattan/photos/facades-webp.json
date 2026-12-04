@@ -1,0 +1,2952 @@
+[
+  {
+    "id": "times-tower-glass",
+    "file": "photos/times-square-46th-2019.jpg",
+    "referenceSize": [
+      900,
+      675
+    ],
+    "corners": [
+      [
+        420,
+        47
+      ],
+      [
+        475,
+        44
+      ],
+      [
+        482,
+        126
+      ],
+      [
+        423,
+        132
+      ]
+    ],
+    "textureSize": [
+      256,
+      384
+    ]
+  },
+  {
+    "id": "marriott-screen",
+    "file": "photos/times-square-46th-2019.jpg",
+    "referenceSize": [
+      900,
+      675
+    ],
+    "corners": [
+      [
+        598,
+        221
+      ],
+      [
+        897,
+        3
+      ],
+      [
+        897,
+        114
+      ],
+      [
+        598,
+        301
+      ]
+    ],
+    "textureSize": [
+      768,
+      320
+    ]
+  },
+  {
+    "id": "woolworth-stone",
+    "file": "photos/woolworth-broadway-2022.jpg",
+    "referenceSize": [
+      900,
+      600
+    ],
+    "corners": [
+      [
+        155,
+        12
+      ],
+      [
+        746,
+        12
+      ],
+      [
+        746,
+        590
+      ],
+      [
+        155,
+        590
+      ]
+    ],
+    "textureSize": [
+      768,
+      768
+    ]
+  },
+  {
+    "id": "1540-broadway-screen",
+    "file": "photos/times-square-46th-2019.jpg",
+    "referenceSize": [
+      900,
+      675
+    ],
+    "corners": [
+      [
+        135,
+        248
+      ],
+      [
+        228,
+        274
+      ],
+      [
+        225,
+        378
+      ],
+      [
+        116,
+        352
+      ]
+    ],
+    "textureSize": [
+      384,
+      384
+    ]
+  },
+  {
+    "id": "1540-shopfront",
+    "file": "photos/times-square-46th-2019.jpg",
+    "referenceSize": [
+      900,
+      675
+    ],
+    "corners": [
+      [
+        7,
+        370
+      ],
+      [
+        126,
+        408
+      ],
+      [
+        108,
+        493
+      ],
+      [
+        5,
+        491
+      ]
+    ],
+    "textureSize": [
+      384,
+      192
+    ]
+  },
+  {
+    "id": "1540-glass",
+    "file": "photos/store1540b.jpg",
+    "referenceSize": [
+      480,
+      360
+    ],
+    "corners": [
+      [
+        177,
+        45
+      ],
+      [
+        267,
+        58
+      ],
+      [
+        283,
+        270
+      ],
+      [
+        172,
+        277
+      ]
+    ],
+    "textureSize": [
+      384,
+      512
+    ]
+  },
+  {
+    "id": "3-times-reuters",
+    "file": "photos/three.jpeg",
+    "referenceSize": [
+      480,
+      480
+    ],
+    "corners": [
+      [
+        184,
+        216
+      ],
+      [
+        331,
+        197
+      ],
+      [
+        337,
+        395
+      ],
+      [
+        183,
+        418
+      ]
+    ],
+    "textureSize": [
+      256,
+      384
+    ]
+  },
+  {
+    "id": "4-times-hm",
+    "file": "photos/four.jpg",
+    "referenceSize": [
+      268,
+      480
+    ],
+    "corners": [
+      [
+        93,
+        195
+      ],
+      [
+        148,
+        184
+      ],
+      [
+        168,
+        307
+      ],
+      [
+        76,
+        303
+      ]
+    ],
+    "textureSize": [
+      256,
+      300
+    ]
+  },
+  {
+    "id": "4-times-glass",
+    "file": "photos/four.jpg",
+    "referenceSize": [
+      268,
+      480
+    ],
+    "corners": [
+      [
+        94,
+        273
+      ],
+      [
+        155,
+        255
+      ],
+      [
+        162,
+        430
+      ],
+      [
+        92,
+        450
+      ]
+    ],
+    "textureSize": [
+      256,
+      384
+    ]
+  },
+  {
+    "id": "astor-plaza-tower",
+    "file": "photos/astor.jpg",
+    "referenceSize": [
+      480,
+      360
+    ],
+    "corners": [
+      [
+        110,
+        77
+      ],
+      [
+        214,
+        98
+      ],
+      [
+        245,
+        354
+      ],
+      [
+        106,
+        353
+      ]
+    ],
+    "textureSize": [
+      320,
+      560
+    ]
+  },
+  {
+    "id": "astor-plaza-podium",
+    "file": "photos/astor2.jpg",
+    "referenceSize": [
+      480,
+      320
+    ],
+    "corners": [
+      [
+        277,
+        50
+      ],
+      [
+        352,
+        62
+      ],
+      [
+        389,
+        188
+      ],
+      [
+        281,
+        174
+      ]
+    ],
+    "textureSize": [
+      320,
+      256
+    ]
+  },
+  {
+    "id": "flatiron-broadway",
+    "file": "photos/flatiron2.webp",
+    "referenceSize": [
+      365,
+      480
+    ],
+    "corners": [
+      [
+        179,
+        54
+      ],
+      [
+        302,
+        243
+      ],
+      [
+        315,
+        466
+      ],
+      [
+        181,
+        473
+      ]
+    ],
+    "textureSize": [
+      384,
+      640
+    ]
+  },
+  {
+    "id": "flatiron-bullnose",
+    "file": "photos/flatiron2.webp",
+    "referenceSize": [
+      365,
+      480
+    ],
+    "corners": [
+      [
+        146,
+        42
+      ],
+      [
+        171,
+        42
+      ],
+      [
+        175,
+        471
+      ],
+      [
+        142,
+        472
+      ]
+    ],
+    "textureSize": [
+      128,
+      512
+    ]
+  },
+  {
+    "id": "flatiron-south",
+    "file": "photos/flatiron.jpg",
+    "referenceSize": [
+      343,
+      480
+    ],
+    "corners": [
+      [
+        152,
+        53
+      ],
+      [
+        252,
+        80
+      ],
+      [
+        185,
+        416
+      ],
+      [
+        129,
+        417
+      ]
+    ],
+    "textureSize": [
+      320,
+      560
+    ]
+  },
+  {
+    "id": "macys-broadway",
+    "file": "photos/macys.jpg",
+    "referenceSize": [
+      480,
+      320
+    ],
+    "corners": [
+      [
+        243,
+        35
+      ],
+      [
+        350,
+        107
+      ],
+      [
+        362,
+        240
+      ],
+      [
+        244,
+        240
+      ]
+    ],
+    "textureSize": [
+      384,
+      384
+    ]
+  },
+  {
+    "id": "macys-34th",
+    "file": "photos/macys.jpg",
+    "referenceSize": [
+      480,
+      320
+    ],
+    "corners": [
+      [
+        67,
+        145
+      ],
+      [
+        163,
+        68
+      ],
+      [
+        158,
+        241
+      ],
+      [
+        54,
+        255
+      ]
+    ],
+    "textureSize": [
+      512,
+      320
+    ]
+  },
+  {
+    "id": "decker-union",
+    "file": "photos/decker.jpg",
+    "referenceSize": [
+      393,
+      480
+    ],
+    "corners": [
+      [
+        67,
+        13
+      ],
+      [
+        327,
+        107
+      ],
+      [
+        346,
+        384
+      ],
+      [
+        62,
+        440
+      ]
+    ],
+    "textureSize": [
+      384,
+      512
+    ]
+  },
+  {
+    "id": "empire-shaft",
+    "file": "photos/empire.jpg",
+    "referenceSize": [
+      319,
+      480
+    ],
+    "corners": [
+      [
+        168,
+        161
+      ],
+      [
+        194,
+        154
+      ],
+      [
+        191,
+        363
+      ],
+      [
+        165,
+        353
+      ]
+    ],
+    "textureSize": [
+      128,
+      512
+    ]
+  },
+  {
+    "id": "marriott-46th",
+    "file": "photos/marriott23.jpeg",
+    "referenceSize": [
+      360,
+      480
+    ],
+    "corners": [
+      [
+        13,
+        305
+      ],
+      [
+        233,
+        191
+      ],
+      [
+        245,
+        417
+      ],
+      [
+        10,
+        443
+      ]
+    ],
+    "textureSize": [
+      448,
+      320
+    ]
+  },
+  {
+    "id": "3-times-7th-entry",
+    "file": "photos/reutersdoor.jpg",
+    "referenceSize": [
+      360,
+      480
+    ],
+    "corners": [
+      [
+        105,
+        228
+      ],
+      [
+        239,
+        187
+      ],
+      [
+        246,
+        408
+      ],
+      [
+        107,
+        431
+      ]
+    ],
+    "textureSize": [
+      320,
+      320
+    ]
+  },
+  {
+    "id": "paramount-broadway",
+    "file": "photos/paramount.jpg",
+    "referenceSize": [
+      480,
+      320
+    ],
+    "corners": [
+      [
+        25,
+        43
+      ],
+      [
+        444,
+        38
+      ],
+      [
+        443,
+        291
+      ],
+      [
+        25,
+        296
+      ]
+    ],
+    "textureSize": [
+      768,
+      448
+    ]
+  },
+  {
+    "id": "knickerbocker-broadway",
+    "file": "photos/knicker2024.jpg",
+    "referenceSize": [
+      480,
+      216
+    ],
+    "corners": [
+      [
+        50,
+        20
+      ],
+      [
+        416,
+        114
+      ],
+      [
+        397,
+        211
+      ],
+      [
+        17,
+        127
+      ]
+    ],
+    "textureSize": [
+      640,
+      256
+    ]
+  },
+  {
+    "id": "knickerbocker-42nd",
+    "file": "photos/knickerbocker.jpg",
+    "referenceSize": [
+      405,
+      480
+    ],
+    "corners": [
+      [
+        228,
+        56
+      ],
+      [
+        367,
+        128
+      ],
+      [
+        397,
+        356
+      ],
+      [
+        213,
+        356
+      ]
+    ],
+    "textureSize": [
+      512,
+      512
+    ]
+  },
+  {
+    "id": "tkts-47th",
+    "file": "photos/tkts-47th.jpg",
+    "referenceSize": [
+      480,
+      270
+    ],
+    "corners": [
+      [
+        115,
+        114
+      ],
+      [
+        386,
+        118
+      ],
+      [
+        372,
+        180
+      ],
+      [
+        122,
+        175
+      ]
+    ],
+    "textureSize": [
+      512,
+      128
+    ]
+  },
+  {
+    "id": "disney-1540",
+    "file": "photos/times-disney.jpg",
+    "referenceSize": [
+      650,
+      433
+    ],
+    "corners": [
+      [
+        204,
+        6
+      ],
+      [
+        423,
+        153
+      ],
+      [
+        423,
+        255
+      ],
+      [
+        202,
+        277
+      ]
+    ],
+    "textureSize": [
+      512,
+      196
+    ]
+  },
+  {
+    "id": "1540-broadway-upper",
+    "file": "photos/times-square-46th-2019.jpg",
+    "referenceSize": [
+      900,
+      675
+    ],
+    "corners": [
+      [
+        5,
+        20
+      ],
+      [
+        143,
+        96
+      ],
+      [
+        143,
+        229
+      ],
+      [
+        5,
+        160
+      ]
+    ],
+    "textureSize": [
+      384,
+      384
+    ]
+  },
+  {
+    "id": "marriott-broadway-glazing",
+    "file": "photos/times-square-46th-2019.jpg",
+    "referenceSize": [
+      900,
+      675
+    ],
+    "corners": [
+      [
+        589,
+        399
+      ],
+      [
+        657,
+        376
+      ],
+      [
+        665,
+        445
+      ],
+      [
+        591,
+        463
+      ]
+    ],
+    "textureSize": [
+      384,
+      192
+    ]
+  },
+  {
+    "id": "marriott-lower-screen",
+    "file": "photos/times-square-46th-2019.jpg",
+    "referenceSize": [
+      900,
+      675
+    ],
+    "corners": [
+      [
+        599,
+        312
+      ],
+      [
+        895,
+        112
+      ],
+      [
+        897,
+        273
+      ],
+      [
+        599,
+        407
+      ]
+    ],
+    "textureSize": [
+      768,
+      288
+    ]
+  },
+  {
+    "id": "ae-broadway",
+    "file": "photos/times-ae.jpg",
+    "referenceSize": [
+      650,
+      433
+    ],
+    "corners": [
+      [
+        270,
+        111
+      ],
+      [
+        568,
+        43
+      ],
+      [
+        568,
+        277
+      ],
+      [
+        270,
+        214
+      ]
+    ],
+    "textureSize": [
+      512,
+      224
+    ]
+  },
+  {
+    "id": "ae-broadway-led",
+    "file": "photos/times-ae.jpg",
+    "referenceSize": [
+      650,
+      433
+    ],
+    "corners": [
+      [
+        128,
+        6
+      ],
+      [
+        401,
+        6
+      ],
+      [
+        401,
+        57
+      ],
+      [
+        128,
+        115
+      ]
+    ],
+    "textureSize": [
+      448,
+      224
+    ]
+  },
+  {
+    "id": "1530-mcd-glass",
+    "file": "photos/times-mcd.jpg",
+    "referenceSize": [
+      650,
+      502
+    ],
+    "corners": [
+      [
+        219,
+        104
+      ],
+      [
+        532,
+        30
+      ],
+      [
+        534,
+        438
+      ],
+      [
+        219,
+        451
+      ]
+    ],
+    "textureSize": [
+      448,
+      448
+    ]
+  },
+  {
+    "id": "1530-mcd-led",
+    "file": "photos/times-gap.jpg",
+    "referenceSize": [
+      650,
+      433
+    ],
+    "corners": [
+      [
+        118,
+        96
+      ],
+      [
+        272,
+        40
+      ],
+      [
+        270,
+        202
+      ],
+      [
+        109,
+        235
+      ]
+    ],
+    "textureSize": [
+      448,
+      448
+    ]
+  },
+  {
+    "id": "1530-old-navy",
+    "file": "photos/times-gap.jpg",
+    "referenceSize": [
+      650,
+      433
+    ],
+    "corners": [
+      [
+        197,
+        224
+      ],
+      [
+        309,
+        197
+      ],
+      [
+        310,
+        321
+      ],
+      [
+        196,
+        321
+      ]
+    ],
+    "textureSize": [
+      384,
+      320
+    ]
+  },
+  {
+    "id": "1530-gap",
+    "file": "photos/times-gap.jpg",
+    "referenceSize": [
+      650,
+      433
+    ],
+    "corners": [
+      [
+        322,
+        199
+      ],
+      [
+        486,
+        195
+      ],
+      [
+        487,
+        307
+      ],
+      [
+        319,
+        309
+      ]
+    ],
+    "textureSize": [
+      512,
+      256
+    ]
+  },
+  {
+    "id": "1530-old-navy-screen",
+    "file": "photos/times-gap.jpg",
+    "referenceSize": [
+      650,
+      433
+    ],
+    "corners": [
+      [
+        277,
+        125
+      ],
+      [
+        363,
+        97
+      ],
+      [
+        364,
+        180
+      ],
+      [
+        276,
+        203
+      ]
+    ],
+    "textureSize": [
+      384,
+      288
+    ]
+  },
+  {
+    "id": "1530-gap-screen",
+    "file": "photos/times-gap.jpg",
+    "referenceSize": [
+      650,
+      433
+    ],
+    "corners": [
+      [
+        373,
+        41
+      ],
+      [
+        451,
+        45
+      ],
+      [
+        458,
+        183
+      ],
+      [
+        372,
+        185
+      ]
+    ],
+    "textureSize": [
+      384,
+      384
+    ]
+  },
+  {
+    "id": "1530-gap-side",
+    "file": "photos/times-gap.jpg",
+    "referenceSize": [
+      650,
+      433
+    ],
+    "corners": [
+      [
+        489,
+        196
+      ],
+      [
+        548,
+        233
+      ],
+      [
+        555,
+        308
+      ],
+      [
+        492,
+        308
+      ]
+    ],
+    "textureSize": [
+      256,
+      256
+    ]
+  },
+  {
+    "id": "1500-studio-glazing",
+    "file": "photos/times-studios.jpg",
+    "referenceSize": [
+      650,
+      487
+    ],
+    "corners": [
+      [
+        77,
+        221
+      ],
+      [
+        522,
+        230
+      ],
+      [
+        549,
+        348
+      ],
+      [
+        51,
+        331
+      ]
+    ],
+    "textureSize": [
+      512,
+      256
+    ]
+  },
+  {
+    "id": "1500-studio-led",
+    "file": "photos/times-studios.jpg",
+    "referenceSize": [
+      650,
+      487
+    ],
+    "corners": [
+      [
+        179,
+        55
+      ],
+      [
+        468,
+        44
+      ],
+      [
+        468,
+        183
+      ],
+      [
+        166,
+        186
+      ]
+    ],
+    "textureSize": [
+      512,
+      256
+    ]
+  },
+  {
+    "id": "minskoff-lion-king",
+    "file": "photos/times-minskoff.jpg",
+    "referenceSize": [
+      650,
+      365
+    ],
+    "corners": [
+      [
+        82,
+        59
+      ],
+      [
+        551,
+        57
+      ],
+      [
+        550,
+        228
+      ],
+      [
+        82,
+        229
+      ]
+    ],
+    "textureSize": [
+      768,
+      320
+    ]
+  },
+  {
+    "id": "hard-rock-marquee",
+    "file": "photos/times-hardrock.jpg",
+    "referenceSize": [
+      650,
+      433
+    ],
+    "corners": [
+      [
+        122,
+        37
+      ],
+      [
+        569,
+        49
+      ],
+      [
+        585,
+        231
+      ],
+      [
+        113,
+        229
+      ]
+    ],
+    "textureSize": [
+      640,
+      256
+    ]
+  },
+  {
+    "id": "recruiting-front",
+    "file": "photos/times-forces.jpg",
+    "referenceSize": [
+      650,
+      366
+    ],
+    "corners": [
+      [
+        95,
+        102
+      ],
+      [
+        320,
+        36
+      ],
+      [
+        323,
+        319
+      ],
+      [
+        94,
+        319
+      ]
+    ],
+    "textureSize": [
+      384,
+      384
+    ]
+  },
+  {
+    "id": "recruiting-flag",
+    "file": "photos/times-forces.jpg",
+    "referenceSize": [
+      650,
+      366
+    ],
+    "corners": [
+      [
+        349,
+        69
+      ],
+      [
+        576,
+        150
+      ],
+      [
+        577,
+        327
+      ],
+      [
+        350,
+        351
+      ]
+    ],
+    "textureSize": [
+      448,
+      288
+    ]
+  },
+  {
+    "id": "recruiting-metal",
+    "file": "photos/times-forces.jpg",
+    "referenceSize": [
+      650,
+      366
+    ],
+    "corners": [
+      [
+        104,
+        260
+      ],
+      [
+        281,
+        248
+      ],
+      [
+        282,
+        304
+      ],
+      [
+        105,
+        312
+      ]
+    ],
+    "textureSize": [
+      320,
+      144
+    ]
+  },
+  {
+    "id": "nypd-43rd",
+    "file": "photos/times-police.jpg",
+    "referenceSize": [
+      650,
+      487
+    ],
+    "corners": [
+      [
+        232,
+        265
+      ],
+      [
+        366,
+        275
+      ],
+      [
+        360,
+        389
+      ],
+      [
+        235,
+        391
+      ]
+    ],
+    "textureSize": [
+      384,
+      288
+    ]
+  },
+  {
+    "id": "5-times-glass",
+    "file": "photos/times-five.jpg",
+    "referenceSize": [
+      487,
+      650
+    ],
+    "corners": [
+      [
+        306,
+        52
+      ],
+      [
+        335,
+        90
+      ],
+      [
+        343,
+        558
+      ],
+      [
+        254,
+        556
+      ]
+    ],
+    "textureSize": [
+      256,
+      768
+    ]
+  },
+  {
+    "id": "new-amsterdam-marquee",
+    "file": "photos/times-aladdin.jpg",
+    "referenceSize": [
+      650,
+      487
+    ],
+    "corners": [
+      [
+        361,
+        322
+      ],
+      [
+        487,
+        319
+      ],
+      [
+        487,
+        399
+      ],
+      [
+        355,
+        400
+      ]
+    ],
+    "textureSize": [
+      384,
+      192
+    ]
+  },
+  {
+    "id": "new-amsterdam-blade",
+    "file": "photos/times-aladdin.jpg",
+    "referenceSize": [
+      650,
+      487
+    ],
+    "corners": [
+      [
+        395,
+        32
+      ],
+      [
+        444,
+        24
+      ],
+      [
+        457,
+        315
+      ],
+      [
+        392,
+        315
+      ]
+    ],
+    "textureSize": [
+      128,
+      448
+    ]
+  },
+  {
+    "id": "1500-office-west",
+    "file": "photos/times-1500-tower.jpg",
+    "referenceSize": [
+      320,
+      480
+    ],
+    "corners": [
+      [
+        93,
+        96
+      ],
+      [
+        194,
+        45
+      ],
+      [
+        197,
+        326
+      ],
+      [
+        48,
+        345
+      ]
+    ],
+    "textureSize": [
+      448,
+      896
+    ]
+  },
+  {
+    "id": "1500-office-north",
+    "file": "photos/times-1500-tower.jpg",
+    "referenceSize": [
+      320,
+      480
+    ],
+    "corners": [
+      [
+        208,
+        43
+      ],
+      [
+        246,
+        88
+      ],
+      [
+        282,
+        321
+      ],
+      [
+        210,
+        334
+      ]
+    ],
+    "textureSize": [
+      256,
+      896
+    ]
+  },
+  {
+    "id": "1500-starbucks",
+    "file": "photos/times-1500-south.jpg",
+    "referenceSize": [
+      480,
+      320
+    ],
+    "corners": [
+      [
+        144,
+        278
+      ],
+      [
+        241,
+        271
+      ],
+      [
+        238,
+        317
+      ],
+      [
+        141,
+        317
+      ]
+    ],
+    "textureSize": [
+      320,
+      128
+    ]
+  },
+  {
+    "id": "1500-south-led",
+    "file": "photos/times-1500-south.jpg",
+    "referenceSize": [
+      480,
+      320
+    ],
+    "corners": [
+      [
+        128,
+        114
+      ],
+      [
+        415,
+        44
+      ],
+      [
+        466,
+        229
+      ],
+      [
+        106,
+        271
+      ]
+    ],
+    "textureSize": [
+      512,
+      288
+    ]
+  },
+  {
+    "id": "7-times-seventh-glass",
+    "file": "photos/times-seven-west.jpg",
+    "referenceSize": [
+      529,
+      560
+    ],
+    "corners": [
+      [
+        306,
+        53
+      ],
+      [
+        426,
+        195
+      ],
+      [
+        515,
+        501
+      ],
+      [
+        298,
+        455
+      ]
+    ],
+    "textureSize": [
+      448,
+      896
+    ]
+  },
+  {
+    "id": "7-times-broadway-glass",
+    "file": "photos/times-seven-east.jpg",
+    "referenceSize": [
+      373,
+      560
+    ],
+    "corners": [
+      [
+        158,
+        82
+      ],
+      [
+        173,
+        73
+      ],
+      [
+        163,
+        480
+      ],
+      [
+        67,
+        543
+      ]
+    ],
+    "textureSize": [
+      256,
+      768
+    ]
+  },
+  {
+    "id": "7-times-braced-corner",
+    "file": "photos/times-seven-braced.jpg",
+    "referenceSize": [
+      373,
+      560
+    ],
+    "corners": [
+      [
+        44,
+        27
+      ],
+      [
+        290,
+        33
+      ],
+      [
+        297,
+        524
+      ],
+      [
+        8,
+        538
+      ]
+    ],
+    "textureSize": [
+      384,
+      768
+    ]
+  },
+  {
+    "id": "4-times-nasdaq",
+    "file": "photos/times-nasdaq26.jpg",
+    "referenceSize": [
+      600,
+      900
+    ],
+    "textureSize": [
+      640,
+      720
+    ],
+    "strips": [
+      {
+        "end": 0.21,
+        "corners": [
+          [
+            195,
+            190
+          ],
+          [
+            247,
+            146
+          ],
+          [
+            225,
+            563
+          ],
+          [
+            166,
+            562
+          ]
+        ]
+      },
+      {
+        "end": 0.5,
+        "corners": [
+          [
+            247,
+            146
+          ],
+          [
+            320,
+            132
+          ],
+          [
+            306,
+            567
+          ],
+          [
+            225,
+            563
+          ]
+        ]
+      },
+      {
+        "end": 0.75,
+        "corners": [
+          [
+            320,
+            132
+          ],
+          [
+            379,
+            154
+          ],
+          [
+            382,
+            578
+          ],
+          [
+            306,
+            567
+          ]
+        ]
+      },
+      {
+        "end": 1,
+        "corners": [
+          [
+            379,
+            154
+          ],
+          [
+            414,
+            212
+          ],
+          [
+            438,
+            595
+          ],
+          [
+            382,
+            578
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4-times-43rd-podium",
+    "file": "photos/times-nasdaq26.jpg",
+    "referenceSize": [
+      600,
+      900
+    ],
+    "textureSize": [
+      480,
+      144
+    ],
+    "corners": [
+      [
+        192,
+        581
+      ],
+      [
+        393,
+        595
+      ],
+      [
+        407,
+        642
+      ],
+      [
+        192,
+        642
+      ]
+    ]
+  },
+  {
+    "id": "4-times-broadway-podium",
+    "file": "photos/times-nasdaq26.jpg",
+    "referenceSize": [
+      600,
+      900
+    ],
+    "textureSize": [
+      480,
+      160
+    ],
+    "corners": [
+      [
+        445,
+        576
+      ],
+      [
+        579,
+        642
+      ],
+      [
+        585,
+        688
+      ],
+      [
+        451,
+        623
+      ]
+    ]
+  },
+  {
+    "id": "edition-times-screen",
+    "file": "photos/times-plaza23.jpg",
+    "referenceSize": [
+      883,
+      900
+    ],
+    "textureSize": [
+      960,
+      512
+    ],
+    "strips": [
+      {
+        "end": 0.28,
+        "corners": [
+          [
+            149,
+            205
+          ],
+          [
+            296,
+            94
+          ],
+          [
+            296,
+            583
+          ],
+          [
+            147,
+            594
+          ]
+        ]
+      },
+      {
+        "end": 0.56,
+        "corners": [
+          [
+            296,
+            94
+          ],
+          [
+            420,
+            31
+          ],
+          [
+            420,
+            570
+          ],
+          [
+            296,
+            583
+          ]
+        ]
+      },
+      {
+        "end": 0.8,
+        "corners": [
+          [
+            420,
+            31
+          ],
+          [
+            530,
+            153
+          ],
+          [
+            532,
+            594
+          ],
+          [
+            420,
+            570
+          ]
+        ]
+      },
+      {
+        "end": 1,
+        "corners": [
+          [
+            530,
+            153
+          ],
+          [
+            612,
+            334
+          ],
+          [
+            614,
+            622
+          ],
+          [
+            532,
+            594
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "edition-broadway-base",
+    "file": "photos/times-plaza23.jpg",
+    "referenceSize": [
+      883,
+      900
+    ],
+    "textureSize": [
+      480,
+      192
+    ],
+    "corners": [
+      [
+        105,
+        616
+      ],
+      [
+        424,
+        581
+      ],
+      [
+        425,
+        697
+      ],
+      [
+        106,
+        686
+      ]
+    ]
+  },
+  {
+    "id": "edition-47th-base",
+    "file": "photos/times-plaza23.jpg",
+    "referenceSize": [
+      883,
+      900
+    ],
+    "textureSize": [
+      448,
+      160
+    ],
+    "corners": [
+      [
+        429,
+        580
+      ],
+      [
+        609,
+        637
+      ],
+      [
+        609,
+        691
+      ],
+      [
+        426,
+        701
+      ]
+    ]
+  },
+  {
+    "id": "edition-hotel-glass",
+    "file": "photos/times-edition26.jpg",
+    "referenceSize": [
+      600,
+      900
+    ],
+    "textureSize": [
+      240,
+      512
+    ],
+    "corners": [
+      [
+        252,
+        174
+      ],
+      [
+        294,
+        131
+      ],
+      [
+        310,
+        324
+      ],
+      [
+        234,
+        357
+      ]
+    ]
+  },
+  {
+    "id": "morgan-main-screen",
+    "file": "photos/times-morgan-base.jpg",
+    "referenceSize": [
+      900,
+      814
+    ],
+    "textureSize": [
+      832,
+      320
+    ],
+    "corners": [
+      [
+        359,
+        55
+      ],
+      [
+        631,
+        368
+      ],
+      [
+        630,
+        506
+      ],
+      [
+        356,
+        330
+      ]
+    ]
+  },
+  {
+    "id": "morgan-47th-corner",
+    "file": "photos/times-morgan-base.jpg",
+    "referenceSize": [
+      900,
+      814
+    ],
+    "textureSize": [
+      320,
+      512
+    ],
+    "corners": [
+      [
+        282,
+        341
+      ],
+      [
+        420,
+        345
+      ],
+      [
+        419,
+        690
+      ],
+      [
+        278,
+        702
+      ]
+    ]
+  },
+  {
+    "id": "morgan-glass-east",
+    "file": "photos/times-morgan.jpg",
+    "referenceSize": [
+      506,
+      900
+    ],
+    "textureSize": [
+      384,
+      640
+    ],
+    "corners": [
+      [
+        218,
+        48
+      ],
+      [
+        296,
+        127
+      ],
+      [
+        332,
+        551
+      ],
+      [
+        224,
+        533
+      ]
+    ]
+  },
+  {
+    "id": "morgan-glass-south",
+    "file": "photos/times-morgan.jpg",
+    "referenceSize": [
+      506,
+      900
+    ],
+    "textureSize": [
+      384,
+      640
+    ],
+    "corners": [
+      [
+        177,
+        40
+      ],
+      [
+        217,
+        75
+      ],
+      [
+        221,
+        538
+      ],
+      [
+        128,
+        632
+      ]
+    ]
+  },
+  {
+    "id": "renaissance-glass-east",
+    "file": "photos/times-two.jpg",
+    "referenceSize": [
+      600,
+      900
+    ],
+    "textureSize": [
+      432,
+      640
+    ],
+    "corners": [
+      [
+        179,
+        158
+      ],
+      [
+        306,
+        22
+      ],
+      [
+        304,
+        518
+      ],
+      [
+        123,
+        569
+      ]
+    ]
+  },
+  {
+    "id": "renaissance-east-base",
+    "file": "photos/times-two.jpg",
+    "referenceSize": [
+      600,
+      900
+    ],
+    "textureSize": [
+      512,
+      336
+    ],
+    "corners": [
+      [
+        129,
+        571
+      ],
+      [
+        298,
+        517
+      ],
+      [
+        299,
+        700
+      ],
+      [
+        121,
+        729
+      ]
+    ]
+  },
+  {
+    "id": "renaissance-glass-corner",
+    "file": "photos/times-two.jpg",
+    "referenceSize": [
+      600,
+      900
+    ],
+    "textureSize": [
+      384,
+      640
+    ],
+    "corners": [
+      [
+        312,
+        23
+      ],
+      [
+        415,
+        110
+      ],
+      [
+        439,
+        382
+      ],
+      [
+        311,
+        339
+      ]
+    ]
+  },
+  {
+    "id": "tsx-palace-screen",
+    "file": "photos/times-palace.jpg",
+    "referenceSize": [
+      675,
+      900
+    ],
+    "textureSize": [
+      640,
+      448
+    ],
+    "corners": [
+      [
+        189,
+        509
+      ],
+      [
+        431,
+        14
+      ],
+      [
+        433,
+        658
+      ],
+      [
+        189,
+        758
+      ]
+    ]
+  },
+  {
+    "id": "tsx-palace-street",
+    "file": "photos/times-palace.jpg",
+    "referenceSize": [
+      675,
+      900
+    ],
+    "textureSize": [
+      512,
+      240
+    ],
+    "corners": [
+      [
+        178,
+        750
+      ],
+      [
+        332,
+        699
+      ],
+      [
+        332,
+        827
+      ],
+      [
+        178,
+        822
+      ]
+    ]
+  },
+  {
+    "id": "tsx-tower-glass",
+    "file": "photos/times-tsx01.jpg",
+    "referenceSize": [
+      600,
+      900
+    ],
+    "textureSize": [
+      384,
+      640
+    ],
+    "corners": [
+      [
+        350,
+        71
+      ],
+      [
+        405,
+        78
+      ],
+      [
+        588,
+        372
+      ],
+      [
+        402,
+        372
+      ]
+    ]
+  },
+  {
+    "id": "imiller-corner-led",
+    "file": "photos/times-imiller.jpg",
+    "referenceSize": [
+      600,
+      900
+    ],
+    "textureSize": [
+      720,
+      512
+    ],
+    "strips": [
+      {
+        "end": 0.44,
+        "corners": [
+          [
+            244,
+            424
+          ],
+          [
+            308,
+            348
+          ],
+          [
+            306,
+            599
+          ],
+          [
+            240,
+            620
+          ]
+        ]
+      },
+      {
+        "end": 0.72,
+        "corners": [
+          [
+            308,
+            348
+          ],
+          [
+            364,
+            331
+          ],
+          [
+            370,
+            576
+          ],
+          [
+            306,
+            599
+          ]
+        ]
+      },
+      {
+        "end": 1,
+        "corners": [
+          [
+            364,
+            331
+          ],
+          [
+            401,
+            372
+          ],
+          [
+            408,
+            544
+          ],
+          [
+            370,
+            576
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "imiller-broadway-storefront",
+    "file": "photos/times-imiller.jpg",
+    "referenceSize": [
+      600,
+      900
+    ],
+    "textureSize": [
+      384,
+      240
+    ],
+    "corners": [
+      [
+        215,
+        744
+      ],
+      [
+        344,
+        736
+      ],
+      [
+        346,
+        826
+      ],
+      [
+        215,
+        824
+      ]
+    ]
+  },
+  {
+    "id": "imiller-46th-stone",
+    "file": "photos/times-imiller.jpg",
+    "referenceSize": [
+      600,
+      900
+    ],
+    "textureSize": [
+      384,
+      320
+    ],
+    "corners": [
+      [
+        354,
+        630
+      ],
+      [
+        456,
+        691
+      ],
+      [
+        463,
+        804
+      ],
+      [
+        354,
+        811
+      ]
+    ]
+  },
+  {
+    "id": "equity-broadway-screen",
+    "file": "photos/times-imiller.jpg",
+    "referenceSize": [
+      600,
+      900
+    ],
+    "textureSize": [
+      320,
+      448
+    ],
+    "corners": [
+      [
+        106,
+        640
+      ],
+      [
+        178,
+        577
+      ],
+      [
+        177,
+        738
+      ],
+      [
+        95,
+        778
+      ]
+    ]
+  },
+  {
+    "id": "equity-46th-express",
+    "file": "photos/times-1560.jpg",
+    "referenceSize": [
+      900,
+      600
+    ],
+    "textureSize": [
+      640,
+      420
+    ],
+    "corners": [
+      [
+        94,
+        12
+      ],
+      [
+        780,
+        157
+      ],
+      [
+        843,
+        479
+      ],
+      [
+        54,
+        554
+      ]
+    ]
+  },
+  {
+    "id": "morgan-broadway-base",
+    "file": "photos/times-morgan-base.jpg",
+    "referenceSize": [
+      900,
+      814
+    ],
+    "textureSize": [
+      672,
+      180
+    ],
+    "corners": [
+      [
+        428,
+        598
+      ],
+      [
+        641,
+        654
+      ],
+      [
+        640,
+        749
+      ],
+      [
+        427,
+        713
+      ]
+    ]
+  },
+  {
+    "id": "one-times-top",
+    "file": "photos/ref-manhattan-1587.jpg",
+    "referenceSize": [
+      1440,
+      1920
+    ],
+    "corners": [
+      [
+        610,
+        249
+      ],
+      [
+        828,
+        246
+      ],
+      [
+        829,
+        424
+      ],
+      [
+        610,
+        429
+      ]
+    ],
+    "textureSize": [
+      512,
+      384
+    ]
+  },
+  {
+    "id": "one-times-middle",
+    "file": "photos/ref-manhattan-1587.jpg",
+    "referenceSize": [
+      1440,
+      1920
+    ],
+    "corners": [
+      [
+        658,
+        602
+      ],
+      [
+        793,
+        598
+      ],
+      [
+        796,
+        762
+      ],
+      [
+        658,
+        768
+      ]
+    ],
+    "textureSize": [
+      384,
+      384
+    ]
+  },
+  {
+    "id": "one-times-portrait",
+    "file": "photos/ref-manhattan-1587.jpg",
+    "referenceSize": [
+      1440,
+      1920
+    ],
+    "corners": [
+      [
+        653,
+        799
+      ],
+      [
+        797,
+        796
+      ],
+      [
+        801,
+        1443
+      ],
+      [
+        652,
+        1445
+      ]
+    ],
+    "textureSize": [
+      304,
+      1040
+    ]
+  },
+  {
+    "id": "one-times-lobby",
+    "file": "photos/ref-manhattan-1585.jpg",
+    "referenceSize": [
+      1440,
+      1920
+    ],
+    "corners": [
+      [
+        357,
+        1313
+      ],
+      [
+        443,
+        1329
+      ],
+      [
+        439,
+        1434
+      ],
+      [
+        356,
+        1420
+      ]
+    ],
+    "textureSize": [
+      384,
+      280
+    ]
+  },
+  {
+    "id": "one-times-side-entry",
+    "file": "photos/ref-manhattan-1585.jpg",
+    "referenceSize": [
+      1440,
+      1920
+    ],
+    "corners": [
+      [
+        299,
+        1162
+      ],
+      [
+        365,
+        1112
+      ],
+      [
+        357,
+        1270
+      ],
+      [
+        290,
+        1315
+      ]
+    ],
+    "textureSize": [
+      384,
+      320
+    ]
+  },
+  {
+    "id": "1500-north-corner",
+    "file": "photos/ref-manhattan-1590.jpg",
+    "referenceSize": [
+      1440,
+      1920
+    ],
+    "corners": [
+      [
+        1061,
+        753
+      ],
+      [
+        1269,
+        732
+      ],
+      [
+        1278,
+        1242
+      ],
+      [
+        1056,
+        1288
+      ]
+    ],
+    "textureSize": [
+      448,
+      672
+    ]
+  },
+  {
+    "id": "4-times-sign-side",
+    "file": "photos/ref-manhattan-1581.jpg",
+    "referenceSize": [
+      1440,
+      1920
+    ],
+    "corners": [
+      [
+        378,
+        77
+      ],
+      [
+        443,
+        109
+      ],
+      [
+        442,
+        180
+      ],
+      [
+        386,
+        163
+      ]
+    ],
+    "textureSize": [
+      320,
+      224
+    ]
+  },
+  {
+    "id": "flatiron-paired",
+    "file": "photos/flatiron.jpg",
+    "referenceSize": [
+      515,
+      720
+    ],
+    "corners": [
+      [
+        242,
+        240
+      ],
+      [
+        278,
+        244
+      ],
+      [
+        277,
+        270
+      ],
+      [
+        241,
+        266
+      ]
+    ],
+    "textureSize": [
+      128,
+      96
+    ],
+    "tile": true
+  },
+  {
+    "id": "flatiron-rustication",
+    "file": "photos/flatiron.jpg",
+    "referenceSize": [
+      515,
+      720
+    ],
+    "corners": [
+      [
+        239,
+        547
+      ],
+      [
+        280,
+        547
+      ],
+      [
+        278,
+        630
+      ],
+      [
+        237,
+        629
+      ]
+    ],
+    "textureSize": [
+      128,
+      256
+    ],
+    "tile": true
+  },
+  {
+    "id": "flatiron-arcade",
+    "file": "photos/flatiron.jpg",
+    "referenceSize": [
+      515,
+      720
+    ],
+    "corners": [
+      [
+        241,
+        83
+      ],
+      [
+        278,
+        91
+      ],
+      [
+        277,
+        143
+      ],
+      [
+        239,
+        137
+      ]
+    ],
+    "textureSize": [
+      128,
+      192
+    ],
+    "tile": true
+  },
+  {
+    "id": "flatiron-frieze",
+    "file": "photos/flatiron.jpg",
+    "referenceSize": [
+      515,
+      720
+    ],
+    "corners": [
+      [
+        240,
+        138
+      ],
+      [
+        277,
+        145
+      ],
+      [
+        277,
+        167
+      ],
+      [
+        240,
+        161
+      ]
+    ],
+    "textureSize": [
+      128,
+      72
+    ],
+    "tile": true
+  },
+  {
+    "id": "flatiron-eaves",
+    "file": "photos/flatiron.jpg",
+    "referenceSize": [
+      515,
+      720
+    ],
+    "corners": [
+      [
+        242,
+        55
+      ],
+      [
+        278,
+        64
+      ],
+      [
+        277,
+        85
+      ],
+      [
+        241,
+        77
+      ]
+    ],
+    "textureSize": [
+      128,
+      72
+    ],
+    "tile": true
+  },
+  {
+    "id": "flatiron-attic",
+    "file": "photos/flatiron.jpg",
+    "referenceSize": [
+      515,
+      720
+    ],
+    "corners": [
+      [
+        241,
+        162
+      ],
+      [
+        278,
+        169
+      ],
+      [
+        278,
+        194
+      ],
+      [
+        241,
+        187
+      ]
+    ],
+    "textureSize": [
+      128,
+      72
+    ],
+    "tile": true
+  },
+  {
+    "id": "flatiron-belt",
+    "file": "photos/flatiron.jpg",
+    "referenceSize": [
+      515,
+      720
+    ],
+    "corners": [
+      [
+        241,
+        535
+      ],
+      [
+        277,
+        536
+      ],
+      [
+        277,
+        548
+      ],
+      [
+        241,
+        547
+      ]
+    ],
+    "textureSize": [
+      96,
+      40
+    ],
+    "tile": true
+  }
+]

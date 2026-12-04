@@ -1,0 +1,44 @@
+{
+  "sourceISO": "/Users/fuxia/Desktop/Road Rash (USA) (En,Fr,De,Es,It) (Rerelease) (19970930).iso",
+  "sourceISOSHA256": "cc07917cb06ef0b3827afd3610f580009c4f42102efd849cdb82657b454bf6ff",
+  "loader": "0x435e60",
+  "selection": "0x4350e0",
+  "consumer": "0x434fd0",
+  "defaultOtherEngine": 80,
+  "bikeFile": "engother.wav",
+  "carFile": "engcar11.wav",
+  "nativeSlots": [
+    [
+      3,
+      4
+    ],
+    [
+      5,
+      6
+    ]
+  ],
+  "files": [
+    {
+      "file": "engcar11.wav",
+      "sourcePath": "ROADRASH/AUDIO/EFFECTS/ENGCAR11.WAV",
+      "sector": 121,
+      "bytes": 6272,
+      "sha256": "c8f0b8289d6a4727f6d1f968eab1d0f3445bea3e3e4f22d92179039728c258c5",
+      "sampleRate": 11025,
+      "channels": 1,
+      "bitsPerSample": 8,
+      "samples": 6160
+    },
+    {
+      "file": "engother.wav",
+      "sourcePath": "ROADRASH/AUDIO/EFFECTS/ENGOTHER.WAV",
+      "sector": 126,
+      "bytes": 364,
+      "sha256": "4dc8d47b6f5716b33b3525727282bb506f11b981093b96d40aebf035d9bf3271",
+      "sampleRate": 11025,
+      "channels": 1,
+      "bitsPerSample": 8,
+      "samples": 287
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "sourceISO": "/Users/fuxia/Desktop/Road Rash (USA) (En,Fr,De,Es,It) (Rerelease) (19970930).iso",
+  "sourceISOSHA256": "cc07917cb06ef0b3827afd3610f580009c4f42102efd849cdb82657b454bf6ff",
+  "loader": "0x435e60",
+  "event": 19,
+  "consumer": "0x435ae0",
+  "files": [
+    {
+      "sourcePath": "ROADRASH/AUDIO/EFFECTS/SIREN.WAV",
+      "sector": 193,
+      "bytes": 39076,
+      "file": "siren.wav",
+      "sha256": "f9cafc09269da4fed233b81028c3a5aa533e5ebc1fff5cc7e7653f1e33b78d8e",
+      "sampleRate": 11025,
+      "channels": 1,
+      "bitsPerSample": 8,
+      "samples": 38963
+    },
+    {
+      "sourcePath": "ROADRASH/AUDIO/EFFECTS/SIRENFST.WAV",
+      "sector": 213,
+      "bytes": 3734,
+      "file": "sirenfst.wav",
+      "sha256": "b3f611063b026b0c729da75dba02e0e7d6a94a70c6fd4ebe5f8d32f665f6d635",
+      "sampleRate": 11025,
+      "channels": 1,
+      "bitsPerSample": 8,
+      "samples": 3621
+    }
+  ]
+}

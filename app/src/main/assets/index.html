@@ -1,0 +1,200 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>暴力摩托 · 网页版</title><link rel="stylesheet" href="/src/style.css?v=0.64"><link rel="stylesheet" href="/src/flow.css?v=2.01"><link rel="stylesheet" href="/src/tt27-display.css?v=1.64"><link rel="stylesheet" href="/src/nyc-loot.css?v=2.02"><link rel="stylesheet" href="/src/nyc-campaign.css?v=prep-music21"></head><body class="menu-active">
+<script>
+  const initialMode=new URLSearchParams(location.search);
+  if(initialMode.get('classic')!=='1'&&!initialMode.has('view'))document.body.classList.add('nyc-campaign');
+</script>
+<button id="game-language" class="pc-language" type="button" aria-label="Switch to English">English</button>
+<nav class="pc-visual-tools" aria-label="外观设置"><select id="rider-style" aria-label="Motorcycle appearance" disabled><option value="kawasaki">Kawasaki · Green</option><option value="bmw">BMW · White/Blue/Red</option><option value="ducati">Ducati · Red</option><option value="honda">Honda · TT Red/White</option><option value="yamaha">Yamaha · TT Blue/Orange</option><option value="suzuki">Suzuki · Blue/White/Cyan</option><option value="aurora">Aurora Comet · Rainbow</option><option value="candy">Candy Cyclone · Candy colors</option><option value="tt21">TT21 · Red/Blue/White racing livery</option><option value="tt27">TT27 · Orange/Black/White</option><option value="tt1">TT1 · Blue/Red/White</option><option value="tt5">TT5 · Black/Pink/Lime</option><option value="tt32">TT32 · Black/Red/Silver</option><option value="tt10">TT10 · Green/Red/White</option><option value="tt57">TT57 · Blue/Orange/White</option><option value="tt35">TT35 · Mint/White/Carbon</option><option value="tt23">TT23 · Red/Black/Silver</option><option value="tt12">TT12 · Blue/White/Cyan/Purple</option><option value="classic">Classic motorcycles</option></select><span id="rider-style-status" role="status"></span><button id="rider-textures" type="button" aria-pressed="true">Rider textures: 2×</button><a id="bike-workshop" href="/bike-studio.html?v=0.86" target="_blank" rel="noopener">Bike Studio</a></nav>
+<header><a class="brand" href="/">ROAD<span>RASH</span><small>PC EDITION</small></a><div class="header-right"><span class="led"></span><span id="engine-status">正在初始化</span></div></header>
+<section id="front" class="pc-front" aria-label="Road Rash 启动与菜单">
+  <div id="boot-status" class="pc-load-banner"><span id="boot-message" role="status">正在加载游戏…</span><button type="button" id="retry-startup" hidden>重试加载</button></div>
+  <div id="splash-screen" class="pc-screen pc-splash"><button id="enter-menu" class="pc-splash-enter">点击或按 Enter 进入游戏</button></div>
+  <div id="menu-screen" class="pc-screen pc-menu" hidden>
+    <div class="pc-menu-copy"><h1 id="mode-title">Game Mode</h1><p id="mode-description">The arcade version of Road Rash. No character selection, no bike shop, no unnecessary gossip. Just pick a race and go.</p></div>
+    <nav id="mode-options" class="pc-options pc-mode-options" aria-label="游戏模式"><button data-mode="thrash" aria-pressed="true">Thrash Mode</button><button data-mode="big">Big Game Mode</button><button data-mode="mano">Mano-A-Mano</button><button data-mode="restroom">Restroom</button></nav>
+    <p id="mode-notice" class="pc-notice" role="status" hidden></p>
+  </div>
+  <div id="character-screen" class="pc-screen pc-character" hidden>
+    <div class="pc-character-copy"><h2 id="character-title">Axle</h2><p id="character-stats"></p><p id="character-description"></p></div>
+    <nav id="character-options" class="pc-options pc-character-options" aria-label="选择骑手"></nav>
+    <div class="pc-corner-actions pc-primary-actions"><button type="button" id="confirm-character" disabled>确认骑手</button></div>
+  </div>
+  <div id="street-screen" class="pc-screen pc-street" hidden>
+    <div class="pc-menu-copy"><h2 id="street-title">Der Panzer Klub</h2><p id="street-description">Hang out with your buds and pick up your next race.</p></div>
+    <p class="pc-status"><span id="street-character">Axle</span><span data-career-level>Level 1</span><span data-career-cash></span><span data-career-bike></span></p>
+    <nav id="street-options" class="pc-options pc-street-options" aria-label="街道地点"><button data-place="klub" aria-pressed="true">Der Panzer Klub</button><button data-place="olley">Olley's Skoot-A-Rama</button><button data-place="home">Go Home</button></nav>
+  </div>
+  <div id="schmooze-screen" class="pc-screen pc-schmooze" hidden>
+    <div class="pc-schmooze-copy" aria-live="polite"><h2 id="schmooze-name"></h2><p id="schmooze-line"></p></div>
+    <p id="schmooze-progress" class="pc-schmooze-progress"></p>
+    <nav class="pc-options pc-schmooze-options" aria-label="Schmooze"><button id="schmooze-next">Next rider</button><button id="schmooze-back">Der Panzer Klub</button></nav>
+  </div>
+  <div id="club-screen" class="pc-screen pc-club" hidden>
+    <div class="pc-menu-copy"><h2 id="club-title">Bulletin Board</h2><p id="club-description">Sign up for one of the happening races in the area.</p></div>
+    <p class="pc-status"><span id="club-character">Axle</span><span data-career-level>Level 1</span><span data-career-cash></span><span data-career-bike></span></p>
+    <nav id="club-options" class="pc-options pc-club-options" aria-label="俱乐部菜单"><button data-club="schmooze">Schmooze</button><button data-club="restroom">Restroom</button><button data-club="board" aria-pressed="true">Bulletin Board</button><button data-club="street">The Street</button></nav>
+    <p id="club-notice" class="pc-notice" role="status" hidden></p>
+  </div>
+  <div id="shop-screen" class="pc-screen pc-shop" hidden>
+    <div class="pc-menu-copy"><h2 id="shop-title">Rat Bikes</h2><p id="shop-description"></p></div>
+    <nav class="pc-options pc-shop-options" aria-label="车店分类"><button data-shop="rat" aria-pressed="true">Rat Bikes</button><button data-shop="sport">Sport Bikes</button><button data-shop="super">Super Bikes</button><button data-shop="street">The Street</button></nav>
+  </div>
+  <div id="showroom-screen" class="pc-screen pc-showroom" hidden>
+    <h2 id="showroom-title" class="pc-showroom-title"></h2>
+    <p id="showroom-price" class="pc-showroom-price"></p>
+    <p class="pc-status pc-showroom-status"><span id="showroom-character"></span><span id="showroom-cash-trade"></span><span id="showroom-bike"></span></p>
+    <nav id="showroom-options" class="pc-options pc-showroom-options" aria-label="选择摩托"></nav>
+    <p id="showroom-notice" class="pc-notice" role="status" hidden></p>
+  </div>
+  <div id="purchase-screen" class="pc-screen pc-purchase" hidden>
+    <div class="pc-purchase-copy"><h2 id="purchase-title"></h2><p id="purchase-description"></p><p id="purchase-quote"></p></div>
+    <nav class="pc-options pc-purchase-options" aria-label="购买或离开"><button id="confirm-purchase" type="button">Buy</button><button id="cancel-purchase" type="button">Exit</button></nav>
+    <p id="purchase-notice" class="pc-notice" role="status" hidden></p>
+  </div>
+  <div id="restroom-screen" class="pc-screen pc-restroom" hidden>
+    <div class="pc-menu-copy"><h2 id="restroom-title">Load Game</h2><p id="restroom-description">Load a previously saved game from disk.</p></div>
+    <p id="restroom-current-save" class="pc-restroom-file">Save：浏览器手动存档 · Save Game As：原版 .RRS / 加密备份</p>
+    <nav id="restroom-options" class="pc-options pc-restroom-options" aria-label="Restroom 选项"></nav>
+    <section id="restroom-load-panel" class="pc-restroom-panel" aria-label="Load Game" hidden>
+      <h3>Load Game</h3><p>读取手动存档，或导入加密备份、原版 .RRS 和旧版 JSON。</p>
+      <button id="restroom-load-slot" type="button">读取浏览器存档</button><button id="restroom-load-file" type="button">选择存档文件…</button><button id="restroom-panel-close" type="button">Back</button>
+      <input id="restroom-file" type="file" accept=".motosave,.rrs,.RRS,.json,application/json,application/octet-stream" hidden>
+    </section>
+    <section id="restroom-save-panel" class="pc-restroom-panel" aria-label="Save Game As" hidden>
+      <h3>Save Game As...</h3><p>RRS 与原 PC 版互通。加密备份另外保留浏览器设置和通关记录。</p>
+      <button id="restroom-save-native" type="button">保存原版 .RRS（默认）</button><button id="restroom-save-json" type="button">导出加密备份</button><button id="restroom-save-close" type="button">Back</button>
+    </section>
+    <section id="restroom-jukebox-panel" class="pc-restroom-panel" aria-label="Jukebox" hidden>
+      <h3>Jukebox</h3><label for="jukebox-track">Track</label><select id="jukebox-track" aria-label="原版歌曲"></select>
+      <p id="jukebox-status" role="status">选择歌曲试听</p>
+      <button id="jukebox-play" type="button">Play</button><button id="jukebox-stop" type="button">Stop</button><button id="jukebox-close" type="button">Done</button>
+      <p>Music videos</p><button id="jukebox-video-jessie" type="button">Jessie</button><button id="jukebox-video-duel" type="button">Duel</button>
+    </section>
+    <section id="restroom-sound-panel" class="pc-restroom-panel" aria-label="Sound Mix" hidden>
+      <h3>Sound Mix</h3><label><input id="restroom-mute" type="checkbox"> Mute</label>
+      <label for="restroom-volume">Sound effects <output id="restroom-volume-value">100%</output></label><input id="restroom-volume" type="range" min="0" max="100" step="1" value="100">
+      <label for="restroom-engine-volume">Player engine <output id="restroom-engine-value">100%</output></label><input id="restroom-engine-volume" type="range" min="0" max="100" step="1" value="100">
+      <label for="restroom-music-volume">Music <output id="restroom-music-value">100%</output></label><input id="restroom-music-volume" type="range" min="0" max="100" step="1" value="100">
+      <p id="restroom-race-music-status">比赛音乐使用原盘曲目和采样；缺失声部使用浏览器 GM 音色。</p><p><a href="/public/assets/pc/audio/browser-gm/NOTICE.txt" target="_blank" rel="noopener">浏览器音色来源与许可</a></p><button id="restroom-sound-close" type="button">Done</button>
+    </section>
+    <section id="restroom-resolution-panel" class="pc-restroom-panel" aria-label="Race Resolution" hidden>
+      <h3>Race Resolution</h3><label for="restroom-resolution">Race display</label><select id="restroom-resolution"></select>
+      <label for="restroom-display-quality">Browser display</label><select id="restroom-display-quality"><option value="sharp">高清显示 / High clarity</option><option value="original">原版像素 / Original pixels</option></select>
+      <p>高清显示适配高分辨率屏幕。选择320×240时保留原版像素效果。</p>
+      <p id="restroom-resolution-status" role="status"></p>
+      <button id="restroom-resolution-apply" type="button">Apply</button><button id="restroom-resolution-close" type="button">Done</button>
+    </section>
+    <section id="restroom-level-panel" class="pc-restroom-panel" aria-label="Player Level" hidden>
+      <h3>Player Level</h3><label for="restroom-level">Thrash level</label><select id="restroom-level"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+      <p>Big Game follows championship progression.</p><button id="restroom-level-apply" type="button">Apply</button><button id="restroom-level-close" type="button">Done</button>
+    </section>
+    <section id="restroom-name-panel" class="pc-restroom-panel" aria-label="Player Name" hidden>
+      <h3>Player Name</h3><label for="restroom-name">Nickname</label><input id="restroom-name" type="text" maxlength="18" autocomplete="off" spellcheck="false">
+      <p id="restroom-native-name" hidden></p>
+      <p>Up to 18 English / Latin-1 characters. Leave empty to use the rider's name.</p><button id="restroom-name-apply" type="button">Save</button><button id="restroom-name-close" type="button">Cancel</button>
+    </section>
+    <section id="restroom-input-panel" class="pc-restroom-panel pc-input-panel" aria-label="Configure Input" hidden>
+      <h3>Configure Input</h3><div id="restroom-input-bindings"></div><p id="restroom-input-status" role="status"></p>
+      <p>选择动作后按键。Esc 取消；P / Esc 暂停，R 重置。转向占用键重新分配时会清除原转向组，请重新设置左右键。</p>
+      <p>Browser：Q / E 倾身、N 氮气、F 下车；PC：Home / PageUp 倾身、N 氮气、D 下车。氮气仅限原版带氮气的车型。</p>
+      <button id="restroom-input-browser" type="button">Browser defaults</button><button id="restroom-input-original" type="button">PC defaults</button><button id="restroom-input-gamepad" type="button">Gamepad…</button><button id="restroom-input-close" type="button">Done</button>
+    </section>
+    <section id="restroom-gamepad-panel" class="pc-restroom-panel pc-gamepad-panel" aria-label="Configure Gamepad" hidden>
+      <h3>Configure Gamepad</h3><p id="restroom-gamepad-status" role="status"></p>
+      <label><input id="restroom-gamepad-enabled" type="checkbox"> Enable gamepad</label>
+      <label for="restroom-gamepad-index">Controller slot (0–15)</label><input id="restroom-gamepad-index" type="number" min="0" max="15" step="1" value="0">
+      <div class="pc-gamepad-axes"><label>Left / right<select id="restroom-gamepad-axis-x"></select></label><label>Up / down<select id="restroom-gamepad-axis-y"></select></label><label>Rotation<select id="restroom-gamepad-axis-r"></select></label></div>
+      <div id="restroom-gamepad-bindings"></div>
+      <p>按手柄按钮让浏览器识别，再点击 Refresh。轴编号依手柄而异；断开连接会释放输入。</p>
+      <button id="restroom-gamepad-refresh" type="button">Refresh</button><button id="restroom-gamepad-defaults" type="button">PC joystick defaults</button><button id="restroom-gamepad-close" type="button">Back</button>
+    </section>
+    <p id="restroom-notice" class="pc-notice" role="status" hidden></p>
+  </div>
+  <div id="course-screen" class="pc-screen pc-course" hidden>
+    <div class="pc-menu-copy"><h2 id="course-name">The City</h2><p id="course-description">Dodge nasty traffic and zombie pedestrians in the urban jungle.</p></div>
+    <p id="course-length" class="pc-course-length">Length: 5.3 miles</p>
+    <p id="course-level-status" class="pc-course-level">Level 1 / 5 · Qualified 0 / 5</p>
+    <p id="course-character-status" class="pc-status" hidden><span id="course-character">Axle</span><span data-career-level>Level 1</span><span data-career-cash></span><span data-career-bike></span></p>
+    <nav id="course-options" class="pc-options pc-course-options" aria-label="选择赛道"></nav>
+    <p id="course-loading" class="pc-notice" role="status" hidden></p>
+    <section id="loot-setup" aria-label="长岛市搜打撤设置" hidden>
+      <label><input id="loot-mode" type="checkbox"><strong id="loot-mode-text">长岛市搜打撤 · 试玩</strong></label>
+      <label><input id="loot-hanger" type="checkbox" checked><span id="loot-hanger-text">装挂架</span></label>
+      <p id="loot-help"></p>
+    </section>
+    <div class="pc-corner-actions pc-primary-actions"><button id="back-menu">返回</button><button id="retry-course" type="button" hidden>重试赛道</button><button id="launch-race" disabled>开始比赛 →</button></div>
+  </div>
+</section>
+<div id="nyc-campaign" hidden></div>
+<dialog id="nyc-rider-dialog" aria-labelledby="nyc-rider-title">
+  <form><h2 id="nyc-rider-title">车手昵称</h2>
+    <label for="nyc-rider-name">比赛中显示的名字</label>
+    <input id="nyc-rider-name" name="nickname" type="text" autocomplete="off" placeholder="玩家" aria-describedby="nyc-rider-help">
+    <small id="nyc-rider-help">最多 12 个字符。留空可恢复默认名。</small>
+    <div><button type="button" data-dismiss>取消</button><button type="submit">保存昵称</button></div>
+  </form>
+</dialog>
+<main id="ride" hidden><div class="section-head"><div><span class="eyebrow">THRASH MODE</span><h1 id="race-heading">City<span>PC COURSE</span></h1></div></div>
+<section class="stage" aria-label="比赛画面"><div id="race-viewport" class="pc-race-viewport"><canvas id="game" tabindex="0" aria-label="游戏画面"></canvas>
+<div id="race-start-signal" aria-hidden="true" hidden>
+  <span class="start-lights"><i></i><i></i><i></i></span>
+  <strong class="start-count"></strong>
+</div>
+<span id="race-start-announcement" role="status" aria-live="assertive" aria-atomic="true"></span>
+<div class="nyc-race-info">
+  <div id="manhattan-status" class="manhattan-status" hidden></div>
+  <aside id="loot-hud" aria-label="携带的手提包" hidden>
+    <strong id="loot-weight"></strong><span id="loot-secured"></span>
+    <div><button id="loot-cycle" type="button">B 换固定包</button><button id="loot-discard" type="button">G 丢最重包</button></div>
+    <p id="loot-notice" role="status"></p>
+  </aside>
+  <aside id="nyc-standings" aria-label="实时排名" hidden><ol></ol></aside>
+</div>
+<div class="race-alerts"><aside id="nyc-wanted" aria-label="通缉等级" hidden>
+  <svg viewBox="0 0 82 24" aria-hidden="true">
+    <defs><path id="wanted-star" d="m12 2.6 2.9 6.05 6.65.92-4.8 4.69 1.15 6.62L12 17.75l-5.9 3.13 1.15-6.62-4.8-4.69 6.65-.92Z"/></defs>
+    <use href="#wanted-star"/><use x="29" href="#wanted-star"/><use x="58" href="#wanted-star"/>
+  </svg>
+  <div class="wanted-escape" hidden><span>脱离追捕</span><progress aria-label="脱离追捕进度" max="100" value="0"></progress></div>
+</aside><button id="touch-race-pause" type="button" aria-label="暂停比赛" title="暂停比赛"></button></div>
+<div class="pc-game-hud" aria-label="比赛仪表">
+  <section class="race-cockpit" aria-label="赛车座舱">
+    <div class="cockpit-screen">
+      <div class="tach" aria-label="转速"><i id="modern-rpm"></i></div>
+      <div class="cockpit-readouts">
+        <div class="speed-reading"><b id="modern-speed"></b><small>MPH</small></div>
+        <div class="gear-reading"><b id="modern-gear"></b><small>GEAR</small></div>
+        <div class="telemetry">
+          <label>骑手 <meter id="modern-player" min="0" max="31"></meter></label>
+          <label>车况 <meter id="modern-bike" min="0" max="31"></meter></label>
+          <label id="modern-opponent-panel">对手 <meter id="modern-opponent" min="0" max="31"></meter></label>
+        </div>
+      </div>
+      <div class="screen-footer"><span id="modern-distance"></span><span id="modern-boost" hidden></span></div>
+    </div>
+    <div class="cockpit-standing standing-player"><strong id="modern-rank"></strong><span id="modern-player-name"></span></div>
+    <div class="cockpit-standing standing-rival"><strong id="modern-gap"></strong><span id="modern-rival-name"></span></div>
+  </section>
+  <div class="cockpit-labels" lang="zh-CN"><span class="rider-health-label">骑手体力</span><span class="bike-health-label">车况</span><span id="opponent-health-label">对手体力</span></div>
+  <span id="cockpit-gear"></span><span id="cockpit-boost" hidden></span>
+  <strong id="race-rank" class="pc-rank">14</strong>
+  <div id="race-gap" class="pc-gap">↑0.000</div>
+  <span id="rival-left" class="pc-rival-name pc-rival-left">Jon</span>
+  <span id="rival-right" class="pc-rival-name pc-rival-right">Sam</span>
+  <span id="distance" class="pc-odometer">00.0</span>
+  <span id="speed" class="pc-digital-speed">000 MPH</span>
+</div>
+</div><span id="race-course" hidden></span><span id="perf" hidden></span><span id="gear" hidden></span><span id="timer" hidden></span><span id="progress-fill" hidden></span>
+<div id="paused" hidden><strong>已暂停</strong><div id="ride-progress-actions" hidden><span id="ride-save-status" role="status"></span> <button id="ride-export" class="quiet" type="button">导出进度文件</button></div><section id="loot-result" aria-label="手提包结算" hidden><p id="loot-result-total" role="status"></p><div id="loot-result-bags"></div></section><button id="resume" class="primary">继续比赛 →</button><button id="return-menu-pause" class="quiet">主菜单</button></div>
+<div class="touch-controls"><div><button data-control="left" aria-label="左转">◀</button><button data-control="right" aria-label="右转">▶</button></div><div class="touch-attacks"><button data-control="punch">攻击</button><button data-control="kick">踢</button></div><div><button data-control="brake" class="brake">刹车</button><button data-control="throttle" class="gas">加速</button></div></div></section>
+<div class="toolbar"><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>驾驶</span><kbd>Space</kbd><span>攻击</span><kbd>Enter</kbd><span>踢</span><kbd>P</kbd><span>暂停</span><kbd>R</kbd><span>重置</span></div><div><button id="return-menu" class="quiet">主菜单</button><button id="bike-power" class="quiet" aria-pressed="false" title="使用原盘等级 5 的高性能车参数；切换后重新开始比赛">高性能车：关</button><button id="sound" class="quiet" aria-pressed="false">声音：关</button><button id="pause" class="quiet">暂停</button><button id="reset" class="quiet">重新开始 ↻</button><button id="fullscreen" class="quiet">全屏 ⛶</button></div></div>
+<div id="error" role="alert" hidden></div></main><script type="module">
+import {installGameLanguage} from '/src/pc-locale.js?v=2.01';
+installGameLanguage(document,()=>localStorage);
+const retry = document.getElementById('retry-startup');
+retry.onclick = () => location.reload();
+import('/src/main.js?v=city-steering27').catch(error => {
+  document.getElementById('boot-message').textContent = '游戏启动失败：' + error.message;
+  retry.hidden = false;
+});
+</script><script src="/mods.js"></script></body></html>

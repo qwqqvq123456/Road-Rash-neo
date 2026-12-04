@@ -1,0 +1,64 @@
+{
+  "props": {
+    "hydrant": {
+      "id": "hydrant",
+      "file": "nyc-curb135/hydrant.webp",
+      "canvasHeight": 32,
+      "canvasWidth": 22.51851851851852,
+      "anchorY": 32,
+      "anchorX": 11.25925925925926,
+      "sourceScale": 512,
+      "flags": 0
+    },
+    "mailbox": {
+      "id": "mailbox",
+      "file": "nyc-curb135/mailbox.webp",
+      "canvasHeight": 51,
+      "canvasWidth": 39.160714285714285,
+      "anchorY": 51,
+      "anchorX": 19.580357142857142,
+      "sourceScale": 512,
+      "flags": 0
+    },
+    "bench": {
+      "id": "bench",
+      "file": "nyc-curb135/bench.webp",
+      "canvasHeight": 36,
+      "canvasWidth": 74.42696629213484,
+      "anchorY": 36,
+      "anchorX": 37.21348314606742,
+      "sourceScale": 512,
+      "flags": 0
+    },
+    "kiosk": {
+      "id": "kiosk",
+      "file": "nyc-curb135/kiosk.webp",
+      "canvasHeight": 116,
+      "canvasWidth": 42.11464968152866,
+      "anchorY": 116,
+      "anchorX": 21.05732484076433,
+      "sourceScale": 512,
+      "flags": 0
+    },
+    "newsbox": {
+      "id": "newsbox",
+      "file": "nyc-curb135/newsbox.webp",
+      "canvasHeight": 46,
+      "canvasWidth": 34.822429906542055,
+      "anchorY": 46,
+      "anchorX": 17.411214953271028,
+      "sourceScale": 512,
+      "flags": 0
+    },
+    "bin": {
+      "id": "bin",
+      "file": "nyc-curb135/bin.webp",
+      "canvasHeight": 39,
+      "canvasWidth": 29.45744680851064,
+      "anchorY": 39,
+      "anchorX": 14.72872340425532,
+      "sourceScale": 512,
+      "flags": 0
+    }
+  }
+}

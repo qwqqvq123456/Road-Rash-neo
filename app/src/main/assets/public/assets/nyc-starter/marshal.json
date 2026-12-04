@@ -1,0 +1,158 @@
+{
+  "id": "checkered-starter",
+  "startMarshal": true,
+  "nycFrames": [
+    {
+      "file": "nyc-starter/trench-coat.webp",
+      "canvasWidth": 52.644032921810705,
+      "canvasHeight": 86.92386831275721,
+      "anchorX": 30.4320987654321,
+      "anchorY": 86.92386831275721,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.039713541666666664,
+        0.0029296875,
+        0.23567708333333334,
+        0.48828125
+      ]
+    },
+    {
+      "file": "nyc-starter/trench-coat.webp",
+      "canvasWidth": 84.65020576131688,
+      "canvasHeight": 86.57407407407408,
+      "anchorX": 56.31687242798354,
+      "anchorY": 86.57407407407408,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.2890625,
+        0.0048828125,
+        0.6041666666666666,
+        0.48828125
+      ]
+    },
+    {
+      "file": "nyc-starter/trench-coat.webp",
+      "canvasWidth": 73.80658436213992,
+      "canvasHeight": 75.90534979423869,
+      "anchorX": 50.19547325102881,
+      "anchorY": 75.90534979423869,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.65234375,
+        0.064453125,
+        0.9270833333333334,
+        0.48828125
+      ]
+    },
+    {
+      "file": "nyc-starter/trench-coat.webp",
+      "canvasWidth": 61.03909465020576,
+      "canvasHeight": 75.90534979423869,
+      "anchorX": 19.063786008230455,
+      "anchorY": 75.90534979423869,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.07356770833333333,
+        0.5654296875,
+        0.30078125,
+        0.9892578125
+      ]
+    },
+    {
+      "file": "nyc-starter/trench-coat.webp",
+      "canvasWidth": 60.51440329218107,
+      "canvasHeight": 87.27366255144034,
+      "anchorX": 23.08641975308642,
+      "anchorY": 87.27366255144034,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.3880208333333333,
+        0.501953125,
+        0.61328125,
+        0.9892578125
+      ]
+    },
+    {
+      "file": "nyc-starter/trench-coat.webp",
+      "canvasWidth": 67.33539094650206,
+      "canvasHeight": 88.84773662551441,
+      "anchorX": 23.08641975308642,
+      "anchorY": 88.84773662551441,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.728515625,
+        0.4931640625,
+        0.9791666666666666,
+        0.9892578125
+      ]
+    }
+  ],
+  "fallFrames": [
+    {
+      "file": "nyc-starter/fall179.webp",
+      "canvasWidth": 55.45325779036827,
+      "canvasHeight": 65.25,
+      "anchorX": 20.517705382436258,
+      "anchorY": 65.25,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.0030241935483870967,
+        0.670316301703163,
+        0.23286290322580644,
+        0.9963503649635036
+      ]
+    },
+    {
+      "file": "nyc-starter/fall179.webp",
+      "canvasWidth": 46.66909090909091,
+      "canvasHeight": 46.5,
+      "anchorX": 18.200945454545455,
+      "anchorY": 46.5,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.23891129032258066,
+        0.670316301703163,
+        0.5100806451612904,
+        0.9963503649635036
+      ]
+    },
+    {
+      "file": "nyc-starter/fall179.webp",
+      "canvasWidth": 73.5,
+      "canvasHeight": 31.849999999999998,
+      "anchorX": 21.314999999999998,
+      "anchorY": 31.849999999999998,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.5161290322580645,
+        0.670316301703163,
+        0.7983870967741935,
+        0.8175182481751825
+      ]
+    },
+    {
+      "file": "nyc-starter/fall179.webp",
+      "canvasWidth": 33.54545454545455,
+      "canvasHeight": 54,
+      "anchorX": 13.082727272727274,
+      "anchorY": 54,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.8044354838709677,
+        0.670316301703163,
+        0.9717741935483871,
+        0.9963503649635036
+      ]
+    }
+  ]
+}

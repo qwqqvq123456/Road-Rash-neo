@@ -1,0 +1,98 @@
+// Street-visible Central Park edge: a walking path, planted verge and staggered
+// canopy. Keep this on the mapped park side; do not fill city blocks with grass.
+const treeNames=['plane-tree','honeylocust','zelkova'];
+const noise=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+
+export function installBrooklynParkBands(data){
+  const unit=256/data.metresPerSample;
+  for(let s=data.loop.brooklyn[0];s<data.bridges[1].firstSample;s++){
+    const p=data.route[s],a=data.route[s-1],b=data.route[s+1],length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    const ux=(b[0]-a[0])/length,uz=(b[1]-a[1])/length,bands=[[],[]];
+    for(const polygon of data.parks){
+      const intersections=[];
+      for(let i=0;i<polygon.length;i++){
+        const a=polygon[i],b=polygon[(i+1)%polygon.length];
+        const A=(a[0]-p[0])*ux+(a[1]-p[1])*uz,B=(b[0]-p[0])*ux+(b[1]-p[1])*uz;
+        if((A<=0)===(B<=0)||Math.abs(A-B)<1e-8)continue;
+        const t=-A/(B-A),x=a[0]+(b[0]-a[0])*t-p[0],z=a[1]+(b[1]-a[1])*t-p[1];
+        intersections.push((x*uz-z*ux)*unit);
+      }
+      intersections.sort((a,b)=>a-b);
+      for(let i=0;i+1<intersections.length;i+=2){
+        const left=intersections[i],right=intersections[i+1];
+        if(left< -930&&right<0&&right> -9000)bands[0].push([Math.max(930,-right),Math.min(10500,-left)]);
+        if(right>930&&left>0&&left<9000)bands[1].push([Math.max(930,left),Math.min(10500,right)]);
+      }
+    }
+    for(const side of [0,1])if(bands[side].length)data.nativeDisplay.parkBands[s*2+side]=bands[side];
+  }
+  return data;
+}
+
+export function parkLandscapeActors(data,kit){
+  const end=data.parkApproach.legs[1].end-5,route=data.routeSet.variants[0],actors=[];
+  const add=(name,s,x,mirror=false)=>{
+    const art=kit.props[name];if(!art)return;
+    actors.push({...art,id:'park-landscape-'+name+'-'+s,kind:'authored-street-object',
+      progress:Math.round(s*256),lateral:Math.round(x*256),height:20*256,roadRoute:route,mirror});
+  };
+  const crossing=s=>data.parkApproach.crossings.some(n=>Math.abs(s-n)<3);
+  for(let s=61,n=0;s<end;s+=6.1,n++){
+    if(crossing(s))continue;
+    // Three irregular depths leave openings to the lawns and path.
+    for(let layer=0;layer<3;layer++){
+      const at=s+noise(n*9+layer)*3.3;
+      const x=-1180-layer*1450-noise(n*5+layer)*900;
+      if(layer===0&&n%4===0)continue;
+      add(treeNames[(n+layer)%3],at,x,noise(n+layer)>.5);
+    }
+    if(n%4===1){
+      add('bench-guest-'+n%3,s,-1155,true);
+      add('potted-grass',s+1.6,-1000);
+    }
+    if(n%9===2)add('potted-yew',s+.8,-1350);
+  }
+  for(let s=data.loop.brooklyn[0]+3;s<data.bridges[1].firstSample-10;s+=7){
+    for(const side of [0,1])for(const [from,to] of data.nativeDisplay.parkBands[s*2+side]??[]){
+      const left=Math.max(930,from),right=Math.min(10500,to);
+      if(right-left<300)continue;
+      for(let i=0;i<2;i++)add(treeNames[(s+i)%3],s+i*1.3,(side?1:-1)*(left+70+(right-left-150)*noise(s+i)));
+    }
+  }
+  return actors;
+}
+
+export function drawParkLandscape(scene,data,emit,grass,walk){
+  if(!data?.parkApproach||!grass)return;
+  const end=data.parkApproach.legs[1].end-5;
+  const near=Math.max(51,Math.floor(scene.cameraProgress/256)),far=Math.min(end,near+70);
+  if(near>=end)return;
+  const route=data.routeSet.variants[0];
+  // Use the same one-station strips as the roadway so each slope and crest
+  // sorts against the corresponding sidewalk, including the far street rows.
+  const routePoint=(s,x,height)=>scene.architecture(s*256,x*256,height*256,route);
+  const edgeRow=s=>{
+    const drift=115*Math.sin(s*.036)+55*Math.cos(s*.071);
+    return [-930,-1080+drift*.15,-1260+drift*.15,-2900+drift,-3150+drift,-8600]
+      .map(x=>({point:routePoint(s,x,20),uv:[x/620,s/4]}));
+  };
+  let next=edgeRow(near);
+  for(let s=near;s<far;s++){
+    const start=next;
+    next=edgeRow(s+1);
+    if(data.parkApproach.crossings.some(n=>s<n+2&&s+1>n-2))continue;
+    for(let i=0;i<5;i++){
+      const corners=[next[i],next[i+1],start[i+1],start[i]];
+      if(!corners.every(c=>c.point))continue;
+      const path=i===1||i===3;
+      emit(corners.map(c=>c.point),path?[.74,.70,.59,1]:[.70,.90,.65,1],
+        path?walk?.texture:grass.texture,corners.map(c=>c.uv));
+    }
+    if(s%9<3){
+      const height=24+noise(s-s%9)*7;
+      const bed=[[s+1,-1420],[s+1,-1850],[s,-1850],[s,-1420]];
+      const points=bed.map(([station,x])=>routePoint(station,x,height));
+      if(points.every(Boolean))emit(points,[.42,.65,.42,1],grass.texture,bed.map(([station,x])=>[x/620,station/4]));
+    }
+  }
+}

@@ -1,0 +1,500 @@
+{
+  "formatVersion": 1,
+  "exeSha256": "73d7f9744b5b1a9482b3909950cdf3fe34119fe13d023b031e9c6739a60f18a2",
+  "languageSha256": "128ecbf6db9e1bec6f7b9cee7f339aaeb7a56371427d1c0eb4e64fbbbd73133a",
+  "characters": [
+    {
+      "id": "axle",
+      "name": "Axle",
+      "menuId": 1,
+      "profileIndex": 8,
+      "heightInches": 73,
+      "weightPounds": 183,
+      "strength": 7,
+      "capacity": 3000,
+      "initialWeapon": 2,
+      "initialWeapons": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "initialCash": 200,
+      "initialSpecId": 2,
+      "levelDefaultSpecIds": [
+        2,
+        4,
+        13,
+        9,
+        8
+      ],
+      "remap": 1,
+      "description": "A model bad boy, cruel and ruthless. Don't try to get on Axle's good side - he doesn't have one.",
+      "stats": "Height: 6′1″\nWeight: 183 lbs\nBike: 400cc Corsair Swallow\nCash: $200"
+    },
+    {
+      "id": "bose",
+      "name": "Bose Jefferson",
+      "menuId": 2,
+      "profileIndex": 7,
+      "heightInches": 75,
+      "weightPounds": 230,
+      "strength": 8,
+      "capacity": 4000,
+      "initialWeapon": 0,
+      "initialWeapons": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "initialCash": 500,
+      "initialSpecId": 3,
+      "levelDefaultSpecIds": [
+        3,
+        15,
+        7,
+        10,
+        8
+      ],
+      "remap": 2,
+      "description": "Don't be fooled by Bose's casual demeanor - his punch feels like a ten-car pileup on your head.",
+      "stats": "Height: 6′3″\nWeight: 230 lbs\nBike: 250cc Kamikaze ZYX 250\nCash: $500"
+    },
+    {
+      "id": "cydney",
+      "name": "Cydney Bass",
+      "menuId": 3,
+      "profileIndex": 2,
+      "heightInches": 63,
+      "weightPounds": 108,
+      "strength": 5,
+      "capacity": 2000,
+      "initialWeapon": 0,
+      "initialWeapons": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "initialCash": 1000,
+      "initialSpecId": 3,
+      "levelDefaultSpecIds": [
+        3,
+        15,
+        11,
+        10,
+        8
+      ],
+      "remap": 2,
+      "description": "A spoiled rich girl living on the edge. Treat Cyd right or she'll throw a tantrum in your face.",
+      "stats": "Height: 5′3″\nWeight: 108 lbs\nBike: 250cc Kamikaze ZYX 250\nCash: $1000"
+    },
+    {
+      "id": "jon",
+      "name": "Milwaukee Jon",
+      "menuId": 4,
+      "profileIndex": 5,
+      "heightInches": 74,
+      "weightPounds": 215,
+      "strength": 7,
+      "capacity": 3500,
+      "initialWeapon": 1,
+      "initialWeapons": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "initialCash": 400,
+      "initialSpecId": 2,
+      "levelDefaultSpecIds": [
+        2,
+        4,
+        11,
+        6,
+        8
+      ],
+      "remap": 1,
+      "description": "An ex-con with a death wish. Jon's daredevil style strikes fear in the hearts of seasoned riders.",
+      "stats": "Height: 6′2″\nWeight: 215 lbs\nBike: 400cc Corsair Swallow\nCash: $400"
+    },
+    {
+      "id": "pearl",
+      "name": "Pearl McKurdy",
+      "menuId": 5,
+      "profileIndex": 4,
+      "heightInches": 67,
+      "weightPounds": 118,
+      "strength": 5,
+      "capacity": 2500,
+      "initialWeapon": 2,
+      "initialWeapons": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "initialCash": 750,
+      "initialSpecId": 5,
+      "levelDefaultSpecIds": [
+        5,
+        4,
+        13,
+        9,
+        8
+      ],
+      "remap": 4,
+      "description": "A competitive and reckless retro-punk. Pearl lives for anarchy on the open road.",
+      "stats": "Height: 5′7″\nWeight: 118 lbs\nBike: 125cc Perro Pico\nCash: $750"
+    },
+    {
+      "id": "rhonda",
+      "name": "Rhonda the Rash",
+      "menuId": 6,
+      "profileIndex": 6,
+      "heightInches": 60,
+      "weightPounds": 145,
+      "strength": 6,
+      "capacity": 3500,
+      "initialWeapon": 0,
+      "initialWeapons": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "initialCash": 800,
+      "initialSpecId": 2,
+      "levelDefaultSpecIds": [
+        2,
+        4,
+        13,
+        9,
+        8
+      ],
+      "remap": 1,
+      "description": "A psychotic with rabies. This ex-New Yorker is as hard as asphalt and twice as rough.",
+      "stats": "Height: 5′0″\nWeight: 145 lbs\nBike: 400cc Corsair Swallow\nCash: $800"
+    },
+    {
+      "id": "jim",
+      "name": "Slim Jim",
+      "menuId": 7,
+      "profileIndex": 3,
+      "heightInches": 74,
+      "weightPounds": 142,
+      "strength": 6,
+      "capacity": 2500,
+      "initialWeapon": 1,
+      "initialWeapons": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "initialCash": 600,
+      "initialSpecId": 5,
+      "levelDefaultSpecIds": [
+        5,
+        15,
+        7,
+        6,
+        8
+      ],
+      "remap": 4,
+      "description": "Would've been the class clown if he hadn't dropped out. Voted “Most Likely to Die Young” by classmates.",
+      "stats": "Height: 6′2″\nWeight: 142 lbs\nBike: 125cc Perro Pico\nCash: $600"
+    },
+    {
+      "id": "mike",
+      "name": "Teflon Mike",
+      "menuId": 8,
+      "profileIndex": 1,
+      "heightInches": 74,
+      "weightPounds": 215,
+      "strength": 7,
+      "capacity": 3000,
+      "initialWeapon": 0,
+      "initialWeapons": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "initialCash": 500,
+      "initialSpecId": 2,
+      "levelDefaultSpecIds": [
+        2,
+        4,
+        13,
+        9,
+        8
+      ],
+      "remap": 1,
+      "description": "Dropped on his head at an early age, Mike is a gonzo wild man: fearless, unpredictable, brain damaged.",
+      "stats": "Height: 6′2″\nWeight: 215 lbs\nBike: 400cc Corsair Swallow\nCash: $500"
+    }
+  ],
+  "bikes": [
+    {
+      "specId": 1,
+      "nativeBikeIndex": 0,
+      "menuIndex": 0,
+      "name": "450cc Banzai Sport 450",
+      "modelName": "Sport 450",
+      "shortName": "Banzai",
+      "category": "rat",
+      "price": 4495,
+      "art": "showroom-rat-banzai",
+      "description": "Abused on tracks for six years, the “Sport” still handles well and can roar out of corners faster than some bikes twice its size.\n$4495\n60 HP/340 lbs\nHANDLING: Silky\nACCELERATION: Smooth\nTOP SPEED: Respectable"
+    },
+    {
+      "specId": 2,
+      "nativeBikeIndex": 1,
+      "menuIndex": 1,
+      "name": "400cc Corsair Swallow",
+      "modelName": "Swallow",
+      "shortName": "Corsair",
+      "category": "rat",
+      "price": 3249,
+      "art": "showroom-rat-corsair",
+      "description": "Other than admiring your reflection in the sparkling gas tank, don't expect to get much satisfaction out of this pussycat.\n$3249\n45 HP/310 lbs\nHANDLING: Sluggish\nACCELERATION: Imperceptible\nTOP SPEED: Non-negotiable"
+    },
+    {
+      "specId": 3,
+      "nativeBikeIndex": 2,
+      "menuIndex": 2,
+      "name": "250cc Kamikaze ZYX 250",
+      "modelName": "ZYX 250",
+      "shortName": "Kamikaze",
+      "category": "rat",
+      "price": 3497,
+      "art": "showroom-rat-kamikaze",
+      "description": "This little two-stroker has smoked some bigger bikes in its time. Now it just smokes.\n$3497\n50 HP/290 lbs\nHANDLING: Crisp\nACCELERATION: Moderate\nTOP SPEED: Sub-standard"
+    },
+    {
+      "specId": 5,
+      "nativeBikeIndex": 4,
+      "menuIndex": 3,
+      "name": "125cc Perro Pico",
+      "modelName": "Pico",
+      "shortName": "Perro",
+      "category": "rat",
+      "price": 2999,
+      "art": "showroom-rat-perro",
+      "description": "Quick Spanish-built two-stroke turns almost too fast. It has all the power of a leaf blower.\n$2999\n35 HP/200 lbs\nHANDLING: Superb\nACCELERATION: A bad joke\nTOP SPEED: Another bad joke"
+    },
+    {
+      "specId": 4,
+      "nativeBikeIndex": 3,
+      "menuIndex": 4,
+      "name": "500cc Killer Rat",
+      "modelName": "Rat",
+      "shortName": "Killer",
+      "category": "rat",
+      "price": 5489,
+      "art": "showroom-rat-killer",
+      "description": "This Frankenstein's Monster of the Rat Bike set, the Killer Rat is a composite of the remains of several wrecked cycles.\n$5489\n65 HP/390 lbs\nHANDLING: Average\nACCELERATION: Romping\nTOP SPEED: Killer"
+    },
+    {
+      "specId": 11,
+      "nativeBikeIndex": 10,
+      "menuIndex": 5,
+      "name": "750cc Diablo Vampiro",
+      "modelName": "Vampiro",
+      "shortName": "Diablo",
+      "category": "sport",
+      "price": 13796,
+      "art": "showroom-sport-diablo",
+      "description": "The Italian-made Vampiro combines blazing speed and sharp handling in a bike that devastates the competition.\n$13796\n90 HP/440 lbs\nHANDLING: Fluid\nACCELERATION: Racy\nTOP SPEED: Blurring"
+    },
+    {
+      "specId": 13,
+      "nativeBikeIndex": 12,
+      "menuIndex": 6,
+      "name": "750cc Kamikaze ZYX 750",
+      "modelName": "ZYX 750",
+      "shortName": "Kamikaze",
+      "category": "sport",
+      "price": 11988,
+      "art": "showroom-sport-kamikaze",
+      "description": "The ZYX 750 is much smoother and more stable than any competitive 750 on the road.\n$11988\n100 HP/510 lbs\nHANDLING: Slow and Steady\nACCELERATION: Hard\nTOP SPEED: Hara-kiri"
+    },
+    {
+      "specId": 15,
+      "nativeBikeIndex": 14,
+      "menuIndex": 7,
+      "name": "600cc Stiletto Aggressore",
+      "modelName": "Aggressore",
+      "shortName": "Stiletto",
+      "category": "sport",
+      "price": 6994,
+      "art": "showroom-sport-stiletto",
+      "description": "Perhaps the best buy in the shop, the Aggressore is a superbly-balanced machine.\n$6994\n75 HP/410 lbs\nHANDLING: Predictable\nACCELERATION: Strong\nTOP SPEED: Competitive"
+    },
+    {
+      "specId": 12,
+      "nativeBikeIndex": 11,
+      "menuIndex": 8,
+      "name": "1000cc DMG M10",
+      "modelName": "DMG M10",
+      "shortName": "DMG",
+      "category": "sport",
+      "price": 16875,
+      "art": "showroom-sport-dmg",
+      "description": "An extremely reliable heavyweight, the German-made DMG is a good mount for the Rasher who likes to brawl.\n$16875\n120 HP/515 lbs\nHANDLING: Stable\nACCELERATION: Moderate\nTOP SPEED: Hair-raising"
+    },
+    {
+      "specId": 14,
+      "nativeBikeIndex": 13,
+      "menuIndex": 9,
+      "name": "250cc Perro Grande",
+      "modelName": "Grande",
+      "shortName": "Perro",
+      "category": "sport",
+      "price": 9199,
+      "art": "showroom-sport-perro",
+      "description": "Socket-popping acceleration and surgical flickability: one of the slickest bikes in the world.\n$9199\n75 HP/280 lbs\nHANDLING: Fidgety\nACCELERATION: Socket-popping\nTOP SPEED: Blazing"
+    },
+    {
+      "specId": 6,
+      "nativeBikeIndex": 5,
+      "menuIndex": 10,
+      "name": "750/1100cc Banzai Super Sport",
+      "modelName": "Super Sport",
+      "shortName": "Banzai",
+      "category": "super",
+      "price": 29998,
+      "art": "showroom-super-banzai",
+      "description": "Middleweight on steroids, the Super Sport is Banzai's 1100 powerplant stuffed into a 750 chassis.\n$29998\n140 HP/450 lbs\nHANDLING: Twitchy\nACCELERATION: Explosive\nTOP SPEED: Fast!"
+    },
+    {
+      "specId": 8,
+      "nativeBikeIndex": 7,
+      "menuIndex": 11,
+      "name": "1000cc Diablo Vipera N",
+      "modelName": "Vipera N",
+      "shortName": "Diablo",
+      "category": "super",
+      "price": 40000,
+      "art": "showroom-super-diablo",
+      "description": "King of the Supers, the nitro Vipera is the most monstrous production bike ever to rule the road.\n$40000\n160 HP/490 lbs\nHANDLING: Orgasmic\nACCELERATION: Lethal\nTOP SPEED: Blinding"
+    },
+    {
+      "specId": 10,
+      "nativeBikeIndex": 9,
+      "menuIndex": 12,
+      "name": "900cc Stiletto Assassino N",
+      "modelName": "Assassino N",
+      "shortName": "Stiletto",
+      "category": "super",
+      "price": 34888,
+      "art": "showroom-super-stiletto",
+      "description": "Ultra-light 900 with nitrous muscle, the Assassino takes a steady hand to keep it aimed at the finish line.\n$34888\n140 HP/490 lbs\nHANDLING: Touchy\nACCELERATION: Stomping\nTOP SPEED: Alien"
+    },
+    {
+      "specId": 7,
+      "nativeBikeIndex": 6,
+      "menuIndex": 13,
+      "name": "600cc Corsair Raven N",
+      "modelName": "Raven N",
+      "shortName": "Corsair",
+      "category": "super",
+      "price": 18999,
+      "art": "showroom-super-corsair",
+      "description": "Quick steering, nitro and an unforgiving frame make it hard to hold a line at speed.\n$18999\n100 HP/430 lbs\nHANDLING: Lightning\nACCELERATION: Tissue-tearing\nTOP SPEED: Daunting"
+    },
+    {
+      "specId": 9,
+      "nativeBikeIndex": 8,
+      "menuIndex": 14,
+      "name": "750cc Kamikaze ZYX 750N",
+      "modelName": "ZYX 750N",
+      "shortName": "Kamikaze",
+      "category": "super",
+      "price": 21789,
+      "art": "showroom-super-kamikaze",
+      "description": "The nitro Kami ZYX is everything the Raven is, but its frame is more dynamic and provides a more stable ride than the 600.\n$21789\n120 HP/520 lbs\nHANDLING: Tight-turning\nACCELERATION: Tendon-wrenching\nTOP SPEED: Hairy"
+    }
+  ],
+  "categories": [
+    {
+      "id": "rat",
+      "name": "Rat Bikes",
+      "description": "Mechanized rodents of the urban jungle, they squeak, they crawl, and they leave droppings behind. Nearly disposable, Rat Bikes are perfect for the frequent crasher.",
+      "art": "rat-bikes"
+    },
+    {
+      "id": "sport",
+      "name": "Sport Bikes",
+      "description": "Featuring the fastest stock machines to hit the street, the Sport Bike class has something for everyone with a fat wallet and an addiction to blurred landscapes.",
+      "art": "sport-bikes"
+    },
+    {
+      "id": "super",
+      "name": "Super Bikes",
+      "description": "The ultimate in high-tech exotic-ware, Super Bikes were conceived for the discerning few who favor functional insanity over more common strains of psychoses.",
+      "art": "super-bikes"
+    }
+  ],
+  "prizes": [
+    1000,
+    750,
+    500,
+    400,
+    300,
+    250,
+    200,
+    160,
+    130,
+    100,
+    70,
+    50,
+    30,
+    20,
+    10
+  ],
+  "tradeInDivisor": 2,
+  "wreckChargeDivisor": 10,
+  "finePerLevel": 400,
+  "purchaseMessages": {
+    "owned": {
+      "title": "WAKE UP!",
+      "description": "You already own this bike."
+    },
+    "insufficient": {
+      "title": "IN YOUR DREAMS!",
+      "description": "Hit the road. You're scaring away the customers."
+    },
+    "purchased": {
+      "title": "CONGRATULATIONS!",
+      "description": "You've bought yourself a new bike. Keep the rubber side down!"
+    }
+  },
+  "sourceAddresses": {
+    "aliasMap": "0x415fc0",
+    "initialize": "0x41f5a0/0x41f630",
+    "profile": "0x405990/0x405c80",
+    "shop": "0x4215e0",
+    "prices": "0x468fc0",
+    "cash": "0x469000",
+    "racePrize": "0x421290",
+    "penalties": "0x4214e0",
+    "riderColor": "0x4460c0/0x446190"
+  },
+  "limitations": [
+    "Static artifact evidence; original executable was not run.",
+    "Alias remap is its initial bike row only. Current player colors must follow the currently owned SPEC.",
+    "Rider height is display metadata. Strength/capacity and weight have traced consumers.",
+    "Career save presentation and original result videos are separate from this pure state module."
+  ]
+}

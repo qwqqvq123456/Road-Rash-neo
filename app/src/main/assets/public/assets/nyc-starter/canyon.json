@@ -1,0 +1,166 @@
+{
+  "id": "canyon-flagger",
+  "startMarshal": true,
+  "frameTicks": [
+    3,
+    6,
+    6,
+    6,
+    6,
+    3
+  ],
+  "nycFrames": [
+    {
+      "file": "nyc-starter/canyon.webp",
+      "canvasWidth": 33.114155251141554,
+      "canvasHeight": 49.671232876712324,
+      "anchorX": 12.417808219178081,
+      "anchorY": 49.671232876712324,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.06705729166666667,
+        0.01953125,
+        0.259765625,
+        0.453125
+      ]
+    },
+    {
+      "file": "nyc-starter/canyon.webp",
+      "canvasWidth": 64.55022831050228,
+      "canvasHeight": 46.31506849315068,
+      "anchorX": 44.18949771689498,
+      "anchorY": 46.31506849315068,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.2701822916666667,
+        0.048828125,
+        0.6458333333333334,
+        0.453125
+      ]
+    },
+    {
+      "file": "nyc-starter/canyon.webp",
+      "canvasWidth": 50.00684931506849,
+      "canvasHeight": 46.09132420091324,
+      "anchorX": 28.41552511415525,
+      "anchorY": 46.09132420091324,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.6940104166666666,
+        0.05078125,
+        0.9850260416666666,
+        0.453125
+      ]
+    },
+    {
+      "file": "nyc-starter/canyon.webp",
+      "canvasWidth": 33.78538812785388,
+      "canvasHeight": 47.4337899543379,
+      "anchorX": 13.424657534246574,
+      "anchorY": 47.4337899543379,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.08203125,
+        0.5458984375,
+        0.2786458333333333,
+        0.9599609375
+      ]
+    },
+    {
+      "file": "nyc-starter/canyon.webp",
+      "canvasWidth": 53.474885844748854,
+      "canvasHeight": 51.34931506849315,
+      "anchorX": 32.21917808219178,
+      "anchorY": 51.34931506849315,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.3372395833333333,
+        0.51171875,
+        0.6484375,
+        0.9599609375
+      ]
+    },
+    {
+      "file": "nyc-starter/canyon.webp",
+      "canvasWidth": 33.114155251141554,
+      "canvasHeight": 49.671232876712324,
+      "anchorX": 12.417808219178081,
+      "anchorY": 49.671232876712324,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.06705729166666667,
+        0.01953125,
+        0.259765625,
+        0.453125
+      ]
+    }
+  ],
+  "fallFrames": [
+    {
+      "file": "nyc-starter/fall179.webp",
+      "canvasWidth": 57.965982404692085,
+      "canvasHeight": 69.6,
+      "anchorX": 21.44741348973607,
+      "anchorY": 69.6,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.0030241935483870967,
+        0.33698296836982966,
+        0.22782258064516128,
+        0.6630170316301703
+      ]
+    },
+    {
+      "file": "nyc-starter/fall179.webp",
+      "canvasWidth": 51.88923076923077,
+      "canvasHeight": 49.6,
+      "anchorX": 20.236800000000002,
+      "anchorY": 49.6,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.23387096774193547,
+        0.33698296836982966,
+        0.5080645161290323,
+        0.6532846715328468
+      ]
+    },
+    {
+      "file": "nyc-starter/fall179.webp",
+      "canvasWidth": 78.4,
+      "canvasHeight": 30.247450110864747,
+      "anchorX": 22.736,
+      "anchorY": 30.247450110864747,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.5141129032258065,
+        0.33698296836982966,
+        0.7963709677419355,
+        0.4683698296836983
+      ]
+    },
+    {
+      "file": "nyc-starter/fall179.webp",
+      "canvasWidth": 40.79213114754098,
+      "canvasHeight": 57.599999999999994,
+      "anchorX": 15.908931147540981,
+      "anchorY": 57.599999999999994,
+      "flags": 0,
+      "sourceScale": 512,
+      "uvRect": [
+        0.8024193548387096,
+        0.33698296836982966,
+        0.9939516129032258,
+        0.6630170316301703
+      ]
+    }
+  ]
+}

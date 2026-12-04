@@ -1,0 +1,110 @@
+{
+  "plane-tree": {
+    "file": "nyc-plaza103/plane-tree.webp",
+    "canvasHeight": 361,
+    "canvasWidth": 291.65,
+    "anchorY": 361,
+    "anchorX": 145.825,
+    "sourceScale": 512,
+    "flags": 0
+  },
+  "honeylocust": {
+    "file": "nyc-plaza103/honeylocust.webp",
+    "canvasHeight": 312,
+    "canvasWidth": 259.8632,
+    "anchorY": 312,
+    "anchorX": 129.9316,
+    "sourceScale": 512,
+    "flags": 0
+  },
+  "zelkova": {
+    "file": "nyc-plaza103/zelkova.webp",
+    "canvasHeight": 337,
+    "canvasWidth": 253.6368,
+    "anchorY": 337,
+    "anchorX": 126.8184,
+    "sourceScale": 512,
+    "flags": 0
+  },
+  "bistro-open": {
+    "file": "nyc-plaza103/bistro-open.webp",
+    "canvasHeight": 38,
+    "canvasWidth": 56.0656,
+    "anchorY": 38,
+    "anchorX": 28.0328,
+    "sourceScale": 512,
+    "flags": 0
+  },
+  "chair-cart": {
+    "file": "nyc-plaza103/chair-cart.webp",
+    "canvasHeight": 62,
+    "canvasWidth": 32.9016,
+    "anchorY": 62,
+    "anchorX": 16.4508,
+    "sourceScale": 512,
+    "flags": 0
+  },
+  "bistro-guests": {
+    "file": "nyc-plaza103/bistro-guests.webp",
+    "canvasHeight": 60,
+    "canvasWidth": 69.6774,
+    "anchorY": 60,
+    "anchorX": 34.8387,
+    "sourceScale": 512,
+    "flags": 0
+  },
+  "potted-yew": {
+    "file": "nyc-plaza103/potted-yew.webp",
+    "canvasHeight": 99,
+    "canvasWidth": 34.7803,
+    "anchorY": 99,
+    "anchorX": 17.3901,
+    "sourceScale": 512,
+    "flags": 0
+  },
+  "potted-serviceberry": {
+    "file": "nyc-plaza103/potted-serviceberry.webp",
+    "canvasHeight": 142,
+    "canvasWidth": 106.3132,
+    "anchorY": 142,
+    "anchorX": 53.1566,
+    "sourceScale": 512,
+    "flags": 0
+  },
+  "potted-grass": {
+    "file": "nyc-plaza103/potted-grass.webp",
+    "canvasHeight": 49,
+    "canvasWidth": 42.3548,
+    "anchorY": 49,
+    "anchorX": 21.1774,
+    "sourceScale": 512,
+    "flags": 0
+  },
+  "bench-guest-0": {
+    "file": "nyc-plaza103/bench-guest-0.webp",
+    "canvasHeight": 69.6164,
+    "canvasWidth": 48.1187,
+    "anchorY": 69.6164,
+    "anchorX": 8.5388,
+    "sourceScale": 512,
+    "flags": 0
+  },
+  "bench-guest-1": {
+    "file": "nyc-plaza103/bench-guest-1.webp",
+    "canvasHeight": 68.64,
+    "canvasWidth": 42.24,
+    "anchorY": 68.64,
+    "anchorX": 7.2356,
+    "sourceScale": 512,
+    "flags": 0
+  },
+  "bench-guest-2": {
+    "file": "nyc-plaza103/bench-guest-2.webp",
+    "canvasHeight": 72.7615,
+    "canvasWidth": 56.211,
+    "anchorY": 72.7615,
+    "anchorX": 8.9817,
+    "sourceScale": 512,
+    "flags": 0
+  }
+}

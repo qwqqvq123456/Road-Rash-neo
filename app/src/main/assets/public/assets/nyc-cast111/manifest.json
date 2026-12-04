@@ -1,0 +1,1962 @@
+{
+  "midtown": [
+    {
+      "id": "midtown-01",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 37.6624,
+          "canvasHeight": 78.6286,
+          "anchorX": 18.4766,
+          "anchorY": 78.6286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.01857143,
+            0.00793651,
+            0.18142857,
+            0.24404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 37.3321,
+          "canvasHeight": 78.6286,
+          "anchorX": 18.3747,
+          "anchorY": 78.6286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.01857143,
+            0.25793651,
+            0.18,
+            0.49404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "midtown-02",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 39.4372,
+          "canvasHeight": 80.9143,
+          "anchorX": 21.1553,
+          "anchorY": 80.9143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.21714286,
+            0.00793651,
+            0.38285714,
+            0.24404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 38.4173,
+          "canvasHeight": 80.9143,
+          "anchorX": 19.9612,
+          "anchorY": 80.9143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.21857143,
+            0.25793651,
+            0.38,
+            0.49404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "midtown-03",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 38.0773,
+          "canvasHeight": 76.8,
+          "anchorX": 19.4116,
+          "anchorY": 76.8,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.41571429,
+            0.00793651,
+            0.58428571,
+            0.24404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 37.7546,
+          "canvasHeight": 76.8,
+          "anchorX": 18.6928,
+          "anchorY": 76.8,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.41571429,
+            0.25793651,
+            0.58285714,
+            0.49404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "midtown-04",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 37.2591,
+          "canvasHeight": 83.6571,
+          "anchorX": 17.04,
+          "anchorY": 83.6571,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.62428571,
+            0.00793651,
+            0.77571429,
+            0.24404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 35.5016,
+          "canvasHeight": 83.6571,
+          "anchorX": 16.6923,
+          "anchorY": 83.6571,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.62714286,
+            0.25793651,
+            0.77142857,
+            0.49404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "midtown-05",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 40.9661,
+          "canvasHeight": 78.6286,
+          "anchorX": 14.9444,
+          "anchorY": 78.6286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.81142857,
+            0.00793651,
+            0.98857143,
+            0.24404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 40.3054,
+          "canvasHeight": 78.6286,
+          "anchorX": 15.0677,
+          "anchorY": 78.6286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.81285714,
+            0.25793651,
+            0.98714286,
+            0.49404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "midtown-06",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 35.6956,
+          "canvasHeight": 84.1143,
+          "anchorX": 18.1992,
+          "anchorY": 84.1143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.02714286,
+            0.50793651,
+            0.17142857,
+            0.74404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 36.4024,
+          "canvasHeight": 84.1143,
+          "anchorX": 18.5824,
+          "anchorY": 84.1143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.02571429,
+            0.75793651,
+            0.17285714,
+            0.99404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "midtown-07",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 36.5676,
+          "canvasHeight": 76.3429,
+          "anchorX": 18.6558,
+          "anchorY": 76.3429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.21857143,
+            0.50793651,
+            0.38142857,
+            0.74404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 38.1714,
+          "canvasHeight": 76.3429,
+          "anchorX": 19.3405,
+          "anchorY": 76.3429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.21428571,
+            0.75793651,
+            0.38428571,
+            0.99404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "midtown-08",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 36.6002,
+          "canvasHeight": 84.5714,
+          "anchorX": 18.2294,
+          "anchorY": 84.5714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.42571429,
+            0.50793651,
+            0.57285714,
+            0.74404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 37.3109,
+          "canvasHeight": 84.5714,
+          "anchorX": 17.9828,
+          "anchorY": 84.5714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.42428571,
+            0.75793651,
+            0.57428571,
+            0.99404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "midtown-09",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 41.5369,
+          "canvasHeight": 77.7143,
+          "anchorX": 23.0855,
+          "anchorY": 77.7143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.61142857,
+            0.51388889,
+            0.78857143,
+            0.74404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 43.2133,
+          "canvasHeight": 77.7143,
+          "anchorX": 23.7921,
+          "anchorY": 77.7143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.61142857,
+            0.77281746,
+            0.78857143,
+            0.99404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "midtown-10",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 29.8891,
+          "canvasHeight": 78.1714,
+          "anchorX": 14.5943,
+          "anchorY": 78.1714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.83428571,
+            0.50793651,
+            0.96428571,
+            0.74404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/midtown.webp",
+          "canvasWidth": 34.1589,
+          "canvasHeight": 78.1714,
+          "anchorX": 14.3814,
+          "anchorY": 78.1714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.82571429,
+            0.75793651,
+            0.97428571,
+            0.99404762
+          ]
+        }
+      ]
+    }
+  ],
+  "nomad": [
+    {
+      "id": "nomad-01",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 39.7196,
+          "canvasHeight": 83.6571,
+          "anchorX": 19.2811,
+          "anchorY": 83.6571,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.01857143,
+            0.00634921,
+            0.18,
+            0.1952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 36.5561,
+          "canvasHeight": 83.6571,
+          "anchorX": 17.9636,
+          "anchorY": 83.6571,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.02571429,
+            0.20634921,
+            0.17428571,
+            0.3952381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nomad-02",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 36.6387,
+          "canvasHeight": 80.0,
+          "anchorX": 16.5656,
+          "anchorY": 80.0,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.22142857,
+            0.00634921,
+            0.37714286,
+            0.1952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 35.9664,
+          "canvasHeight": 80.0,
+          "anchorX": 16.6849,
+          "anchorY": 80.0,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.22285714,
+            0.20634921,
+            0.37571429,
+            0.3952381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nomad-03",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 32.5224,
+          "canvasHeight": 75.8857,
+          "anchorX": 16.5264,
+          "anchorY": 75.8857,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.42714286,
+            0.00634921,
+            0.57285714,
+            0.1952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 33.1601,
+          "canvasHeight": 75.8857,
+          "anchorX": 16.5939,
+          "anchorY": 75.8857,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.42571429,
+            0.20634921,
+            0.57428571,
+            0.3952381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nomad-04",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 37.7373,
+          "canvasHeight": 80.9143,
+          "anchorX": 18.1863,
+          "anchorY": 80.9143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.62,
+            0.00634921,
+            0.77857143,
+            0.1952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 34.6776,
+          "canvasHeight": 80.9143,
+          "anchorX": 17.2974,
+          "anchorY": 80.9143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.62714286,
+            0.20634921,
+            0.77285714,
+            0.3952381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nomad-05",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 38.2271,
+          "canvasHeight": 85.0286,
+          "anchorX": 17.9263,
+          "anchorY": 85.0286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.82285714,
+            0.00634921,
+            0.97571429,
+            0.1952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 37.1553,
+          "canvasHeight": 85.0286,
+          "anchorX": 17.7186,
+          "anchorY": 85.0286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.82571429,
+            0.20634921,
+            0.97428571,
+            0.3952381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nomad-06",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 37.7719,
+          "canvasHeight": 78.1714,
+          "anchorX": 20.4098,
+          "anchorY": 78.1714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.01714286,
+            0.40634921,
+            0.18142857,
+            0.5952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 40.8998,
+          "canvasHeight": 78.1714,
+          "anchorX": 19.9546,
+          "anchorY": 78.1714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.01142857,
+            0.60714286,
+            0.18857143,
+            0.7952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 26.933,
+          "canvasHeight": 78.1714,
+          "anchorX": 12.6832,
+          "anchorY": 78.1714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.04142857,
+            0.80634921,
+            0.15857143,
+            0.9952381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nomad-07",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 33.3503,
+          "canvasHeight": 81.8286,
+          "anchorX": 16.4928,
+          "anchorY": 81.8286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.23,
+            0.40634921,
+            0.36857143,
+            0.5952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 36.7885,
+          "canvasHeight": 81.8286,
+          "anchorX": 18.1318,
+          "anchorY": 81.8286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.22285714,
+            0.60634921,
+            0.37571429,
+            0.7952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 30.9436,
+          "canvasHeight": 81.8286,
+          "anchorX": 15.3766,
+          "anchorY": 81.8286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.23571429,
+            0.80634921,
+            0.36428571,
+            0.9952381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nomad-08",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 34.5277,
+          "canvasHeight": 76.8,
+          "anchorX": 16.6817,
+          "anchorY": 76.8,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.42285714,
+            0.40634921,
+            0.57571429,
+            0.5952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 36.4639,
+          "canvasHeight": 76.8,
+          "anchorX": 17.9207,
+          "anchorY": 76.8,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.41857143,
+            0.60634921,
+            0.58,
+            0.7952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 30.0101,
+          "canvasHeight": 76.8,
+          "anchorX": 15.0894,
+          "anchorY": 76.8,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.43285714,
+            0.80634921,
+            0.56571429,
+            0.9952381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nomad-09",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 38.2425,
+          "canvasHeight": 82.7429,
+          "anchorX": 18.4855,
+          "anchorY": 82.7429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.62142857,
+            0.40634921,
+            0.77857143,
+            0.5952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 39.2855,
+          "canvasHeight": 82.7429,
+          "anchorX": 18.0054,
+          "anchorY": 82.7429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.61857143,
+            0.60634921,
+            0.78,
+            0.7952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 33.3753,
+          "canvasHeight": 82.7429,
+          "anchorX": 16.5584,
+          "anchorY": 82.7429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.63142857,
+            0.80634921,
+            0.76857143,
+            0.9952381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nomad-10",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 33.5001,
+          "canvasHeight": 74.5143,
+          "anchorX": 15.1769,
+          "anchorY": 74.5143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.82285714,
+            0.40634921,
+            0.97571429,
+            0.5952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 32.8739,
+          "canvasHeight": 74.5143,
+          "anchorX": 14.6295,
+          "anchorY": 74.5143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.82428571,
+            0.60634921,
+            0.97428571,
+            0.7952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/nomad.webp",
+          "canvasWidth": 27.2384,
+          "canvasHeight": 74.5143,
+          "anchorX": 13.3899,
+          "anchorY": 74.5143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.83714286,
+            0.80634921,
+            0.96142857,
+            0.9952381
+          ]
+        }
+      ]
+    }
+  ],
+  "flatiron": [
+    {
+      "id": "flatiron-01",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 36.1297,
+          "canvasHeight": 78.1714,
+          "anchorX": 19.1822,
+          "anchorY": 78.1714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.02142857,
+            0.00634921,
+            0.17857143,
+            0.1952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 35.4727,
+          "canvasHeight": 78.1714,
+          "anchorX": 17.8384,
+          "anchorY": 78.1714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.02285714,
+            0.20634921,
+            0.17714286,
+            0.3952381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flatiron-02",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 35.1136,
+          "canvasHeight": 82.7429,
+          "anchorX": 16.9015,
+          "anchorY": 82.7429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.22714286,
+            0.00634921,
+            0.37142857,
+            0.1952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 38.5902,
+          "canvasHeight": 82.7429,
+          "anchorX": 18.5641,
+          "anchorY": 82.7429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.22,
+            0.20634921,
+            0.37857143,
+            0.3952381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flatiron-03",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 40.0709,
+          "canvasHeight": 74.9714,
+          "anchorX": 19.1196,
+          "anchorY": 74.9714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.41142857,
+            0.01111111,
+            0.58857143,
+            0.1952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 40.0709,
+          "canvasHeight": 74.9714,
+          "anchorX": 18.9448,
+          "anchorY": 74.9714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.41142857,
+            0.21111111,
+            0.58857143,
+            0.3952381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flatiron-04",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 34.5585,
+          "canvasHeight": 79.0857,
+          "anchorX": 16.2835,
+          "anchorY": 79.0857,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.62571429,
+            0.00634921,
+            0.77428571,
+            0.1952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 36.5522,
+          "canvasHeight": 79.0857,
+          "anchorX": 16.9086,
+          "anchorY": 79.0857,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.62142857,
+            0.20634921,
+            0.77857143,
+            0.3952381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flatiron-05",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 41.3695,
+          "canvasHeight": 81.3714,
+          "anchorX": 19.4402,
+          "anchorY": 81.3714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.81285714,
+            0.00634921,
+            0.98571429,
+            0.1952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 43.1199,
+          "canvasHeight": 81.3714,
+          "anchorX": 19.8751,
+          "anchorY": 81.3714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.81142857,
+            0.20952381,
+            0.98857143,
+            0.3952381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flatiron-06",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 40.1537,
+          "canvasHeight": 84.5714,
+          "anchorX": 18.5329,
+          "anchorY": 84.5714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.01857143,
+            0.40634921,
+            0.18,
+            0.5952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 39.443,
+          "canvasHeight": 84.5714,
+          "anchorX": 17.694,
+          "anchorY": 84.5714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.02,
+            0.60634921,
+            0.17857143,
+            0.7952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 32.3361,
+          "canvasHeight": 84.5714,
+          "anchorX": 16.0181,
+          "anchorY": 84.5714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.03428571,
+            0.80634921,
+            0.16428571,
+            0.9952381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flatiron-07",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 39.6639,
+          "canvasHeight": 80.0,
+          "anchorX": 21.2173,
+          "anchorY": 80.0,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.21571429,
+            0.40634921,
+            0.38428571,
+            0.5952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 41.0084,
+          "canvasHeight": 80.0,
+          "anchorX": 19.5203,
+          "anchorY": 80.0,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.21285714,
+            0.60634921,
+            0.38714286,
+            0.7952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 31.2605,
+          "canvasHeight": 80.0,
+          "anchorX": 15.2159,
+          "anchorY": 80.0,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.23285714,
+            0.80634921,
+            0.36571429,
+            0.9952381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flatiron-08",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 37.8199,
+          "canvasHeight": 81.8286,
+          "anchorX": 17.3672,
+          "anchorY": 81.8286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.42142857,
+            0.40634921,
+            0.57857143,
+            0.5952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 35.4132,
+          "canvasHeight": 81.8286,
+          "anchorX": 15.9122,
+          "anchorY": 81.8286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.42571429,
+            0.60634921,
+            0.57285714,
+            0.7952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 27.8492,
+          "canvasHeight": 81.8286,
+          "anchorX": 13.5646,
+          "anchorY": 81.8286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.44142857,
+            0.80634921,
+            0.55714286,
+            0.9952381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flatiron-09",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 38.304,
+          "canvasHeight": 77.2571,
+          "anchorX": 18.6229,
+          "anchorY": 77.2571,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.61571429,
+            0.40634921,
+            0.78428571,
+            0.5952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 36.3563,
+          "canvasHeight": 77.2571,
+          "anchorX": 16.8691,
+          "anchorY": 77.2571,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.62,
+            0.60634921,
+            0.78,
+            0.7952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 29.2149,
+          "canvasHeight": 77.2571,
+          "anchorX": 15.1977,
+          "anchorY": 77.2571,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.63571429,
+            0.80634921,
+            0.76428571,
+            0.9952381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flatiron-10",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 39.5525,
+          "canvasHeight": 80.4571,
+          "anchorX": 18.174,
+          "anchorY": 80.4571,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.81571429,
+            0.40634921,
+            0.98285714,
+            0.5952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 36.848,
+          "canvasHeight": 80.4571,
+          "anchorX": 16.7428,
+          "anchorY": 80.4571,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.82142857,
+            0.60634921,
+            0.97714286,
+            0.7952381
+          ]
+        },
+        {
+          "file": "nyc-cast111/flatiron.webp",
+          "canvasWidth": 27.7205,
+          "canvasHeight": 80.4571,
+          "anchorX": 13.3622,
+          "anchorY": 80.4571,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.84142857,
+            0.80634921,
+            0.95857143,
+            0.9952381
+          ]
+        }
+      ]
+    }
+  ],
+  "union": [
+    {
+      "id": "union-01",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 32.0096,
+          "canvasHeight": 75.4286,
+          "anchorX": 15.5755,
+          "anchorY": 75.4286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.02714286,
+            0.00793651,
+            0.17142857,
+            0.24404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 36.1297,
+          "canvasHeight": 75.4286,
+          "anchorX": 15.068,
+          "anchorY": 75.4286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.01857143,
+            0.25793651,
+            0.18142857,
+            0.49404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "union-02",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 28.898,
+          "canvasHeight": 80.9143,
+          "anchorX": 14.5653,
+          "anchorY": 80.9143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.23857143,
+            0.00793651,
+            0.36,
+            0.24404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 29.2379,
+          "canvasHeight": 80.9143,
+          "anchorX": 15.1038,
+          "anchorY": 80.9143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.23857143,
+            0.25793651,
+            0.36142857,
+            0.49404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "union-03",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 33.9592,
+          "canvasHeight": 77.7143,
+          "anchorX": 17.3854,
+          "anchorY": 77.7143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.42571429,
+            0.00793651,
+            0.57428571,
+            0.24404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 33.6327,
+          "canvasHeight": 77.7143,
+          "anchorX": 17.2191,
+          "anchorY": 77.7143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.42571429,
+            0.25793651,
+            0.57285714,
+            0.49404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "union-04",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 36.0951,
+          "canvasHeight": 79.5429,
+          "anchorX": 18.5103,
+          "anchorY": 79.5429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.62285714,
+            0.00793651,
+            0.77714286,
+            0.24404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 38.4346,
+          "canvasHeight": 79.5429,
+          "anchorX": 18.7499,
+          "anchorY": 79.5429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.61714286,
+            0.25793651,
+            0.78142857,
+            0.49404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "union-05",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 36.9248,
+          "canvasHeight": 81.3714,
+          "anchorX": 17.97,
+          "anchorY": 81.3714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.82285714,
+            0.00793651,
+            0.97714286,
+            0.24404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 39.3181,
+          "canvasHeight": 81.3714,
+          "anchorX": 16.8949,
+          "anchorY": 81.3714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.81714286,
+            0.25793651,
+            0.98142857,
+            0.49404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "union-06",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 33.5001,
+          "canvasHeight": 74.5143,
+          "anchorX": 16.2409,
+          "anchorY": 74.5143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.02285714,
+            0.50793651,
+            0.17571429,
+            0.74404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 32.2478,
+          "canvasHeight": 74.5143,
+          "anchorX": 14.7538,
+          "anchorY": 74.5143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.02571429,
+            0.75793651,
+            0.17285714,
+            0.99404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "union-07",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 34.0014,
+          "canvasHeight": 76.3429,
+          "anchorX": 15.1938,
+          "anchorY": 76.3429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.22428571,
+            0.50793651,
+            0.37571429,
+            0.74404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 31.7561,
+          "canvasHeight": 76.3429,
+          "anchorX": 14.6489,
+          "anchorY": 76.3429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.22857143,
+            0.75793651,
+            0.37,
+            0.99404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "union-08",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 37.3109,
+          "canvasHeight": 84.5714,
+          "anchorX": 17.0303,
+          "anchorY": 84.5714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.42428571,
+            0.50793651,
+            0.57428571,
+            0.74404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 31.2701,
+          "canvasHeight": 84.5714,
+          "anchorX": 15.1348,
+          "anchorY": 84.5714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.43714286,
+            0.75793651,
+            0.56285714,
+            0.99404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "union-09",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 33.7556,
+          "canvasHeight": 79.5429,
+          "anchorX": 15.5128,
+          "anchorY": 79.5429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.62714286,
+            0.50793651,
+            0.77142857,
+            0.74404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 32.0845,
+          "canvasHeight": 79.5429,
+          "anchorX": 15.7002,
+          "anchorY": 79.5429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.63142857,
+            0.75793651,
+            0.76857143,
+            0.99404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "union-10",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 36.3409,
+          "canvasHeight": 78.6286,
+          "anchorX": 17.5547,
+          "anchorY": 78.6286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.82142857,
+            0.50793651,
+            0.97857143,
+            0.74404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/union.webp",
+          "canvasWidth": 33.698,
+          "canvasHeight": 78.6286,
+          "anchorX": 16.0069,
+          "anchorY": 78.6286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.82714286,
+            0.75793651,
+            0.97285714,
+            0.99404762
+          ]
+        }
+      ]
+    }
+  ],
+  "east-river": [
+    {
+      "id": "east-river-01",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 33.9899,
+          "canvasHeight": 72.2286,
+          "anchorX": 16.3125,
+          "anchorY": 72.2286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.02,
+            0.00793651,
+            0.18,
+            0.24404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 31.5621,
+          "canvasHeight": 72.2286,
+          "anchorX": 14.968,
+          "anchorY": 72.2286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.02571429,
+            0.25793651,
+            0.17428571,
+            0.49404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "east-river-02",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 38.5902,
+          "canvasHeight": 82.7429,
+          "anchorX": 18.5077,
+          "anchorY": 82.7429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.22,
+            0.00793651,
+            0.37857143,
+            0.24404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 33.0276,
+          "canvasHeight": 82.7429,
+          "anchorX": 16.7307,
+          "anchorY": 82.7429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.23142857,
+            0.25793651,
+            0.36714286,
+            0.49404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "east-river-03",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 36.3774,
+          "canvasHeight": 80.9143,
+          "anchorX": 17.9541,
+          "anchorY": 80.9143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.42285714,
+            0.00793651,
+            0.57571429,
+            0.24404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 31.9577,
+          "canvasHeight": 80.9143,
+          "anchorX": 15.5919,
+          "anchorY": 80.9143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.43285714,
+            0.25793651,
+            0.56714286,
+            0.49404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "east-river-04",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 33.1736,
+          "canvasHeight": 78.1714,
+          "anchorX": 17.3362,
+          "anchorY": 78.1714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.62714286,
+            0.00793651,
+            0.77142857,
+            0.24404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 36.1297,
+          "canvasHeight": 78.1714,
+          "anchorX": 16.8031,
+          "anchorY": 78.1714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.62142857,
+            0.25793651,
+            0.77857143,
+            0.49404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "east-river-05",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 43.9433,
+          "canvasHeight": 85.0286,
+          "anchorX": 21.8568,
+          "anchorY": 85.0286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.81142857,
+            0.00793651,
+            0.98714286,
+            0.24404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 40.728,
+          "canvasHeight": 85.0286,
+          "anchorX": 20.3488,
+          "anchorY": 85.0286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.81857143,
+            0.25793651,
+            0.98142857,
+            0.49404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "east-river-06",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 34.3357,
+          "canvasHeight": 74.9714,
+          "anchorX": 16.0341,
+          "anchorY": 74.9714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.02142857,
+            0.50793651,
+            0.17714286,
+            0.74404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 32.4456,
+          "canvasHeight": 74.9714,
+          "anchorX": 15.9537,
+          "anchorY": 74.9714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.02571429,
+            0.75793651,
+            0.17285714,
+            0.99404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "east-river-07",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 37.7373,
+          "canvasHeight": 80.9143,
+          "anchorX": 18.0855,
+          "anchorY": 80.9143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.22,
+            0.50793651,
+            0.37857143,
+            0.74404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 32.9777,
+          "canvasHeight": 80.9143,
+          "anchorX": 15.7902,
+          "anchorY": 80.9143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.23,
+            0.75793651,
+            0.36857143,
+            0.99404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "east-river-08",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 31.7964,
+          "canvasHeight": 85.0286,
+          "anchorX": 16.1979,
+          "anchorY": 85.0286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.43571429,
+            0.50793651,
+            0.56285714,
+            0.74404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 35.369,
+          "canvasHeight": 85.0286,
+          "anchorX": 17.1898,
+          "anchorY": 85.0286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.42857143,
+            0.75793651,
+            0.57,
+            0.99404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "east-river-09",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 37.1092,
+          "canvasHeight": 76.8,
+          "anchorX": 18.3671,
+          "anchorY": 76.8,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.61714286,
+            0.50793651,
+            0.78142857,
+            0.74404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 32.2689,
+          "canvasHeight": 76.8,
+          "anchorX": 15.0381,
+          "anchorY": 76.8,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.62857143,
+            0.75793651,
+            0.77142857,
+            0.99404762
+          ]
+        }
+      ]
+    },
+    {
+      "id": "east-river-10",
+      "frontStride": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 37.0017,
+          "canvasHeight": 78.6286,
+          "anchorX": 18.4931,
+          "anchorY": 78.6286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.82,
+            0.50793651,
+            0.98,
+            0.74404762
+          ]
+        },
+        {
+          "file": "nyc-cast111/east-river.webp",
+          "canvasWidth": 31.7157,
+          "canvasHeight": 78.6286,
+          "anchorX": 15.2611,
+          "anchorY": 78.6286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.83142857,
+            0.75793651,
+            0.96857143,
+            0.99404762
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "sourceEXESHA256": "73d7f9744b5b1a9482b3909950cdf3fe34119fe13d023b031e9c6739a60f18a2",
+  "player": "Player",
+  "demo": "Demo Mode",
+  "thrash": "Thrash",
+  "aliases": [
+    "Thrash",
+    "Axle",
+    "Bose",
+    "Cydney",
+    "Jon",
+    "Pearl",
+    "Rhonda",
+    "Jim",
+    "Mike"
+  ],
+  "relationships": [
+    "Player",
+    "Mike",
+    "Cydney",
+    "Jim",
+    "Pearl",
+    "Jon",
+    "Rhonda",
+    "Bose",
+    "Axle"
+  ],
+  "generic": {
+    "CITY": [
+      "Eric",
+      "Buzz",
+      "Druid",
+      "Hog",
+      "Serge",
+      "Slash"
+    ],
+    "HIWAY": [
+      "Rich",
+      "Max",
+      "Ollie",
+      "Sid",
+      "Spike",
+      "Zippy"
+    ],
+    "MEDLY": [
+      "Sam",
+      "Buffy",
+      "Chino",
+      "Felix",
+      "Roz",
+      "Slater"
+    ],
+    "NAPA": [
+      "Satish",
+      "Ikira",
+      "Jorg",
+      "P.E.No.1",
+      "Stud",
+      "Sven"
+    ],
+    "CANYN": [
+      "Charley",
+      "Dex",
+      "Driller",
+      "Grubb",
+      "Gunther",
+      "Spud"
+    ]
+  },
+  "honestPhil": [
+    "Honest Phil",
+    "Tamil Vistini",
+    "Magenta",
+    "Kinsel Andara",
+    "Ryder Zanta Storm",
+    "Vida"
+  ],
+  "veldaar": [
+    "Veldaar",
+    "Nuügi",
+    "Loki",
+    "Lars",
+    "Knrph",
+    "Jörgi"
+  ],
+  "police": [
+    "Ortega",
+    "Marshall",
+    "O'Leary",
+    "O'Shea",
+    "Flynn",
+    "Kelly",
+    "Krupke",
+    "."
+  ]
+}

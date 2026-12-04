@@ -1,0 +1,153 @@
+{
+  "groups": [
+    {
+      "file": "nyc-square/group-0.webp",
+      "canvasHeight": 81,
+      "canvasWidth": 101.025,
+      "anchorY": 81,
+      "anchorX": 50.5125,
+      "sourceScale": 512
+    },
+    {
+      "file": "nyc-square/group-1.webp",
+      "canvasHeight": 82,
+      "canvasWidth": 129.533,
+      "anchorY": 82,
+      "anchorX": 64.7665,
+      "sourceScale": 512
+    },
+    {
+      "file": "nyc-square/group-2.webp",
+      "canvasHeight": 81,
+      "canvasWidth": 121.277,
+      "anchorY": 81,
+      "anchorX": 60.6385,
+      "sourceScale": 512
+    },
+    {
+      "file": "nyc-square/group-3.webp",
+      "canvasHeight": 80,
+      "canvasWidth": 148.852,
+      "anchorY": 80,
+      "anchorX": 74.426,
+      "sourceScale": 512
+    },
+    {
+      "file": "nyc-square/group-4.webp",
+      "canvasHeight": 60,
+      "canvasWidth": 121.348,
+      "anchorY": 60,
+      "anchorX": 60.674,
+      "sourceScale": 512
+    },
+    {
+      "file": "nyc-v100/cafe-pair.webp",
+      "canvasHeight": 61,
+      "canvasWidth": 67.10000000000001,
+      "anchorY": 61,
+      "anchorX": 33.550000000000004,
+      "sourceScale": 512,
+      "flags": 0
+    }
+  ],
+  "displays": [
+    "nyc-square104/spot-0.webp",
+    "nyc-square104/spot-1.webp",
+    "nyc-square104/spot-2.webp",
+    "nyc-square104/spot-3.webp",
+    "nyc-square104/spot-4.webp",
+    "nyc-square104/spot-5.webp",
+    "nyc-square104/velvet-marquee.webp",
+    "nyc-square104/citra-marquee.webp",
+    "nyc-square104/relay-square.webp",
+    "nyc-square104/lunar-square.webp",
+    "nyc-square104/fold-square.webp",
+    "nyc-square104/orbit-square.webp",
+    "nyc-square104/crimson-spine.webp"
+  ],
+  "cabs": [
+    {
+      "file": "nyc-square/group-cab-0.webp",
+      "canvasHeight": 75,
+      "canvasWidth": 88.5,
+      "anchorY": 75,
+      "anchorX": 44.25,
+      "sourceScale": 512
+    },
+    {
+      "file": "nyc-square/group-cab-1.webp",
+      "canvasHeight": 82,
+      "canvasWidth": 78.72,
+      "anchorY": 82,
+      "anchorX": 39.36,
+      "sourceScale": 512
+    },
+    {
+      "file": "nyc-square/group-cab-2.webp",
+      "canvasHeight": 69,
+      "canvasWidth": 97.043,
+      "anchorY": 69,
+      "anchorX": 48.5215,
+      "sourceScale": 512
+    }
+  ],
+  "shops": {
+    "1557-grand-slam": "nyc-square/1557-grand-slam.webp",
+    "1567-w-podium": "nyc-square/1567-w-podium.webp",
+    "1567-w-north": "nyc-square/1567-w-north.webp"
+  },
+  "motionDisplays": {
+    "nyc-square104/spot-0.webp": {
+      "file": "nyc-square106/spot-0.webp",
+      "motion": 1
+    },
+    "nyc-square104/spot-1.webp": {
+      "file": "nyc-square106/spot-1.webp",
+      "motion": 2
+    },
+    "nyc-square104/spot-2.webp": {
+      "file": "nyc-square105/spot-2.webp",
+      "motion": 3
+    },
+    "nyc-square104/spot-3.webp": {
+      "file": "nyc-square105/spot-3.webp",
+      "motion": 4
+    },
+    "nyc-square104/spot-4.webp": {
+      "file": "nyc-square106/spot-4.webp",
+      "motion": 9
+    },
+    "nyc-square104/spot-5.webp": {
+      "file": "nyc-square105/spot-5.webp",
+      "motion": 6
+    },
+    "nyc-square104/velvet-marquee.webp": {
+      "file": "nyc-square106/velvet-marquee.webp",
+      "motion": 1
+    },
+    "nyc-square104/citra-marquee.webp": {
+      "file": "nyc-square106/citra-marquee.webp",
+      "motion": 2
+    },
+    "nyc-square104/relay-square.webp": {
+      "file": "nyc-square105/relay-square.webp",
+      "motion": 3
+    },
+    "nyc-square104/lunar-square.webp": {
+      "file": "nyc-square105/lunar-square.webp",
+      "motion": 6
+    },
+    "nyc-square104/fold-square.webp": {
+      "file": "nyc-square106/fold-square.webp",
+      "motion": 9
+    },
+    "nyc-square104/orbit-square.webp": {
+      "file": "nyc-square105/orbit-square.webp",
+      "motion": 4
+    },
+    "nyc-square104/crimson-spine.webp": {
+      "file": "nyc-square106/crimson-spine.webp",
+      "motion": 8
+    }
+  }
+}

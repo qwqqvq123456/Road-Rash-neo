@@ -1,0 +1,1228 @@
+{
+  "spectators": [
+    {
+      "id": "spectator-01",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 35.8021,
+          "canvasHeight": 77.2571,
+          "anchorX": 17.901,
+          "anchorY": 77.2571,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.03804348,
+            0.01323529,
+            0.16195652,
+            0.19411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-02",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 33.8429,
+          "canvasHeight": 84.1143,
+          "anchorX": 16.9214,
+          "anchorY": 84.1143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.24347826,
+            0.00588235,
+            0.35543478,
+            0.19411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-03",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 27.3466,
+          "canvasHeight": 75.4286,
+          "anchorX": 13.6733,
+          "anchorY": 75.4286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.45,
+            0.00955882,
+            0.54891304,
+            0.19411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-04",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 36.3893,
+          "canvasHeight": 82.2857,
+          "anchorX": 18.1946,
+          "anchorY": 82.2857,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.63913043,
+            0.00955882,
+            0.75978261,
+            0.19411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-05",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 31.2634,
+          "canvasHeight": 74.9714,
+          "anchorX": 15.6317,
+          "anchorY": 74.9714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.84347826,
+            0.0125,
+            0.95543478,
+            0.19411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-06",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 35.2542,
+          "canvasHeight": 81.8286,
+          "anchorX": 17.6271,
+          "anchorY": 81.8286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.04021739,
+            0.20808824,
+            0.15869565,
+            0.39411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-07",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 29.9755,
+          "canvasHeight": 74.0571,
+          "anchorX": 14.9878,
+          "anchorY": 74.0571,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.24456522,
+            0.20882353,
+            0.35543478,
+            0.39411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-08",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 35.434,
+          "canvasHeight": 84.1143,
+          "anchorX": 17.717,
+          "anchorY": 84.1143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.44130435,
+            0.20735294,
+            0.5576087,
+            0.39411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-09",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 31.0857,
+          "canvasHeight": 77.7143,
+          "anchorX": 15.5429,
+          "anchorY": 77.7143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.64456522,
+            0.20661765,
+            0.75543478,
+            0.39411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-10",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 33.4912,
+          "canvasHeight": 82.7429,
+          "anchorX": 16.7456,
+          "anchorY": 82.7429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.84456522,
+            0.20882353,
+            0.95543478,
+            0.39411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-11",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 36.4974,
+          "canvasHeight": 77.7143,
+          "anchorX": 18.2487,
+          "anchorY": 77.7143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.03695652,
+            0.4125,
+            0.16304348,
+            0.59411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-12",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 32.6578,
+          "canvasHeight": 79.5429,
+          "anchorX": 16.3289,
+          "anchorY": 79.5429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.24456522,
+            0.41323529,
+            0.35434783,
+            0.59411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-13",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 47.3143,
+          "canvasHeight": 83.6571,
+          "anchorX": 23.6571,
+          "anchorY": 83.6571,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.425,
+            0.41470588,
+            0.575,
+            0.59411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-14",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 48.7742,
+          "canvasHeight": 86.4,
+          "anchorX": 24.3871,
+          "anchorY": 86.4,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.62391304,
+            0.41176471,
+            0.77608696,
+            0.59411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-15",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 32.7884,
+          "canvasHeight": 78.6286,
+          "anchorX": 16.3942,
+          "anchorY": 78.6286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.84347826,
+            0.4125,
+            0.95543478,
+            0.59411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-16",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 31.3048,
+          "canvasHeight": 79.0857,
+          "anchorX": 15.6524,
+          "anchorY": 79.0857,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.04782609,
+            0.61764706,
+            0.15108696,
+            0.79411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-17",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 33.4537,
+          "canvasHeight": 75.4286,
+          "anchorX": 16.7268,
+          "anchorY": 75.4286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.2423913,
+            0.61838235,
+            0.3576087,
+            0.79411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-18",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 34.8548,
+          "canvasHeight": 80.0,
+          "anchorX": 17.4274,
+          "anchorY": 80.0,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.4423913,
+            0.61691176,
+            0.55652174,
+            0.79411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-19",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 30.1907,
+          "canvasHeight": 78.6286,
+          "anchorX": 15.0954,
+          "anchorY": 78.6286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.65,
+            0.61985294,
+            0.74891304,
+            0.79411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-20",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 47.3143,
+          "canvasHeight": 80.9143,
+          "anchorX": 23.6571,
+          "anchorY": 80.9143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.825,
+            0.62058824,
+            0.975,
+            0.79411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-21",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 35.3906,
+          "canvasHeight": 73.6,
+          "anchorX": 17.6953,
+          "anchorY": 73.6,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.03804348,
+            0.82132353,
+            0.16086957,
+            0.99411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-22",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 37.1188,
+          "canvasHeight": 85.4857,
+          "anchorX": 18.5594,
+          "anchorY": 85.4857,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.24565217,
+            0.82647059,
+            0.35326087,
+            0.99411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-23",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 33.6842,
+          "canvasHeight": 76.8,
+          "anchorX": 16.8421,
+          "anchorY": 76.8,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.44565217,
+            0.82647059,
+            0.55434783,
+            0.99411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-24",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 36.4138,
+          "canvasHeight": 80.4571,
+          "anchorX": 18.2069,
+          "anchorY": 80.4571,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.6423913,
+            0.82352941,
+            0.75652174,
+            0.99411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-25",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-0.webp",
+          "canvasWidth": 35.7587,
+          "canvasHeight": 73.1429,
+          "anchorX": 17.8794,
+          "anchorY": 73.1429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.84021739,
+            0.82867647,
+            0.95978261,
+            0.99411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-26",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 39.0625,
+          "canvasHeight": 80.0,
+          "anchorX": 19.5312,
+          "anchorY": 80.0,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.03152174,
+            0.00588235,
+            0.1673913,
+            0.19411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-27",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 33.9821,
+          "canvasHeight": 79.0857,
+          "anchorX": 16.9911,
+          "anchorY": 79.0857,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.24021739,
+            0.00588235,
+            0.35978261,
+            0.19411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-28",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 33.6,
+          "canvasHeight": 76.8,
+          "anchorX": 16.8,
+          "anchorY": 76.8,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.43913043,
+            0.00588235,
+            0.56086957,
+            0.19411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-29",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 32.2,
+          "canvasHeight": 84.1143,
+          "anchorX": 16.1,
+          "anchorY": 84.1143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.64673913,
+            0.00588235,
+            0.75326087,
+            0.19411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-30",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 32.8946,
+          "canvasHeight": 77.2571,
+          "anchorX": 16.4473,
+          "anchorY": 77.2571,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.84021739,
+            0.00588235,
+            0.95869565,
+            0.19411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-31",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 31.4407,
+          "canvasHeight": 72.2286,
+          "anchorX": 15.7203,
+          "anchorY": 72.2286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.03913043,
+            0.20661765,
+            0.15978261,
+            0.39411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-32",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 34.7143,
+          "canvasHeight": 82.2857,
+          "anchorX": 17.3571,
+          "anchorY": 82.2857,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.24130435,
+            0.20588235,
+            0.35869565,
+            0.39411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-33",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 34.4,
+          "canvasHeight": 78.6286,
+          "anchorX": 17.2,
+          "anchorY": 78.6286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.43913043,
+            0.20588235,
+            0.56086957,
+            0.39411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-34",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 40.0,
+          "canvasHeight": 80.0,
+          "anchorX": 20.0,
+          "anchorY": 80.0,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.63043478,
+            0.20588235,
+            0.76956522,
+            0.39411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-35",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 31.6107,
+          "canvasHeight": 76.3429,
+          "anchorX": 15.8054,
+          "anchorY": 76.3429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.8423913,
+            0.20588235,
+            0.9576087,
+            0.39411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-36",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 28.5696,
+          "canvasHeight": 85.0286,
+          "anchorX": 14.2848,
+          "anchorY": 85.0286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.05434783,
+            0.41029412,
+            0.14565217,
+            0.59411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-37",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 30.3465,
+          "canvasHeight": 74.5143,
+          "anchorX": 15.1733,
+          "anchorY": 74.5143,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.24456522,
+            0.41176471,
+            0.35434783,
+            0.59411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-38",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 35.1014,
+          "canvasHeight": 81.3714,
+          "anchorX": 17.5507,
+          "anchorY": 81.3714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.44021739,
+            0.40661765,
+            0.55978261,
+            0.59411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-39",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 35.668,
+          "canvasHeight": 79.5429,
+          "anchorX": 17.834,
+          "anchorY": 79.5429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.63804348,
+            0.40882353,
+            0.76086957,
+            0.59411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-40",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 33.5532,
+          "canvasHeight": 82.7429,
+          "anchorX": 16.7766,
+          "anchorY": 82.7429,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.84347826,
+            0.40735294,
+            0.95543478,
+            0.59411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-41",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 48.2214,
+          "canvasHeight": 78.6286,
+          "anchorX": 24.1107,
+          "anchorY": 78.6286,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.01413043,
+            0.60588235,
+            0.18478261,
+            0.79411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-42",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 34.6773,
+          "canvasHeight": 81.3714,
+          "anchorX": 17.3386,
+          "anchorY": 81.3714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.24456522,
+            0.61985294,
+            0.35434783,
+            0.79411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-43",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 30.942,
+          "canvasHeight": 73.6,
+          "anchorX": 15.471,
+          "anchorY": 73.6,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.44347826,
+            0.61397059,
+            0.55543478,
+            0.79411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-44",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 32.3153,
+          "canvasHeight": 74.9714,
+          "anchorX": 16.1576,
+          "anchorY": 74.9714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.64565217,
+            0.62352941,
+            0.75434783,
+            0.79411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-45",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 52.463,
+          "canvasHeight": 83.6571,
+          "anchorX": 26.2315,
+          "anchorY": 83.6571,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.81956522,
+            0.62058824,
+            0.98043478,
+            0.79411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-46",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 32.4172,
+          "canvasHeight": 75.8857,
+          "anchorX": 16.2086,
+          "anchorY": 75.8857,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.05217391,
+            0.84264706,
+            0.14782609,
+            0.99411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-47",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 37.1289,
+          "canvasHeight": 84.5714,
+          "anchorX": 18.5645,
+          "anchorY": 84.5714,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.25108696,
+            0.84338235,
+            0.34891304,
+            0.99411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-48",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 40.1932,
+          "canvasHeight": 83.2,
+          "anchorX": 20.0966,
+          "anchorY": 83.2,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.44565217,
+            0.84191176,
+            0.55434783,
+            0.99411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-49",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 35.8021,
+          "canvasHeight": 77.2571,
+          "anchorX": 17.901,
+          "anchorY": 77.2571,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.64782609,
+            0.84338235,
+            0.75108696,
+            0.99411765
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator-50",
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-cast107/spectators-1.webp",
+          "canvasWidth": 36.8932,
+          "canvasHeight": 80.0,
+          "anchorX": 18.4466,
+          "anchorY": 80.0,
+          "flags": 0,
+          "sourceScale": 512,
+          "uvRect": [
+            0.84782609,
+            0.84264706,
+            0.95108696,
+            0.99411765
+          ]
+        }
+      ]
+    }
+  ],
+  "marshal": {
+    "id": "race-starter",
+    "startMarshal": true,
+    "nycFrames": [
+      {
+        "file": "nyc-cast107/marshal.webp",
+        "canvasWidth": 75.2861,
+        "canvasHeight": 93.8267,
+        "anchorX": 31.4404,
+        "anchorY": 93.8267,
+        "flags": 0,
+        "sourceScale": 512,
+        "uvRect": [
+          0.00362319,
+          0.00581395,
+          0.24637681,
+          0.49127907
+        ],
+        "baton": [
+          0.265346,
+          0.591031,
+          0.480344,
+          0.686211
+        ]
+      },
+      {
+        "file": "nyc-cast107/marshal.webp",
+        "canvasWidth": 75.2861,
+        "canvasHeight": 93.8267,
+        "anchorX": 31.4404,
+        "anchorY": 93.8267,
+        "flags": 0,
+        "sourceScale": 512,
+        "uvRect": [
+          0.25362319,
+          0.00581395,
+          0.49637681,
+          0.49127907
+        ],
+        "baton": [
+          0.335076,
+          0.546455,
+          0.546368,
+          0.516711
+        ]
+      },
+      {
+        "file": "nyc-cast107/marshal.webp",
+        "canvasWidth": 75.2861,
+        "canvasHeight": 93.8267,
+        "anchorX": 31.4404,
+        "anchorY": 93.8267,
+        "flags": 0,
+        "sourceScale": 512,
+        "uvRect": [
+          0.50362319,
+          0.00581395,
+          0.74637681,
+          0.49127907
+        ],
+        "baton": [
+          0.312263,
+          0.380769,
+          0.556916,
+          0.359948
+        ]
+      },
+      {
+        "file": "nyc-cast107/marshal.webp",
+        "canvasWidth": 75.2861,
+        "canvasHeight": 93.8267,
+        "anchorX": 31.4404,
+        "anchorY": 93.8267,
+        "flags": 0,
+        "sourceScale": 512,
+        "uvRect": [
+          0.75362319,
+          0.00581395,
+          0.99637681,
+          0.49127907
+        ],
+        "baton": [
+          0.357342,
+          0.146353,
+          0.590875,
+          0.095789
+        ]
+      },
+      {
+        "file": "nyc-cast107/marshal.webp",
+        "canvasWidth": 75.2861,
+        "canvasHeight": 93.8267,
+        "anchorX": 31.4404,
+        "anchorY": 93.8267,
+        "flags": 0,
+        "sourceScale": 512,
+        "uvRect": [
+          0.00362319,
+          0.50581395,
+          0.24637681,
+          0.99127907
+        ],
+        "baton": [
+          0.56189,
+          0.145914,
+          0.769474,
+          0.098324
+        ]
+      },
+      {
+        "file": "nyc-cast107/marshal.webp",
+        "canvasWidth": 75.2861,
+        "canvasHeight": 93.8267,
+        "anchorX": 31.4404,
+        "anchorY": 93.8267,
+        "flags": 0,
+        "sourceScale": 512,
+        "uvRect": [
+          0.25362319,
+          0.50581395,
+          0.49637681,
+          0.99127907
+        ],
+        "baton": [
+          0.621747,
+          0.593267,
+          0.781142,
+          0.715216
+        ]
+      },
+      {
+        "file": "nyc-cast107/marshal.webp",
+        "canvasWidth": 75.2861,
+        "canvasHeight": 93.8267,
+        "anchorX": 31.4404,
+        "anchorY": 93.8267,
+        "flags": 0,
+        "sourceScale": 512,
+        "uvRect": [
+          0.50362319,
+          0.50581395,
+          0.74637681,
+          0.99127907
+        ],
+        "baton": [
+          0.588113,
+          0.551326,
+          0.795697,
+          0.53348
+        ]
+      },
+      {
+        "file": "nyc-cast107/marshal.webp",
+        "canvasWidth": 75.2861,
+        "canvasHeight": 93.8267,
+        "anchorX": 31.4404,
+        "anchorY": 93.8267,
+        "flags": 0,
+        "sourceScale": 512,
+        "uvRect": [
+          0.75362319,
+          0.50581395,
+          0.99637681,
+          0.99127907
+        ],
+        "baton": [
+          0.27072,
+          0.600394,
+          0.496839,
+          0.698548
+        ]
+      }
+    ]
+  }
+}

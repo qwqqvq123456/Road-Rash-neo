@@ -1,0 +1,142 @@
+[
+  {
+    "id": "01-brownstone",
+    "description": "Brooklyn brownstone rowhouse, chocolate sandstone, projecting lintels and carved cornice, recessed dark double entrance, four floors of narrow sash windows",
+    "floors": 5,
+    "bays": 4,
+    "file": "nyc-v094/facades/01-brownstone.webp"
+  },
+  {
+    "id": "02-red-tenement",
+    "description": "Lower East Side red brick tenement, six floors, black zigzag exterior fire escape, pale limestone window lintels, deli storefront",
+    "floors": 6,
+    "bays": 5,
+    "file": "nyc-v094/facades/02-red-tenement.webp"
+  },
+  {
+    "id": "03-cast-iron",
+    "description": "SoHo ivory painted cast iron loft, six floors, slender fluted columns and tall round arch loft windows, black ground floor storefront",
+    "floors": 6,
+    "bays": 5,
+    "file": "nyc-v094/facades/03-cast-iron.webp"
+  },
+  {
+    "id": "04-warehouse",
+    "description": "DUMBO tobacco warehouse, weathered dark red brick, five floors of broad steel multipane factory windows, stone loading bays and a heavy cornice",
+    "floors": 5,
+    "bays": 6,
+    "file": "nyc-v094/facades/04-warehouse.webp"
+  },
+  {
+    "id": "05-art-deco",
+    "description": "1930s Manhattan Art Deco limestone office frontage, twelve floors, stepped vertical ribs, geometric bronze spandrels and ornate bronze lobby",
+    "floors": 12,
+    "bays": 7,
+    "file": "nyc-v094/facades/05-art-deco.webp"
+  },
+  {
+    "id": "06-white-terracotta",
+    "description": "1920s cream glazed terracotta apartment house, eight floors, ornamental green terracotta medallions, paired sash windows and sculpted entrance surround",
+    "floors": 8,
+    "bays": 6,
+    "file": "nyc-v094/facades/06-white-terracotta.webp"
+  },
+  {
+    "id": "07-black-glass",
+    "description": "Midtown black bronze modern office block, sixteen floors, smoked charcoal glazing, slender bronze mullions, recessed double height glass lobby",
+    "floors": 16,
+    "bays": 8,
+    "file": "nyc-v094/facades/07-black-glass.webp"
+  },
+  {
+    "id": "08-blue-curtain",
+    "description": "Manhattan modern blue glass office facade, eighteen floors, cool blue glass and brushed aluminum curtain wall, broad double height lobby, subtle reflected silhouettes",
+    "floors": 18,
+    "bays": 9,
+    "file": "nyc-v094/facades/08-blue-curtain.webp"
+  },
+  {
+    "id": "09-limestone-beaux",
+    "description": "Beaux Arts cream limestone Manhattan hotel, nine floors, rusticated lower stories, carved wreath panels, elaborate bracketed cornice, monumental arched entry",
+    "floors": 9,
+    "bays": 7,
+    "file": "nyc-v094/facades/09-limestone-beaux.webp"
+  },
+  {
+    "id": "10-yellow-brick",
+    "description": "Queens yellow buff brick apartment building, seven floors, green metal window frames, contrasting red brick bands, rounded stone entry and shops",
+    "floors": 7,
+    "bays": 6,
+    "file": "nyc-v094/facades/10-yellow-brick.webp"
+  },
+  {
+    "id": "11-copper-mansard",
+    "description": "New York historic French Renaissance corner building frontal elevation, six floors of red brick limestone trim, oxidized green copper mansard attic with dormers, ground floor cafe",
+    "floors": 6,
+    "bays": 5,
+    "file": "nyc-v094/facades/11-copper-mansard.webp"
+  },
+  {
+    "id": "12-white-ribbon",
+    "description": "1960s Manhattan office, thirteen floors of horizontal white travertine bands and dark ribbon windows, chrome entrance and stone clad lobby",
+    "floors": 13,
+    "bays": 9,
+    "file": "nyc-v094/facades/12-white-ribbon.webp"
+  },
+  {
+    "id": "13-neo-gothic",
+    "description": "1910s Manhattan neo Gothic office frontage, eleven floors, tan stone, clustered piers, pointed arch windows near crown, carved tracery and recessed bronze entrance",
+    "floors": 11,
+    "bays": 7,
+    "file": "nyc-v094/facades/13-neo-gothic.webp"
+  },
+  {
+    "id": "14-painted-loft",
+    "description": "Tribeca converted loft, six floors, dark olive painted cast iron facade, extra wide industrial windows, deep reveals, restaurant frontage",
+    "floors": 6,
+    "bays": 6,
+    "file": "nyc-v094/facades/14-painted-loft.webp"
+  },
+  {
+    "id": "15-civic",
+    "description": "New York early 1900s civic post office building, four tall floors, gray granite rustication, massive round arched openings, carved classical frieze and bronze doors",
+    "floors": 4,
+    "bays": 7,
+    "file": "nyc-v094/facades/15-civic.webp"
+  },
+  {
+    "id": "16-modern-condo",
+    "description": "Contemporary Brooklyn condominium, eleven floors, warm red brick panels and black steel window frames, alternate recessed balcony bays, double height retail glazing",
+    "floors": 11,
+    "bays": 7,
+    "file": "nyc-v094/facades/16-modern-condo.webp"
+  },
+  {
+    "id": "17-green-glass",
+    "description": "Manhattan postwar green glass curtain wall, fourteen floors, deep vertical white aluminum fins, green tinted reflections, broad stone framed ground floor lobby",
+    "floors": 14,
+    "bays": 8,
+    "file": "nyc-v094/facades/17-green-glass.webp"
+  },
+  {
+    "id": "18-bay-window",
+    "description": "Historic Upper West Side apartment, seven floors, russet brick, two projecting copper clad bay window stacks, limestone bands, carved arched entrance",
+    "floors": 7,
+    "bays": 5,
+    "file": "nyc-v094/facades/18-bay-window.webp"
+  },
+  {
+    "id": "19-industrial-concrete",
+    "description": "Long Island City industrial concrete loft, eight floors, strong exposed gray concrete frame and huge aging steel factory glazing, converted gallery storefront",
+    "floors": 8,
+    "bays": 7,
+    "file": "nyc-v094/facades/19-industrial-concrete.webp"
+  },
+  {
+    "id": "20-brooklyn-shop",
+    "description": "Brooklyn neighborhood commercial building, three floors, weathered pale cream brick, dark awnings over corner grocery and coffee shop, sash windows and dentil cornice",
+    "floors": 3,
+    "bays": 5,
+    "file": "nyc-v094/facades/20-brooklyn-shop.webp"
+  }
+]

@@ -1,0 +1,3290 @@
+{
+  "version": 1,
+  "mode": "builtin-imagegen",
+  "characters": {
+    "commuter": {
+      "nycFrames": [
+        {
+          "file": "nyc-people/commuter-00.webp",
+          "canvasWidth": 61.0909,
+          "canvasHeight": 81.4545,
+          "anchorX": 30.0682,
+          "anchorY": 72.0682,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            114,
+            13,
+            264,
+            453
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/commuter-01.webp",
+          "canvasWidth": 61.9355,
+          "canvasHeight": 82.5806,
+          "anchorX": 33.9516,
+          "anchorY": 72.4194,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            100,
+            15,
+            321,
+            449
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/commuter-02.webp",
+          "canvasWidth": 61.5103,
+          "canvasHeight": 82.0137,
+          "anchorX": 29.9542,
+          "anchorY": 72.5629,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            74,
+            16,
+            300,
+            453
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/commuter-03.webp",
+          "canvasWidth": 61.7931,
+          "canvasHeight": 82.3908,
+          "anchorX": 33.4713,
+          "anchorY": 72.8966,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            118,
+            18,
+            298,
+            453
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/commuter-04.webp",
+          "canvasWidth": 62.5116,
+          "canvasHeight": 83.3488,
+          "anchorX": 34.9186,
+          "anchorY": 73.4186,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            95,
+            21,
+            334,
+            451
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/commuter-05.webp",
+          "canvasWidth": 62.5116,
+          "canvasHeight": 83.3488,
+          "anchorX": 29.3837,
+          "anchorY": 73.2558,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            93,
+            20,
+            268,
+            450
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/commuter-06.webp",
+          "canvasWidth": 60.1342,
+          "canvasHeight": 80.179,
+          "anchorX": 29.8322,
+          "anchorY": 72.6622,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            108,
+            17,
+            273,
+            464
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/commuter-07.webp",
+          "canvasWidth": 60,
+          "canvasHeight": 80,
+          "anchorX": 29.5312,
+          "anchorY": 72.6562,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            109,
+            17,
+            269,
+            465
+          ],
+          "bodyHeight": 70
+        }
+      ],
+      "slots": [
+        {
+          "file": "nyc-people/commuter-00.webp",
+          "canvasWidth": 61.0909,
+          "canvasHeight": 81.4545,
+          "anchorX": 30.0682,
+          "anchorY": 72.0682,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            114,
+            13,
+            264,
+            453
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/commuter-01.webp",
+          "canvasWidth": 61.9355,
+          "canvasHeight": 82.5806,
+          "anchorX": 33.9516,
+          "anchorY": 72.4194,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            100,
+            15,
+            321,
+            449
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/commuter-02.webp",
+          "canvasWidth": 61.5103,
+          "canvasHeight": 82.0137,
+          "anchorX": 29.9542,
+          "anchorY": 72.5629,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            74,
+            16,
+            300,
+            453
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/commuter-03.webp",
+          "canvasWidth": 61.7931,
+          "canvasHeight": 82.3908,
+          "anchorX": 33.4713,
+          "anchorY": 72.8966,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            118,
+            18,
+            298,
+            453
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/commuter-04.webp",
+          "canvasWidth": 62.5116,
+          "canvasHeight": 83.3488,
+          "anchorX": 34.9186,
+          "anchorY": 73.4186,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            95,
+            21,
+            334,
+            451
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/commuter-05.webp",
+          "canvasWidth": 62.5116,
+          "canvasHeight": 83.3488,
+          "anchorX": 29.3837,
+          "anchorY": 73.2558,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            93,
+            20,
+            268,
+            450
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/commuter-06.webp",
+          "canvasWidth": 60.1342,
+          "canvasHeight": 80.179,
+          "anchorX": 29.8322,
+          "anchorY": 72.6622,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            108,
+            17,
+            273,
+            464
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/commuter-07.webp",
+          "canvasWidth": 60,
+          "canvasHeight": 80,
+          "anchorX": 29.5312,
+          "anchorY": 72.6562,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            109,
+            17,
+            269,
+            465
+          ],
+          "bodyHeight": 70
+        }
+      ],
+      "groups": [],
+      "marshal": false
+    },
+    "tourist": {
+      "nycFrames": [
+        {
+          "file": "nyc-people/tourist-00.webp",
+          "canvasWidth": 61.0909,
+          "canvasHeight": 81.4545,
+          "anchorX": 32.0568,
+          "anchorY": 72.3864,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            139,
+            15,
+            264,
+            455
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/tourist-01.webp",
+          "canvasWidth": 61.9355,
+          "canvasHeight": 82.5806,
+          "anchorX": 31.371,
+          "anchorY": 72.7419,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            76,
+            17,
+            313,
+            451
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/tourist-02.webp",
+          "canvasWidth": 62.0785,
+          "canvasHeight": 82.7714,
+          "anchorX": 30.0693,
+          "anchorY": 72.9099,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            63,
+            18,
+            309,
+            451
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/tourist-03.webp",
+          "canvasWidth": 62.2222,
+          "canvasHeight": 82.963,
+          "anchorX": 30.8681,
+          "anchorY": 73.2407,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            90,
+            20,
+            291,
+            452
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/tourist-04.webp",
+          "canvasWidth": 62.3666,
+          "canvasHeight": 83.1555,
+          "anchorX": 34.1067,
+          "anchorY": 73.5731,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            116,
+            22,
+            304,
+            453
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/tourist-05.webp",
+          "canvasWidth": 61.5103,
+          "canvasHeight": 82.0137,
+          "anchorX": 29.7941,
+          "anchorY": 73.0435,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            118,
+            19,
+            254,
+            456
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/tourist-06.webp",
+          "canvasWidth": 60.4045,
+          "canvasHeight": 80.5393,
+          "anchorX": 30.0449,
+          "anchorY": 72.3596,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            118,
+            15,
+            264,
+            460
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/tourist-07.webp",
+          "canvasWidth": 60.5405,
+          "canvasHeight": 80.7207,
+          "anchorX": 30.2703,
+          "anchorY": 72.2072,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            118,
+            14,
+            266,
+            458
+          ],
+          "bodyHeight": 70
+        }
+      ],
+      "slots": [
+        {
+          "file": "nyc-people/tourist-00.webp",
+          "canvasWidth": 61.0909,
+          "canvasHeight": 81.4545,
+          "anchorX": 32.0568,
+          "anchorY": 72.3864,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            139,
+            15,
+            264,
+            455
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/tourist-01.webp",
+          "canvasWidth": 61.9355,
+          "canvasHeight": 82.5806,
+          "anchorX": 31.371,
+          "anchorY": 72.7419,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            76,
+            17,
+            313,
+            451
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/tourist-02.webp",
+          "canvasWidth": 62.0785,
+          "canvasHeight": 82.7714,
+          "anchorX": 30.0693,
+          "anchorY": 72.9099,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            63,
+            18,
+            309,
+            451
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/tourist-03.webp",
+          "canvasWidth": 62.2222,
+          "canvasHeight": 82.963,
+          "anchorX": 30.8681,
+          "anchorY": 73.2407,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            90,
+            20,
+            291,
+            452
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/tourist-04.webp",
+          "canvasWidth": 62.3666,
+          "canvasHeight": 83.1555,
+          "anchorX": 34.1067,
+          "anchorY": 73.5731,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            116,
+            22,
+            304,
+            453
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/tourist-05.webp",
+          "canvasWidth": 61.5103,
+          "canvasHeight": 82.0137,
+          "anchorX": 29.7941,
+          "anchorY": 73.0435,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            118,
+            19,
+            254,
+            456
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/tourist-06.webp",
+          "canvasWidth": 60.4045,
+          "canvasHeight": 80.5393,
+          "anchorX": 30.0449,
+          "anchorY": 72.3596,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            118,
+            15,
+            264,
+            460
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/tourist-07.webp",
+          "canvasWidth": 60.5405,
+          "canvasHeight": 80.7207,
+          "anchorX": 30.2703,
+          "anchorY": 72.2072,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            118,
+            14,
+            266,
+            458
+          ],
+          "bodyHeight": 70
+        }
+      ],
+      "groups": [],
+      "marshal": false
+    },
+    "local": {
+      "nycFrames": [
+        {
+          "file": "nyc-people/local-00.webp",
+          "canvasWidth": 63.6967,
+          "canvasHeight": 84.9289,
+          "anchorX": 31.3507,
+          "anchorY": 76.9668,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            139,
+            42,
+            239,
+            464
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/local-01.webp",
+          "canvasWidth": 63.848,
+          "canvasHeight": 85.1306,
+          "anchorX": 34.3349,
+          "anchorY": 77.1496,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            105,
+            43,
+            308,
+            464
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/local-02.webp",
+          "canvasWidth": 64.3062,
+          "canvasHeight": 85.7416,
+          "anchorX": 29.9761,
+          "anchorY": 77.201,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            80,
+            43,
+            278,
+            461
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/local-03.webp",
+          "canvasWidth": 64.3062,
+          "canvasHeight": 85.7416,
+          "anchorX": 30.6459,
+          "anchorY": 77.201,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            97,
+            43,
+            269,
+            461
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/local-04.webp",
+          "canvasWidth": 64,
+          "canvasHeight": 85.3333,
+          "anchorX": 35.3333,
+          "anchorY": 77.1667,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            100,
+            43,
+            324,
+            463
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/local-05.webp",
+          "canvasWidth": 63.848,
+          "canvasHeight": 85.1306,
+          "anchorX": 28.6817,
+          "anchorY": 77.1496,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            105,
+            43,
+            240,
+            464
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/local-06.webp",
+          "canvasWidth": 62.9508,
+          "canvasHeight": 83.9344,
+          "anchorX": 31.3934,
+          "anchorY": 76.3934,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            111,
+            39,
+            272,
+            466
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/local-07.webp",
+          "canvasWidth": 62.8037,
+          "canvasHeight": 83.7383,
+          "anchorX": 31.729,
+          "anchorY": 76.3785,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            113,
+            39,
+            275,
+            467
+          ],
+          "bodyHeight": 70
+        }
+      ],
+      "slots": [
+        {
+          "file": "nyc-people/local-00.webp",
+          "canvasWidth": 63.6967,
+          "canvasHeight": 84.9289,
+          "anchorX": 31.3507,
+          "anchorY": 76.9668,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            139,
+            42,
+            239,
+            464
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/local-01.webp",
+          "canvasWidth": 63.848,
+          "canvasHeight": 85.1306,
+          "anchorX": 34.3349,
+          "anchorY": 77.1496,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            105,
+            43,
+            308,
+            464
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/local-02.webp",
+          "canvasWidth": 64.3062,
+          "canvasHeight": 85.7416,
+          "anchorX": 29.9761,
+          "anchorY": 77.201,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            80,
+            43,
+            278,
+            461
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/local-03.webp",
+          "canvasWidth": 64.3062,
+          "canvasHeight": 85.7416,
+          "anchorX": 30.6459,
+          "anchorY": 77.201,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            97,
+            43,
+            269,
+            461
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/local-04.webp",
+          "canvasWidth": 64,
+          "canvasHeight": 85.3333,
+          "anchorX": 35.3333,
+          "anchorY": 77.1667,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            100,
+            43,
+            324,
+            463
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/local-05.webp",
+          "canvasWidth": 63.848,
+          "canvasHeight": 85.1306,
+          "anchorX": 28.6817,
+          "anchorY": 77.1496,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            105,
+            43,
+            240,
+            464
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/local-06.webp",
+          "canvasWidth": 62.9508,
+          "canvasHeight": 83.9344,
+          "anchorX": 31.3934,
+          "anchorY": 76.3934,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            111,
+            39,
+            272,
+            466
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/local-07.webp",
+          "canvasWidth": 62.8037,
+          "canvasHeight": 83.7383,
+          "anchorX": 31.729,
+          "anchorY": 76.3785,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            384,
+            512
+          ],
+          "alphaBounds": [
+            113,
+            39,
+            275,
+            467
+          ],
+          "bodyHeight": 70
+        }
+      ],
+      "groups": [],
+      "marshal": false
+    },
+    "marshal": {
+      "nycFrames": [
+        {
+          "file": "nyc-people/marshal-v093-00.webp",
+          "canvasWidth": 77.34124629080118,
+          "canvasHeight": 77.34124629080118,
+          "anchorX": 46.57566765578635,
+          "anchorY": 74.13649851632047,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            362,
+            362
+          ],
+          "bodyHeight": 72
+        },
+        {
+          "file": "nyc-people/marshal-v093-01.webp",
+          "canvasWidth": 77.34124629080118,
+          "canvasHeight": 77.34124629080118,
+          "anchorX": 46.57566765578635,
+          "anchorY": 74.13649851632047,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            362,
+            362
+          ],
+          "bodyHeight": 72
+        },
+        {
+          "file": "nyc-people/marshal-v093-02.webp",
+          "canvasWidth": 77.34124629080118,
+          "canvasHeight": 77.34124629080118,
+          "anchorX": 46.57566765578635,
+          "anchorY": 74.13649851632047,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            362,
+            362
+          ],
+          "bodyHeight": 72
+        },
+        {
+          "file": "nyc-people/marshal-v093-03.webp",
+          "canvasWidth": 77.34124629080118,
+          "canvasHeight": 77.34124629080118,
+          "anchorX": 46.57566765578635,
+          "anchorY": 74.13649851632047,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            362,
+            362
+          ],
+          "bodyHeight": 72
+        },
+        {
+          "file": "nyc-people/marshal-v093-04.webp",
+          "canvasWidth": 77.34124629080118,
+          "canvasHeight": 77.34124629080118,
+          "anchorX": 46.57566765578635,
+          "anchorY": 74.13649851632047,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            362,
+            362
+          ],
+          "bodyHeight": 72
+        },
+        {
+          "file": "nyc-people/marshal-v093-05.webp",
+          "canvasWidth": 77.34124629080118,
+          "canvasHeight": 77.34124629080118,
+          "anchorX": 46.57566765578635,
+          "anchorY": 74.13649851632047,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            362,
+            362
+          ],
+          "bodyHeight": 72
+        },
+        {
+          "file": "nyc-people/marshal-v093-09.webp",
+          "canvasWidth": 77.34124629080118,
+          "canvasHeight": 77.34124629080118,
+          "anchorX": 46.57566765578635,
+          "anchorY": 74.13649851632047,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            362,
+            362
+          ],
+          "bodyHeight": 72
+        },
+        {
+          "file": "nyc-people/marshal-v093-10.webp",
+          "canvasWidth": 77.34124629080118,
+          "canvasHeight": 77.34124629080118,
+          "anchorX": 46.57566765578635,
+          "anchorY": 74.13649851632047,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            362,
+            362
+          ],
+          "bodyHeight": 72
+        },
+        {
+          "file": "nyc-people/marshal-v093-11.webp",
+          "canvasWidth": 77.34124629080118,
+          "canvasHeight": 77.34124629080118,
+          "anchorX": 46.57566765578635,
+          "anchorY": 74.13649851632047,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            362,
+            362
+          ],
+          "bodyHeight": 72
+        }
+      ],
+      "slots": [
+        {
+          "file": "nyc-people/marshal-v093-00.webp",
+          "canvasWidth": 77.34124629080118,
+          "canvasHeight": 77.34124629080118,
+          "anchorX": 46.57566765578635,
+          "anchorY": 74.13649851632047,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            362,
+            362
+          ],
+          "bodyHeight": 72
+        },
+        {
+          "file": "nyc-people/marshal-v093-01.webp",
+          "canvasWidth": 77.34124629080118,
+          "canvasHeight": 77.34124629080118,
+          "anchorX": 46.57566765578635,
+          "anchorY": 74.13649851632047,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            362,
+            362
+          ],
+          "bodyHeight": 72
+        },
+        {
+          "file": "nyc-people/marshal-v093-02.webp",
+          "canvasWidth": 77.34124629080118,
+          "canvasHeight": 77.34124629080118,
+          "anchorX": 46.57566765578635,
+          "anchorY": 74.13649851632047,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            362,
+            362
+          ],
+          "bodyHeight": 72
+        },
+        {
+          "file": "nyc-people/marshal-v093-03.webp",
+          "canvasWidth": 77.34124629080118,
+          "canvasHeight": 77.34124629080118,
+          "anchorX": 46.57566765578635,
+          "anchorY": 74.13649851632047,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            362,
+            362
+          ],
+          "bodyHeight": 72
+        },
+        {
+          "file": "nyc-people/marshal-v093-04.webp",
+          "canvasWidth": 77.34124629080118,
+          "canvasHeight": 77.34124629080118,
+          "anchorX": 46.57566765578635,
+          "anchorY": 74.13649851632047,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            362,
+            362
+          ],
+          "bodyHeight": 72
+        },
+        {
+          "file": "nyc-people/marshal-v093-05.webp",
+          "canvasWidth": 77.34124629080118,
+          "canvasHeight": 77.34124629080118,
+          "anchorX": 46.57566765578635,
+          "anchorY": 74.13649851632047,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            362,
+            362
+          ],
+          "bodyHeight": 72
+        },
+        {
+          "file": "nyc-people/marshal-v093-09.webp",
+          "canvasWidth": 77.34124629080118,
+          "canvasHeight": 77.34124629080118,
+          "anchorX": 46.57566765578635,
+          "anchorY": 74.13649851632047,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            362,
+            362
+          ],
+          "bodyHeight": 72
+        },
+        {
+          "file": "nyc-people/marshal-v093-10.webp",
+          "canvasWidth": 77.34124629080118,
+          "canvasHeight": 77.34124629080118,
+          "anchorX": 46.57566765578635,
+          "anchorY": 74.13649851632047,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            362,
+            362
+          ],
+          "bodyHeight": 72
+        },
+        {
+          "file": "nyc-people/marshal-v093-11.webp",
+          "canvasWidth": 77.34124629080118,
+          "canvasHeight": 77.34124629080118,
+          "anchorX": 46.57566765578635,
+          "anchorY": 74.13649851632047,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            362,
+            362
+          ],
+          "bodyHeight": 72
+        }
+      ],
+      "groups": [],
+      "marshal": true
+    },
+    "courier": {
+      "nycFrames": [
+        {
+          "file": "nyc-people/courier-00.webp",
+          "canvasWidth": 76.55172413793105,
+          "canvasHeight": 76.55172413793105,
+          "anchorX": 40.60344827586207,
+          "anchorY": 71.20689655172414,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            126,
+            9,
+            350,
+            413
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/courier-01.webp",
+          "canvasWidth": 76.55172413793105,
+          "canvasHeight": 76.55172413793105,
+          "anchorX": 36.03448275862069,
+          "anchorY": 71.20689655172414,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            150,
+            9,
+            278,
+            413
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/courier-02.webp",
+          "canvasWidth": 76.55172413793105,
+          "canvasHeight": 76.55172413793105,
+          "anchorX": 37.758620689655174,
+          "anchorY": 71.20689655172414,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            137,
+            8,
+            303,
+            413
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/courier-03.webp",
+          "canvasWidth": 76.55172413793105,
+          "canvasHeight": 76.55172413793105,
+          "anchorX": 41.896551724137936,
+          "anchorY": 71.20689655172414,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            97,
+            9,
+            367,
+            413
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/courier-04.webp",
+          "canvasWidth": 76.55172413793105,
+          "canvasHeight": 76.55172413793105,
+          "anchorX": 41.20689655172414,
+          "anchorY": 71.55172413793105,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            95,
+            7,
+            370,
+            415
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/courier-05.webp",
+          "canvasWidth": 76.55172413793105,
+          "canvasHeight": 76.55172413793105,
+          "anchorX": 37.758620689655174,
+          "anchorY": 71.37931034482759,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            138,
+            7,
+            298,
+            414
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/courier-06.webp",
+          "canvasWidth": 76.55172413793105,
+          "canvasHeight": 76.55172413793105,
+          "anchorX": 38.10344827586207,
+          "anchorY": 71.89655172413794,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            145,
+            5,
+            298,
+            417
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/courier-07.webp",
+          "canvasWidth": 76.55172413793105,
+          "canvasHeight": 76.55172413793105,
+          "anchorX": 38.53448275862069,
+          "anchorY": 72.06896551724138,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            145,
+            5,
+            301,
+            418
+          ],
+          "bodyHeight": 70
+        }
+      ],
+      "slots": [
+        {
+          "file": "nyc-people/courier-00.webp",
+          "canvasWidth": 76.55172413793105,
+          "canvasHeight": 76.55172413793105,
+          "anchorX": 40.60344827586207,
+          "anchorY": 71.20689655172414,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            126,
+            9,
+            350,
+            413
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/courier-01.webp",
+          "canvasWidth": 76.55172413793105,
+          "canvasHeight": 76.55172413793105,
+          "anchorX": 36.03448275862069,
+          "anchorY": 71.20689655172414,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            150,
+            9,
+            278,
+            413
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/courier-02.webp",
+          "canvasWidth": 76.55172413793105,
+          "canvasHeight": 76.55172413793105,
+          "anchorX": 37.758620689655174,
+          "anchorY": 71.20689655172414,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            137,
+            8,
+            303,
+            413
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/courier-03.webp",
+          "canvasWidth": 76.55172413793105,
+          "canvasHeight": 76.55172413793105,
+          "anchorX": 41.896551724137936,
+          "anchorY": 71.20689655172414,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            97,
+            9,
+            367,
+            413
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/courier-04.webp",
+          "canvasWidth": 76.55172413793105,
+          "canvasHeight": 76.55172413793105,
+          "anchorX": 41.20689655172414,
+          "anchorY": 71.55172413793105,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            95,
+            7,
+            370,
+            415
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/courier-05.webp",
+          "canvasWidth": 76.55172413793105,
+          "canvasHeight": 76.55172413793105,
+          "anchorX": 37.758620689655174,
+          "anchorY": 71.37931034482759,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            138,
+            7,
+            298,
+            414
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/courier-06.webp",
+          "canvasWidth": 76.55172413793105,
+          "canvasHeight": 76.55172413793105,
+          "anchorX": 38.10344827586207,
+          "anchorY": 71.89655172413794,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            145,
+            5,
+            298,
+            417
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/courier-07.webp",
+          "canvasWidth": 76.55172413793105,
+          "canvasHeight": 76.55172413793105,
+          "anchorX": 38.53448275862069,
+          "anchorY": 72.06896551724138,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            145,
+            5,
+            301,
+            418
+          ],
+          "bodyHeight": 70
+        }
+      ],
+      "groups": [],
+      "marshal": false
+    },
+    "officer": {
+      "nycFrames": [
+        {
+          "file": "nyc-people/officer-00.webp",
+          "canvasWidth": 77.12158808933003,
+          "canvasHeight": 77.12158808933003,
+          "anchorX": 38.30024813895782,
+          "anchorY": 72.60545905707195,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            145,
+            12,
+            266,
+            418
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/officer-01.webp",
+          "canvasWidth": 77.12158808933003,
+          "canvasHeight": 77.12158808933003,
+          "anchorX": 40.732009925558316,
+          "anchorY": 71.91066997518611,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            118,
+            13,
+            307,
+            414
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/officer-02.webp",
+          "canvasWidth": 77.12158808933003,
+          "canvasHeight": 77.12158808933003,
+          "anchorX": 42.20843672456576,
+          "anchorY": 72.08436724565757,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            102,
+            13,
+            365,
+            415
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/officer-03.webp",
+          "canvasWidth": 77.12158808933003,
+          "canvasHeight": 77.12158808933003,
+          "anchorX": 39.950372208436725,
+          "anchorY": 71.91066997518611,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            135,
+            12,
+            297,
+            414
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/officer-04.webp",
+          "canvasWidth": 77.12158808933003,
+          "canvasHeight": 77.12158808933003,
+          "anchorX": 38.560794044665016,
+          "anchorY": 71.73697270471465,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            153,
+            12,
+            287,
+            413
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/officer-05.webp",
+          "canvasWidth": 77.12158808933003,
+          "canvasHeight": 77.12158808933003,
+          "anchorX": 38.473945409429284,
+          "anchorY": 72.25806451612904,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            159,
+            12,
+            272,
+            416
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/officer-06.webp",
+          "canvasWidth": 77.12158808933003,
+          "canvasHeight": 77.12158808933003,
+          "anchorX": 38.64764267990074,
+          "anchorY": 73.64764267990074,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            158,
+            10,
+            289,
+            424
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/officer-07.webp",
+          "canvasWidth": 77.12158808933003,
+          "canvasHeight": 77.12158808933003,
+          "anchorX": 38.821339950372206,
+          "anchorY": 74.16873449131513,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            156,
+            11,
+            288,
+            427
+          ],
+          "bodyHeight": 70
+        }
+      ],
+      "slots": [
+        {
+          "file": "nyc-people/officer-00.webp",
+          "canvasWidth": 77.12158808933003,
+          "canvasHeight": 77.12158808933003,
+          "anchorX": 38.30024813895782,
+          "anchorY": 72.60545905707195,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            145,
+            12,
+            266,
+            418
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/officer-01.webp",
+          "canvasWidth": 77.12158808933003,
+          "canvasHeight": 77.12158808933003,
+          "anchorX": 40.732009925558316,
+          "anchorY": 71.91066997518611,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            118,
+            13,
+            307,
+            414
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/officer-02.webp",
+          "canvasWidth": 77.12158808933003,
+          "canvasHeight": 77.12158808933003,
+          "anchorX": 42.20843672456576,
+          "anchorY": 72.08436724565757,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            102,
+            13,
+            365,
+            415
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/officer-03.webp",
+          "canvasWidth": 77.12158808933003,
+          "canvasHeight": 77.12158808933003,
+          "anchorX": 39.950372208436725,
+          "anchorY": 71.91066997518611,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            135,
+            12,
+            297,
+            414
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/officer-04.webp",
+          "canvasWidth": 77.12158808933003,
+          "canvasHeight": 77.12158808933003,
+          "anchorX": 38.560794044665016,
+          "anchorY": 71.73697270471465,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            153,
+            12,
+            287,
+            413
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/officer-05.webp",
+          "canvasWidth": 77.12158808933003,
+          "canvasHeight": 77.12158808933003,
+          "anchorX": 38.473945409429284,
+          "anchorY": 72.25806451612904,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            159,
+            12,
+            272,
+            416
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/officer-06.webp",
+          "canvasWidth": 77.12158808933003,
+          "canvasHeight": 77.12158808933003,
+          "anchorX": 38.64764267990074,
+          "anchorY": 73.64764267990074,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            158,
+            10,
+            289,
+            424
+          ],
+          "bodyHeight": 70
+        },
+        {
+          "file": "nyc-people/officer-07.webp",
+          "canvasWidth": 77.12158808933003,
+          "canvasHeight": 77.12158808933003,
+          "anchorX": 38.821339950372206,
+          "anchorY": 74.16873449131513,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            444,
+            444
+          ],
+          "alphaBounds": [
+            156,
+            11,
+            288,
+            427
+          ],
+          "bodyHeight": 70
+        }
+      ],
+      "groups": [],
+      "marshal": false
+    },
+    "photographer": {
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-people/photographer.webp",
+          "canvasWidth": 27.44736842105263,
+          "canvasHeight": 70,
+          "anchorX": 13.723684210526315,
+          "anchorY": 69.5,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            149,
+            380
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            149,
+            380
+          ],
+          "bodyHeight": 70
+        }
+      ],
+      "groups": [],
+      "slots": [
+        {
+          "file": "nyc-people/photographer.webp",
+          "canvasWidth": 27.44736842105263,
+          "canvasHeight": 70,
+          "anchorX": 13.723684210526315,
+          "anchorY": 69.5,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            149,
+            380
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            149,
+            380
+          ],
+          "bodyHeight": 70
+        }
+      ]
+    },
+    "saxophonist": {
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-people/saxophonist.webp",
+          "canvasWidth": 27.44736842105263,
+          "canvasHeight": 70,
+          "anchorX": 13.723684210526315,
+          "anchorY": 69.5,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            149,
+            380
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            149,
+            380
+          ],
+          "bodyHeight": 70
+        }
+      ],
+      "groups": [],
+      "slots": [
+        {
+          "file": "nyc-people/saxophonist.webp",
+          "canvasWidth": 27.44736842105263,
+          "canvasHeight": 70,
+          "anchorX": 13.723684210526315,
+          "anchorY": 69.5,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            149,
+            380
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            149,
+            380
+          ],
+          "bodyHeight": 70
+        }
+      ]
+    },
+    "barista": {
+      "standingOnly": true,
+      "nycFrames": [
+        {
+          "file": "nyc-people/barista.webp",
+          "canvasWidth": 30.026315789473685,
+          "canvasHeight": 70,
+          "anchorX": 15.013157894736842,
+          "anchorY": 69.5,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            163,
+            380
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            163,
+            380
+          ],
+          "bodyHeight": 70
+        }
+      ],
+      "groups": [],
+      "slots": [
+        {
+          "file": "nyc-people/barista.webp",
+          "canvasWidth": 30.026315789473685,
+          "canvasHeight": 70,
+          "anchorX": 15.013157894736842,
+          "anchorY": 69.5,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            163,
+            380
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            163,
+            380
+          ],
+          "bodyHeight": 70
+        }
+      ]
+    },
+    "downtown-walker": {
+      "nycFrames": [
+        {
+          "file": "nyc-people/downtown-walker-walk-0.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 49.31276595744681,
+          "canvasHeight": 77.65531914893616,
+          "anchorX": 23.591489361702127,
+          "anchorY": 77.32765957446807,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            254,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            254,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/downtown-walker-walk-1.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 22.580168776371305,
+          "canvasHeight": 77.64978902953585,
+          "anchorX": 9.09704641350211,
+          "anchorY": 77.32489451476792,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            116,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            116,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/downtown-walker-walk-2.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 55.6292372881356,
+          "canvasHeight": 77.65254237288136,
+          "anchorX": 27.97775423728814,
+          "anchorY": 77.32627118644068,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            287,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            287,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/downtown-walker-walk-3.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 28.16279069767442,
+          "canvasHeight": 77.65116279069768,
+          "anchorX": 14.325581395348838,
+          "anchorY": 77.32558139534885,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            145,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            145,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/downtown-walker.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 26.748995983935743,
+          "canvasHeight": 77.61847389558233,
+          "anchorX": 13.374497991967871,
+          "anchorY": 77.30923694779116,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            138,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            138,
+            400
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "file": "nyc-people/downtown-walker-walk-0.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 49.31276595744681,
+          "canvasHeight": 77.65531914893616,
+          "anchorX": 23.591489361702127,
+          "anchorY": 77.32765957446807,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            254,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            254,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/downtown-walker-walk-1.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 22.580168776371305,
+          "canvasHeight": 77.64978902953585,
+          "anchorX": 9.09704641350211,
+          "anchorY": 77.32489451476792,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            116,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            116,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/downtown-walker-walk-2.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 55.6292372881356,
+          "canvasHeight": 77.65254237288136,
+          "anchorX": 27.97775423728814,
+          "anchorY": 77.32627118644068,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            287,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            287,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/downtown-walker-walk-3.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 28.16279069767442,
+          "canvasHeight": 77.65116279069768,
+          "anchorX": 14.325581395348838,
+          "anchorY": 77.32558139534885,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            145,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            145,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/downtown-walker.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 26.748995983935743,
+          "canvasHeight": 77.61847389558233,
+          "anchorX": 13.374497991967871,
+          "anchorY": 77.30923694779116,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            138,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            138,
+            400
+          ]
+        }
+      ],
+      "groups": [],
+      "standingOnly": false,
+      "walkCycleLength": 4,
+      "bodyHeight": 77
+    },
+    "matcha-walker": {
+      "nycFrames": [
+        {
+          "file": "nyc-people/matcha-walker-walk-0.webp",
+          "bodyHeight": 75,
+          "canvasWidth": 50.15625,
+          "canvasHeight": 75.625,
+          "anchorX": 23.203125,
+          "anchorY": 75.3125,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            265,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            265,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/matcha-walker-walk-1.webp",
+          "bodyHeight": 75,
+          "canvasWidth": 24.429460580912863,
+          "canvasHeight": 75.62240663900415,
+          "anchorX": 8.558091286307054,
+          "anchorY": 75.31120331950207,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            129,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            129,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/matcha-walker-walk-2.webp",
+          "bodyHeight": 75,
+          "canvasWidth": 56.5625,
+          "canvasHeight": 75.625,
+          "anchorX": 26.40625,
+          "anchorY": 75.3125,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            299,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            299,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/matcha-walker-walk-3.webp",
+          "bodyHeight": 75,
+          "canvasWidth": 27.79503105590062,
+          "canvasHeight": 75.62111801242236,
+          "anchorX": 10.636645962732919,
+          "anchorY": 75.31055900621118,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            147,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            147,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/matcha-walker.webp",
+          "bodyHeight": 75,
+          "canvasWidth": 38.18737270875764,
+          "canvasHeight": 75.61099796334013,
+          "anchorX": 19.09368635437882,
+          "anchorY": 75.30549898167007,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            202,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            202,
+            400
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "file": "nyc-people/matcha-walker-walk-0.webp",
+          "bodyHeight": 75,
+          "canvasWidth": 50.15625,
+          "canvasHeight": 75.625,
+          "anchorX": 23.203125,
+          "anchorY": 75.3125,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            265,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            265,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/matcha-walker-walk-1.webp",
+          "bodyHeight": 75,
+          "canvasWidth": 24.429460580912863,
+          "canvasHeight": 75.62240663900415,
+          "anchorX": 8.558091286307054,
+          "anchorY": 75.31120331950207,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            129,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            129,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/matcha-walker-walk-2.webp",
+          "bodyHeight": 75,
+          "canvasWidth": 56.5625,
+          "canvasHeight": 75.625,
+          "anchorX": 26.40625,
+          "anchorY": 75.3125,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            299,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            299,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/matcha-walker-walk-3.webp",
+          "bodyHeight": 75,
+          "canvasWidth": 27.79503105590062,
+          "canvasHeight": 75.62111801242236,
+          "anchorX": 10.636645962732919,
+          "anchorY": 75.31055900621118,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            147,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            147,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/matcha-walker.webp",
+          "bodyHeight": 75,
+          "canvasWidth": 38.18737270875764,
+          "canvasHeight": 75.61099796334013,
+          "anchorX": 19.09368635437882,
+          "anchorY": 75.30549898167007,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            202,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            202,
+            400
+          ]
+        }
+      ],
+      "groups": [],
+      "standingOnly": false,
+      "walkCycleLength": 4,
+      "bodyHeight": 75
+    },
+    "office-commuter": {
+      "nycFrames": [
+        {
+          "file": "nyc-people/office-commuter.webp",
+          "bodyHeight": 79,
+          "canvasWidth": 37.4887983706721,
+          "canvasHeight": 79.64358452138492,
+          "anchorX": 18.74439918533605,
+          "anchorY": 79.32179226069246,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            188,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            188,
+            400
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "file": "nyc-people/office-commuter.webp",
+          "bodyHeight": 79,
+          "canvasWidth": 37.4887983706721,
+          "canvasHeight": 79.64358452138492,
+          "anchorX": 18.74439918533605,
+          "anchorY": 79.32179226069246,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            188,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            188,
+            400
+          ]
+        }
+      ],
+      "groups": [],
+      "standingOnly": true,
+      "walkCycleLength": 0,
+      "bodyHeight": 79
+    },
+    "bomber-jacket": {
+      "nycFrames": [
+        {
+          "file": "nyc-people/bomber-jacket.webp",
+          "bodyHeight": 75,
+          "canvasWidth": 37.87878787878788,
+          "canvasHeight": 75.60606060606061,
+          "anchorX": 18.93939393939394,
+          "anchorY": 75.30303030303031,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            200,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            200,
+            400
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "file": "nyc-people/bomber-jacket.webp",
+          "bodyHeight": 75,
+          "canvasWidth": 37.87878787878788,
+          "canvasHeight": 75.60606060606061,
+          "anchorX": 18.93939393939394,
+          "anchorY": 75.30303030303031,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            200,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            200,
+            400
+          ]
+        }
+      ],
+      "groups": [],
+      "standingOnly": true,
+      "walkCycleLength": 0,
+      "bodyHeight": 75
+    },
+    "gallery-visitor": {
+      "nycFrames": [
+        {
+          "file": "nyc-people/gallery-visitor.webp",
+          "bodyHeight": 74,
+          "canvasWidth": 32.69076305220883,
+          "canvasHeight": 74.59437751004016,
+          "anchorX": 16.345381526104415,
+          "anchorY": 74.29718875502007,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            175,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            175,
+            400
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "file": "nyc-people/gallery-visitor.webp",
+          "bodyHeight": 74,
+          "canvasWidth": 32.69076305220883,
+          "canvasHeight": 74.59437751004016,
+          "anchorX": 16.345381526104415,
+          "anchorY": 74.29718875502007,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            175,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            175,
+            400
+          ]
+        }
+      ],
+      "groups": [],
+      "standingOnly": true,
+      "walkCycleLength": 0,
+      "bodyHeight": 74
+    },
+    "record-shopper": {
+      "nycFrames": [
+        {
+          "file": "nyc-people/record-shopper.webp",
+          "bodyHeight": 78,
+          "canvasWidth": 39.15415019762846,
+          "canvasHeight": 78.46245059288538,
+          "anchorX": 19.57707509881423,
+          "anchorY": 78.15415019762845,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            200,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            200,
+            400
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "file": "nyc-people/record-shopper.webp",
+          "bodyHeight": 78,
+          "canvasWidth": 39.15415019762846,
+          "canvasHeight": 78.46245059288538,
+          "anchorX": 19.57707509881423,
+          "anchorY": 78.15415019762845,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            200,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            200,
+            400
+          ]
+        }
+      ],
+      "groups": [],
+      "standingOnly": true,
+      "walkCycleLength": 0,
+      "bodyHeight": 78
+    },
+    "orange-pack": {
+      "nycFrames": [
+        {
+          "file": "nyc-people/orange-pack-walk-0.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 49.71521739130435,
+          "canvasHeight": 77.66956521739131,
+          "anchorX": 24.857608695652175,
+          "anchorY": 77.33478260869566,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            256,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            256,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/orange-pack-walk-1.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 26.941684665226784,
+          "canvasHeight": 77.66522678185746,
+          "anchorX": 16.796976241900648,
+          "anchorY": 77.33261339092873,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            139,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            139,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/orange-pack-walk-2.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 47.85591397849462,
+          "canvasHeight": 77.66236559139784,
+          "anchorX": 20.616129032258065,
+          "anchorY": 77.33118279569892,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            246,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            246,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/orange-pack-walk-3.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 24.062500000000004,
+          "canvasHeight": 77.66379310344828,
+          "anchorX": 15.35021551724138,
+          "anchorY": 77.33189655172414,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            124,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            124,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/orange-pack.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 33.92957746478873,
+          "canvasHeight": 77.61971830985915,
+          "anchorX": 16.964788732394364,
+          "anchorY": 77.30985915492957,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            175,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            175,
+            400
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "file": "nyc-people/orange-pack-walk-0.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 49.71521739130435,
+          "canvasHeight": 77.66956521739131,
+          "anchorX": 24.857608695652175,
+          "anchorY": 77.33478260869566,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            256,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            256,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/orange-pack-walk-1.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 26.941684665226784,
+          "canvasHeight": 77.66522678185746,
+          "anchorX": 16.796976241900648,
+          "anchorY": 77.33261339092873,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            139,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            139,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/orange-pack-walk-2.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 47.85591397849462,
+          "canvasHeight": 77.66236559139784,
+          "anchorX": 20.616129032258065,
+          "anchorY": 77.33118279569892,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            246,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            246,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/orange-pack-walk-3.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 24.062500000000004,
+          "canvasHeight": 77.66379310344828,
+          "anchorX": 15.35021551724138,
+          "anchorY": 77.33189655172414,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            124,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            124,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/orange-pack.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 33.92957746478873,
+          "canvasHeight": 77.61971830985915,
+          "anchorX": 16.964788732394364,
+          "anchorY": 77.30985915492957,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            175,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            175,
+            400
+          ]
+        }
+      ],
+      "groups": [],
+      "standingOnly": false,
+      "walkCycleLength": 4,
+      "bodyHeight": 77
+    },
+    "red-hoodie": {
+      "nycFrames": [
+        {
+          "file": "nyc-people/red-hoodie.webp",
+          "bodyHeight": 78,
+          "canvasWidth": 31.137096774193548,
+          "canvasHeight": 78.62903225806451,
+          "anchorX": 15.568548387096774,
+          "anchorY": 78.31451612903226,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            158,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            158,
+            400
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "file": "nyc-people/red-hoodie.webp",
+          "bodyHeight": 78,
+          "canvasWidth": 31.137096774193548,
+          "canvasHeight": 78.62903225806451,
+          "anchorX": 15.568548387096774,
+          "anchorY": 78.31451612903226,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            158,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            158,
+            400
+          ]
+        }
+      ],
+      "groups": [],
+      "standingOnly": true,
+      "walkCycleLength": 0,
+      "bodyHeight": 78
+    },
+    "denim-camera": {
+      "nycFrames": [
+        {
+          "file": "nyc-people/denim-camera.webp",
+          "bodyHeight": 75,
+          "canvasWidth": 27.272727272727273,
+          "canvasHeight": 75.60606060606061,
+          "anchorX": 13.636363636363637,
+          "anchorY": 75.30303030303031,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            144,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            144,
+            400
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "file": "nyc-people/denim-camera.webp",
+          "bodyHeight": 75,
+          "canvasWidth": 27.272727272727273,
+          "canvasHeight": 75.60606060606061,
+          "anchorX": 13.636363636363637,
+          "anchorY": 75.30303030303031,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            144,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            144,
+            400
+          ]
+        }
+      ],
+      "groups": [],
+      "standingOnly": true,
+      "walkCycleLength": 0,
+      "bodyHeight": 75
+    },
+    "black-blazer": {
+      "nycFrames": [
+        {
+          "file": "nyc-people/black-blazer-walk-0.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 49.618534482758626,
+          "canvasHeight": 77.66379310344828,
+          "anchorX": 20.079741379310345,
+          "anchorY": 77.33189655172414,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            256,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            256,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/black-blazer-walk-1.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 28.81290322580645,
+          "canvasHeight": 77.66236559139784,
+          "anchorX": 16.14516129032258,
+          "anchorY": 77.33118279569892,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            148,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            148,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/black-blazer-walk-2.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 50.562231759656655,
+          "canvasHeight": 77.6609442060086,
+          "anchorX": 19.00214592274678,
+          "anchorY": 77.3304721030043,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            260,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            260,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/black-blazer-walk-3.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 24.78540772532189,
+          "canvasHeight": 77.6609442060086,
+          "anchorX": 11.649141630901289,
+          "anchorY": 77.3304721030043,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            128,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            128,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/black-blazer.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 31.045908183632736,
+          "canvasHeight": 77.61477045908184,
+          "anchorX": 15.522954091816368,
+          "anchorY": 77.30738522954093,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            160,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            160,
+            400
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "file": "nyc-people/black-blazer-walk-0.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 49.618534482758626,
+          "canvasHeight": 77.66379310344828,
+          "anchorX": 20.079741379310345,
+          "anchorY": 77.33189655172414,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            256,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            256,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/black-blazer-walk-1.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 28.81290322580645,
+          "canvasHeight": 77.66236559139784,
+          "anchorX": 16.14516129032258,
+          "anchorY": 77.33118279569892,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            148,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            148,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/black-blazer-walk-2.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 50.562231759656655,
+          "canvasHeight": 77.6609442060086,
+          "anchorX": 19.00214592274678,
+          "anchorY": 77.3304721030043,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            260,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            260,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/black-blazer-walk-3.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 24.78540772532189,
+          "canvasHeight": 77.6609442060086,
+          "anchorX": 11.649141630901289,
+          "anchorY": 77.3304721030043,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            128,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            128,
+            400
+          ]
+        },
+        {
+          "file": "nyc-people/black-blazer.webp",
+          "bodyHeight": 77,
+          "canvasWidth": 31.045908183632736,
+          "canvasHeight": 77.61477045908184,
+          "anchorX": 15.522954091816368,
+          "anchorY": 77.30738522954093,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            160,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            160,
+            400
+          ]
+        }
+      ],
+      "groups": [],
+      "standingOnly": false,
+      "walkCycleLength": 4,
+      "bodyHeight": 77
+    },
+    "purple-busker": {
+      "nycFrames": [
+        {
+          "file": "nyc-people/purple-busker.webp",
+          "bodyHeight": 76,
+          "canvasWidth": 38.53306613226453,
+          "canvasHeight": 76.60921843687376,
+          "anchorX": 19.266533066132265,
+          "anchorY": 76.30460921843688,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            201,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            201,
+            400
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "file": "nyc-people/purple-busker.webp",
+          "bodyHeight": 76,
+          "canvasWidth": 38.53306613226453,
+          "canvasHeight": 76.60921843687376,
+          "anchorX": 19.266533066132265,
+          "anchorY": 76.30460921843688,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            201,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            201,
+            400
+          ]
+        }
+      ],
+      "groups": [],
+      "standingOnly": true,
+      "walkCycleLength": 0,
+      "bodyHeight": 76
+    },
+    "varsity": {
+      "nycFrames": [
+        {
+          "file": "nyc-people/varsity.webp",
+          "bodyHeight": 79,
+          "canvasWidth": 40.04970178926442,
+          "canvasHeight": 79.62823061630219,
+          "anchorX": 20.02485089463221,
+          "anchorY": 79.3141153081511,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            201,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            201,
+            400
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "file": "nyc-people/varsity.webp",
+          "bodyHeight": 79,
+          "canvasWidth": 40.04970178926442,
+          "canvasHeight": 79.62823061630219,
+          "anchorX": 20.02485089463221,
+          "anchorY": 79.3141153081511,
+          "sourceScale": 512,
+          "flags": 0,
+          "pixelSize": [
+            201,
+            400
+          ],
+          "alphaBounds": [
+            0,
+            0,
+            201,
+            400
+          ]
+        }
+      ],
+      "groups": [],
+      "standingOnly": true,
+      "walkCycleLength": 0,
+      "bodyHeight": 79
+    }
+  }
+}

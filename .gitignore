@@ -1,0 +1,18 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# 所有层级的构建产物（含 261MB 的 release APK、dex、中间资源）
+**/build/
+.kotlin/
+
+# 编译出来的安装包不进源码仓库
+*.apk
+*.aab
