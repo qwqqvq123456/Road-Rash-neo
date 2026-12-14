@@ -1,7 +1,7 @@
 // Player alias, purchased SPEC and NPC level columns are independent in
 // 405600/405990. Big Game must not replace a purchased bike on level-up.
-import {PCCombat,sourceInitialWeapon} from './pc-combat.js?v=1.98';
-import {createBikeContactState} from './pc-object-contact.js?v=0.64';
+import {PCCombat,sourceInitialWeapon} from './pc-combat.js?v=city-feedback28';
+import {createBikeContactState} from './pc-object-contact.js?v=city-feedback28';
 import {playerRiderRemap} from './pc-rider-colors.js?v=0.64';
 
 export function configurePlayerRace(motion,controls,actionData,

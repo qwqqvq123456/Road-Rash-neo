@@ -1,6 +1,6 @@
 // ROADRASH.EXE 451a90 ->451b60/451e20 ->451cb0 ->44b5f0/44b630.
 // RROB's regular roadside stream is independent from randomized RHZD hazards.
-import {createCombatRandom} from './pc-combat.js?v=0.64';
+import {createCombatRandom} from './pc-combat.js?v=city-feedback28';
 export function decodeRoadsideWord(word){
  const duration=word>>>24&15,wide=!!(word&0x20000000),n=word&15;
  const spacing=duration===0?((word&0xf000)>>>8)+n:n;

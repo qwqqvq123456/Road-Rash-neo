@@ -1,5 +1,5 @@
 import {edoRiverFrontage} from './edo-rivers.js?v=edo-rivers12b';
-import {clearEdoParkingParcels} from './edo-parking.js?v=edo-street13';
+import {clearEdoParkingParcels} from './edo-parking.js?v=city-feedback28';
 import {railParcelConflict} from './edo-rail.js?v=edo-lake15';
 import {EDO_DOOR_CLEAR_HEIGHT,EDO_GROUND_FLOOR_HEIGHT as groundHeight,EDO_STOREY_PITCH as levels,edoFloorHeight} from './edo-building-scale.js';
 // Length along the route is in samples (4.8768 m). Widths and heights use
@@ -177,6 +177,7 @@ export function edoParcels(route,landmarks){
   placements.set(route,streetLots);
   return streetLots;
 }
+const sunlit=[1.19,1.045,.92,1],shaded=[.74,.79,.91,1];
 const white=[1,1,1,1],endTint=[.74,.77,.8,1],roofTint=[.31,.34,.36,1],roofLight=[.48,.48,.46,1];
 const profiles={
   flat:[[0,0],[1,0]],gable:[[0,0],[.5,1],[1,0]],hip:[[0,0],[.33,.78],[.68,.78],[1,0]],
@@ -261,7 +262,7 @@ export function drawEdoParcels(lots,near,limit,projectRoad,paint){
         const u=z=>(sign<0?(z-origin):(finish-z))/(finish-origin)*repeats;
         const vTop=-(y1-y0)/unitHeight;
         paint([project(s,x,y1),project(t,x,y1),project(t,x,y0),project(s,x,y0)],
-          white,skin,[[u(s),vTop],[u(t),vTop],[u(t),0],[u(s),0]]);
+          sign>0?sunlit:shaded,skin,[[u(s),vTop],[u(t),vTop],[u(t),0],[u(s),0]]);
       };
       for(let s=Math.max(a,near);s<b;){
         // Follow the actual road nodes through bends. Only the nearest
@@ -277,7 +278,7 @@ export function drawEdoParcels(lots,near,limit,projectRoad,paint){
             const v=1-(lintel-sill)/photoHeight;
             const face=(y0,y1)=>[project(l,x,y1),project(r,x,y1),project(r,x,y0),project(l,x,y0)];
             paint(face(0,sill),stoneFascia,null);
-            paint(face(sill,lintel),white,model.shop,[[u(l),v],[u(r),v],[u(r),1],[u(l),1]]);
+            paint(face(sill,lintel),sign>0?sunlit:shaded,model.shop,[[u(l),v],[u(r),v],[u(r),1],[u(l),1]]);
             if(lintel<streetFloor)paint(face(lintel,streetFloor),stoneFascia,null);
             // Narrow hoods have an underside, an edge and two end returns.
             // The extrusion stays above a pedestrian even on the curb.

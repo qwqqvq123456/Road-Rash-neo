@@ -1,6 +1,7 @@
+import {citySkyUV,streetLightMap,streetUV,riverPetals} from './city-daylight.js?v=sun32';
 import {shibuya} from './edo-shibuya.js?v=edo-street13';
-import {drawEdoStreet} from './edo-scenery.js?v=edo-route22';
-import {edoLaneSegments,edoRoadSection} from './edo-road-profile.js?v=edo-rivers12b';
+import {drawEdoStreet} from './edo-scenery.js?v=sun32';
+import {edoLaneSegments,edoRoadSection} from './edo-road-profile.js?v=city-feedback28';
 import {drawSquareDetails} from './times-square-buildings.js?v=1.09';
 import {drawLoopGate} from './nyc-loop-course.js?v=1.62';
 import {drawSquareReference} from './times-square-look.js?v=1.46';
@@ -12,16 +13,16 @@ import {drawStreetLight} from './nyc-lighting.js?v=1.77';
 import {marshalFrame,originalStartPresentation} from './nyc-spectators.js?v=1.99';
 import {drawNorthAvenue,drawPlazaShade,avenueCabs,squareScreen,billboardUV} from './times-square.js?v=1.12';
 import {nycBridgeAt,drawNYCBridges} from './nyc-bridges.js?v=1.50';
-import {bridgeSky,bridgeViewName,drawBridgeReference,drawMidtownLandmark,drawRaceBridgeCity,riverSceneWeight,viewableBridge} from './nyc-bridge-look.js?v=1.92';
+import {bridgeSky,bridgeViewName,drawBridgeReference,drawMidtownLandmark,drawRaceBridgeCity,riverSceneWeight,viewableBridge} from './nyc-bridge-look.js?v=sun32';
 import {geoPoint,empireStateSite,empireStreetDetailRange} from './nyc-bridge-landmarks.js?v=1.53';
 import {isParkSkylineTower,parkSkylineVisible} from './nyc-park-towers.js?v=1.52';
 import {cityCrossFacadeTiles,cityFacadeBoundaryPart} from './pc-city-wall.js?v=0.64';
 import {nativeBuildingWalls,projectNativeWall} from './pc-native-building.js?v=1.52';
 import {drawTimesStreet,timesStreetSigns} from './manhattan-streets.js?v=1.44';
-import {drawParkLandscape} from './nyc-park-landscape.js?v=1.76';
+import {drawParkLandscape} from './nyc-park-landscape.js?v=sun32';
 import {browserRaceRaster} from './pc-race-resolution.js?v=0.79';
 import {riderFrameUV} from './pc-rider-art.js?v=0.66';
-import {modernRiderFrame} from './modern-riders.js?v=1.92';
+import {modernRiderFrame} from './modern-riders.js?v=city-npc29';
 import {sourceHUDNeedles,sourceHUDNeedleQuad,sourceHUDMeterBlits} from './pc-hud-readings.js?v=edo-clock20';
 import {sourceViewportMaterialMip,sourceMaterialMipUvs} from './pc-material-mip.js?v=0.64';
 import {drawReturnStreetGround,returnParkTreeArt} from './nyc-return-streets.js?v=1.54';
@@ -41,8 +42,8 @@ import {scaleSprite2x} from './sprite-scale2x.js?v=0.87';
 import {manhattanPedestrianAt,nycPersonFrame,pedestrianFallFrame,reserveManhattanRaceLanes,NYC_PEDESTRIAN_SCALE} from './manhattan-pedestrians.js?v=edo-scramble3';
 import {sourceInwardTerrainBands,sourceDualTerrainBridge} from './pc-dual-terrain.js?v=0.64';
 import {roadsideSpriteGeometry} from './pc-roadside-draw.js?v=0.79';
-import {impactCorners} from './nyc-roadside-contact.js?v=edo-street13';
-import {nycCarFrame} from './nyc-car-art.js?v=edo-street13';
+import {impactCorners} from './nyc-roadside-contact.js?v=city-feedback28';
+import {nycCarFrame} from './nyc-car-art.js?v=city-feedback28';
 import {drawPursuitHelicopter} from './nyc-pursuit-view.js?v=1.99';
 import {createRearTread,rearTreadPhase} from './rear-tyre-tread.js?v=3';
 import {rearTyres,tyreSlots} from './rear-tyres-data.js';
@@ -97,6 +98,18 @@ export class Renderer {
       in vec2 texcoord; in vec2 rasterPosition; in vec4 tint; in vec3 projectedUv;
       flat in vec2 origin; flat in vec2 edgeU; flat in vec2 edgeV; flat in vec2 mixedEdge; flat in vec4 mapping;
       out vec4 outColor;
+      uniform float daylight;
+      uniform float sunX;
+      vec4 atmosphere(vec4 base){
+        if(daylight==0.||projectedUv.z>=.99)return base;
+        // Perspective-correct reciprocal depth is shared by every world
+        // surface. Leave the HUD and the opaque sky pass untouched.
+        float distance=32./max(projectedUv.z,.00001);
+        float mist=.34*distance/(distance+16500.);
+        vec3 air=daylight>0.?vec3(1.,.775,.675):vec3(.707,.825,.96);
+        vec3 color=max((base.rgb-.28)*1.095+.28,vec3(0.));
+        return vec4(mix(color,air,mist),base.a);
+      }
       float cross2(vec2 a,vec2 b){return a.x*b.y-a.y*b.x;}
       vec2 quadCoordinates(){
         if(paint.y==-${rearTyreMaterial}.)return texcoord;
@@ -113,6 +126,20 @@ export class Renderer {
         return mapping.xy+vec2(u,v)*mapping.zw;
       }
       ${billboardShader}
+      // Reflected sky and broken bands of sunlight on the two river materials.
+      // Limit high-frequency glints to resolvable ripples at this distance.
+      vec3 riverLight(vec3 water,vec2 uv,vec2 footprint){
+        float across=abs(rasterPosition.x-sunX);
+        float light=1./(1.+across*across*13.);
+        vec3 sky=daylight>0.?vec3(.95,.62,.55):vec3(.49,.74,.96);
+        vec3 glint=daylight>0.?vec3(1.,.74,.42):vec3(1.,.95,.81);
+        float t=adSeconds*1.8;
+        float swell=sin(uv.y*57.+sin(uv.x*15.+t)*1.9+t);
+        float crest=sin(uv.y*113.+uv.x*21.-t)+swell;
+        float resolved=1.-smoothstep(.008,.038,footprint.y);
+        return mix(water,sky,.23+.24*light)+glint*(.12*light+
+          (.15+.87*light)*resolved*smoothstep(1.33,1.97,crest));
+      }
       // Mounted sprites are affine quads. Their unused inverse-map attributes
       // carry the pose mask and motion independently for each bike in a batch.
       vec2 poseUV(vec2 tex){return (tex-min(mapping.xy,mapping.xy+mapping.zw))/abs(mapping.zw);}
@@ -208,7 +235,7 @@ export class Renderer {
       }
       void main(){
         vec2 tex=quadCoordinates(),dx=dFdx(tex),dy=dFdy(tex);
-        if(paint.x<0.){outColor=tint;return;}
+        if(paint.x<0.){outColor=atmosphere(tint);return;}
         vec4 pixel;
         switch(int(paint.x)){
           case 0: pixel=surface(sources[0],tex,dx,dy); break;
@@ -222,7 +249,9 @@ export class Renderer {
           default:pixel=vec4(1.);
         }
         if(paint.y>0.){int index=int(round(pixel.r*255.));index=int(round(texelFetch(riderRemaps,ivec2(index,int(paint.y)-1),0).r*255.));pixel=vec4(texelFetch(palette,ivec2(index,0),0).rgb,pixel.a);}
-        if(pixel.a==0.||(paint.z==4.&&pixel.a<.045))discard;outColor=pixel*tint;
+        if(pixel.a==0.||(paint.z==4.&&pixel.a<.045))discard;
+        if(paint.z==-2.)pixel.rgb=riverLight(pixel.rgb,tex,abs(dx)+abs(dy));
+        outColor=atmosphere(pixel*tint);
       }`));
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
@@ -231,6 +260,8 @@ export class Renderer {
     gl.uniform1i(gl.getUniformLocation(program,'palette'),1);
     gl.uniform1i(gl.getUniformLocation(program,'riderRemaps'),2);
     gl.uniform1i(gl.getUniformLocation(program,'rearTread'),10);
+    this.daylightUniform=gl.getUniformLocation(program,'daylight');
+    this.sunUniform=gl.getUniformLocation(program,'sunX');
     this.adClock=gl.getUniformLocation(program,'adSeconds');
     this.vertexArray=gl.createVertexArray();
     this.vertexBuffer=gl.createBuffer();
@@ -328,6 +359,8 @@ export class Renderer {
     if(this.collectingFrame||!this.batches.length)return;
     const g=this.gl;
     g.useProgram(this.program);
+    g.uniform1f(this.daylightUniform,this.daylight??0);
+    if(this.daylight)g.uniform1f(this.sunUniform,this.sunX);
     g.uniform1f(this.adClock,this.adSeconds??0);
     g.bindVertexArray(this.vertexArray);
     g.bindBuffer(g.ARRAY_BUFFER,this.vertexBuffer);
@@ -367,9 +400,10 @@ export class Renderer {
     }
     // Negative rows select an animated billboard or a catalog facade layout.
     const paletteRow=indexed?(scheme??0)+1:-motion;
-    const terrainTriangle=Boolean(eyeDepths&&(!testDepth||texture===this.bridgeGroundTexture||this.perspectiveTextures?.has(texture)));
+    const terrainTriangle=Boolean(eyeDepths&&(!testDepth||texture===this.streetLight?.texture||texture===this.bridgeGroundTexture||this.perspectiveTextures?.has(texture)));
     const textureDetail=this.textureDetails.get(texture)??0;
-    const detail=terrainTriangle?-1:indexed||(this.displayQuality==='original'&&textureDetail<3)?0:textureDetail;
+    const detail=this.riverTexture&&texture===this.riverTexture&&eyeDepths?-2:
+      terrainTriangle?-1:indexed||(this.displayQuality==='original'&&textureDetail<3)?0:textureDetail;
     // 0x450720/0x450080 construct one bilinear CCB map for the complete
     // quad. Affine UVs on two independent triangles produced the visible
     // diagonal road patches. Both triangles now invert the same quad map.
@@ -411,6 +445,8 @@ export class Renderer {
       canvas.clientWidth,canvas.clientHeight,devicePixelRatio||1,this.squareView?1:this.renderScale);
     const {width,height,bufferWidth=width,bufferHeight=height,left=0,bottom=0}=raster;
     if(canvas.width!==bufferWidth||canvas.height!==bufferHeight){canvas.width=bufferWidth;canvas.height=bufferHeight;}
+    this.daylight=assets.daySky&&!this.squareView?(track.edo?1:track.custom?.loop?-1:0):0;
+    this.riverTexture=this.daylight&&(track.edo?assets.edoArt['river-current']?.texture:assets.nycBridgeMaterials?.water?.texture);
     this.depthOrigin=0;
     this.bridgeGroundTexture=assets.nycBridgeMaterials?.['city-ground']?.texture;
     this.adSeconds=(state.tick??0)/60;
@@ -458,6 +494,11 @@ export class Renderer {
       img.indexed||false,scheme,mirror?[[1,0],[0,0],[0,1],[1,1]]:undefined);
     this.lastScene=scene;
     g.clearColor(.35,.36,.40,1);g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
+    const sunlight=this.daylight?streetLightMap(this,track,assets,scene):null;
+    const skyUV=sunlight?citySkyUV(track,scene):undefined;
+    if(skyUV)this.sunX=2*((track.edo ? .414 : .594)-skyUV[0][0])/(skyUV[1][0]-skyUV[0][0])-1;
+    const sky=texture=>drawQuad([[0,0],[w,0],[w,h],[0,h]],[1,1,1,1],
+      sunlight?assets.daySky.texture:texture,false,0,skyUV);
     const horizonScale=h/480,backdropWidth=assets.mountain.width*horizonScale;
     const eastRiver=track.custom&&viewableBridge(track.custom,scene.cameraProgress/256);
     const riverWeight=riverSceneWeight(eastRiver,scene.cameraProgress/256);
@@ -468,7 +509,7 @@ export class Renderer {
       const parkView=track.custom.parkApproach&&state.rawProgress/256<track.custom.parkApproach.legs.at(-1).start;
       const skyBottom=parkView ? .72 : 1;
       if(eastRiver||track.custom.loop){
-        drawQuad([[0,0],[w,0],[w,h],[0,h]],[1,1,1,1],bridgeSky(this));
+        sky(sunlight?null:bridgeSky(this));
         underDeck=true;
         let farCity=4e7;
         if(riverWeight<1){
@@ -492,7 +533,7 @@ export class Renderer {
           [1,1,1,1],assets.mountain.texture,false,0,[[0,0],[1,0],[1,skyBottom],[0,skyBottom]]);
       }
     }else if(track.edo){
-      drawQuad([[0,0],[w,0],[w,h],[0,h]],[1,1,1,1],assets.edoArt.sky.texture);
+      sky(assets.edoArt.sky.texture);
       const station=scene.cameraProgress/256;
       const reveal=Math.max(0,Math.min(1,(station-1530)/130));
       if(reveal<1){
@@ -537,6 +578,7 @@ export class Renderer {
       flatGround=false;
     }
     const white=[1,1,1,1];
+    const roadLight=!sunlight?white:track.edo?[1.32,1.21,1.08,1]:[1.21,1.23,1.21,1];
     const {streetView}=scene,returnStreets=track.custom?.returnStreets;
     const streetBlend=streetView?.blend??0;
     const nativeTerrain=track.custom?.loop&&!bridgeDepth&&!streetBlend;
@@ -830,7 +872,7 @@ export class Renderer {
       if(edoCross&&roadVisible){
         const v=(a.index-edoCross+3)/6;
         drawSurface([[b.innerLeft,b.y],[b.innerRight,b.y],[a.innerRight,a.y],[a.innerLeft,a.y]],
-          white,assets.edoArt['crosswalk-'+(edoRoadSection(edoCross).openLanes*2)].texture,false,0,
+          roadLight,assets.edoArt['crosswalk-'+(edoRoadSection(edoCross).openLanes*2)].texture,false,0,
           [[0,v+1/6],[1,v+1/6],[1,v],[0,v]],{u:false,v:false});
       }else if(approachRoad&&section.renderRoad!==false&&roadVisible)for(const lane of
         track.edo?edoLaneSegments(a.index,a.sample.sourceFlags36&0x20):roadLaneSegments(a.sample,b.sample)){
@@ -860,7 +902,7 @@ export class Renderer {
         drawSurface([[farLeftX,farLeft.y],
           [farRightX,farRight.y],
           [nearRight.x+lane.expandRightPixels*scene.sx,nearRight.y],
-          [nearLeft.x-lane.expandLeftPixels*scene.sx,nearLeft.y]],white,material.texture,false,0,
+          [nearLeft.x-lane.expandLeftPixels*scene.sx,nearLeft.y]],roadLight,material.texture,false,0,
           reversed?[[0,1],[1,1],[1,0],[0,0]]:undefined,undefined,
           track.edo?[b.depth,b.depth,a.depth,a.depth]:undefined);
       }
@@ -1396,8 +1438,17 @@ export class Renderer {
     }
     if(track.custom?.bridges){
       const bridgeSurface=(points,color,depth,surface={})=>{worldDepth=depth;worldOrder=40;underDeck=Boolean(surface.underDeck);
-        drawQuad(points.map(p=>[p.x,p.y]),color,assets.nycBridgeMaterials?.[surface.material]?.texture,false,0,
-          surface.uvs,bridgeDepth&&!underDeck&&(!flatGround||surface.roadSurface)?points.map(p=>p.depth):null);underDeck=false;};
+        const corners=points.map(p=>[p.x,p.y]);
+        const depths=bridgeDepth&&!underDeck&&(!flatGround||surface.roadSurface)?points.map(p=>p.depth):null;
+        drawQuad(corners,color,assets.nycBridgeMaterials?.[surface.material]?.texture,false,0,surface.uvs,depths);
+        if(sunlight&&depths&&surface.roadSurface&&surface.material==='asphalt'&&depth<24*256){
+          // Identical positions and LEQUAL reuse the asphalt's depth exactly.
+          // Keep the deck and its light in one batch, including banked ramps.
+          const map=surface.uvs.map(([u,v])=>streetUV(v*460/256,u*760,sunlight.first));
+          drawQuad(corners,[1,1,1,.54*color[3]*Math.min(1,(24-depth/256)/10)],sunlight.texture,
+            false,0,map,depths);
+        }
+        underDeck=false;};
       flatGround=true;drawNYCBridges(scene,track.custom,bridgeSurface,{ground:true,surveyedBanks:Boolean(eastRiver)});
       flatGround=false;drawNYCBridges(scene,track.custom,bridgeSurface);
     }
@@ -1444,7 +1495,9 @@ export class Renderer {
       const whitePoint=screen||face.material==='marriott-lower-screen'||face.light==null
         ?white:Array.isArray(face.light)?[...face.light,1]:[face.light,face.light,face.light,1];
       worldDepth=face.depth;worldOrder=30;underDeck=Boolean(wall.underDeck);
-      drawFacade(corners,image.texture,uv,opacity(whitePoint,buildingOpacity(building)),streetDepth?face.eyeDepths:null,screen?.motion??image.layout??0);
+      const shaded=sunlight&&!screen&&wall.a.lateral>0;
+      const wallTint=shaded?[whitePoint[0]*.76,whitePoint[1]*.83,whitePoint[2]*.94,1]:whitePoint;
+      drawFacade(corners,image.texture,uv,opacity(wallTint,buildingOpacity(building)),streetDepth?face.eyeDepths:null,screen?.motion??image.layout??0);
       underDeck=false;wallCount++;
     }
     if(canvas.dataset)canvas.dataset.nativeBuildingWallCount=String(wallCount);
@@ -1783,6 +1836,33 @@ export class Renderer {
       if(actor.hasLoot&&!actor.fallState&&spriteHeight>10)
         lootMarker(point.x,top-5,Math.min(11,Math.max(4,spriteWidth*.24)),alpha,point.depth-.6);
     }
+    if(sunlight){
+      // Use exactly the same road seams as the driving surface. Draw into
+      // street paint before opaque facades, pedestrians and motorcycles.
+      flatGround=!!track.custom;
+      for(let n=0;n<24;n++){
+        const a=points[n],b=points[n+1];
+        if(!a.roadVisible||nycBridgeAt(track.custom,a.index))continue;
+        const extent=track.edo?780:1050;
+        const corners=[],uv=[],depths=[];
+        for(const [node,x] of [[b,-extent],[b,extent],[a,extent],[a,-extent]]){
+          const p=scene.project(node.worldX+x,node.worldY,node.depth);
+          if(!p)break;
+          const clip=track.edo?Math.max(0,274-node.depth)/256:0;
+          corners.push([p.x,p.y]);uv.push(streetUV(node.index+clip,x,sunlight.first));
+          depths.push((p.eyeDepth??node.depth)-1);
+        }
+        if(corners.length!==4)continue;
+        worldDepth=a.depth-(track.edo ? .25 : 256);worldOrder=85;
+        drawQuad(corners,[1,1,1,(track.edo ? .48 : .42)*Math.min(1,(24-n)/10)],
+          sunlight.texture,false,0,uv,depths,0,readOnlyDepth);
+      }
+      flatGround=false;
+    }
+    if(track.edo&&sunlight)riverPetals(scene,motionTick,(corners,tint,depth)=>{
+      worldDepth=depth;worldOrder=25;
+      drawQuad(corners,tint,this.white,false,0,undefined,depth,0,readOnlyDepth);
+    });
     const sortCommands=(a,b)=>b.depth-a.depth||a.order-b.order;
     worldCommands.sort(sortCommands);
     groundCommands.sort(sortCommands);

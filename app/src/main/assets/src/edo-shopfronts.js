@@ -1,8 +1,8 @@
-import {edoArea,edoParcelRise,parcelProjection} from './edo-buildings.js?v=edo-lake15';
+import {edoArea,edoParcelRise,parcelProjection} from './edo-buildings.js?v=city-feedback28';
 import {EDO_DOOR_CLEAR_HEIGHT,EDO_GROUND_FLOOR_HEIGHT,edoFloorHeight} from './edo-building-scale.js';
-import {edoRoadHalfWidth,edoSidewalkOuter} from './edo-road-profile.js?v=edo-rivers12b';
-import {edoFixtureAtKerb} from './edo-street-furniture.js?v=edo-lake15';
-import {edoPavementPlantBounds} from './edo-planting.js?v=edo-lake15';
+import {edoRoadHalfWidth,edoSidewalkOuter} from './edo-road-profile.js?v=city-feedback28';
+import {edoFixtureAtKerb} from './edo-street-furniture.js?v=city-feedback28';
+import {edoPavementPlantBounds} from './edo-planting.js?v=city-feedback28';
 
 import {districtSignMaterials,tenantUV} from './edo-district-signs.js?v=edo-street13';
 

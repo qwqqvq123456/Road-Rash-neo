@@ -1,6 +1,6 @@
 import {edoRiverAt} from './edo-rivers.js?v=edo-rivers12b';
-import {edoParkingEntranceAt} from './edo-parking.js?v=edo-street13';
-import {edoRoadHalfWidth,edoSidewalkOuter} from './edo-road-profile.js?v=edo-rivers12b';
+import {edoParkingEntranceAt} from './edo-parking.js?v=city-feedback28';
+import {edoRoadHalfWidth,edoSidewalkOuter} from './edo-road-profile.js?v=city-feedback28';
 import {flagUV} from './edo-district-signs.js';
 
 export const edoFixtureArt=['bus-stop','cycle-rack','post-box','park-bench'];
@@ -200,7 +200,8 @@ export function drawLawsonParking(near,limit,project,paint){
     const a=Math.max(near,s),b=Math.min(limit,s+1);
     if(b<=a)continue;
     const p=(z,x,h)=>project(z,-x,h);
-    const crossSection=[[210,0],[255,2],[363,7],[880,9]];
+    const kerb=edoRoadHalfWidth((a+b)/2);
+    const crossSection=[[kerb,0],[kerb+45,2],[kerb+153,7],[880,9]];
     for(let i=1;i<crossSection.length;i++){
       const [left,lo]=crossSection[i-1],[right,hi]=crossSection[i];
       paint([p(a,left,lo),p(a,right,hi),p(b,right,hi),p(b,left,lo)],white,asphalt,

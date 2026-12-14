@@ -1,7 +1,7 @@
 import {edoRiverAt} from './edo-rivers.js?v=edo-rivers12b';
-import {edoParkingEntranceAt} from './edo-parking.js?v=edo-street13';
-import {edoRoadHalfWidth,edoSidewalkOuter} from './edo-road-profile.js?v=edo-rivers12b';
-import {edoFixtureAtKerb} from './edo-street-furniture.js?v=edo-lake15';
+import {edoParkingEntranceAt} from './edo-parking.js?v=city-feedback28';
+import {edoRoadHalfWidth,edoSidewalkOuter} from './edo-road-profile.js?v=city-feedback28';
+import {edoFixtureAtKerb} from './edo-street-furniture.js?v=city-feedback28';
 
 const sharedPlants=['plane-tree','potted-grass','potted-serviceberry','potted-yew'];
 export async function loadEdoPlantArt(renderer){
@@ -103,8 +103,9 @@ export function edoPlantContacts(roadRoute){
     progress:Math.round(s*256),lateral:Math.round(x*256),height:base*256,halfWidth,halfLength});
   const contacts=byStation.flat().map(({s,x,h,skin})=>{
     const tree=skin==='zelkova'||skin==='plane-tree',hedge=skin==='hedge';
-    return footprint(tree?'tree':hedge?'hedge':'planter',s,x,16,tree?12:hedge?hedgeHalfWidth:17,
-      hedge?Math.round(hedgeHalfLength(h)*256):tree?14:24);
+    return {...footprint(tree?'tree':hedge?'hedge':'planter',s,x,16,tree?12:hedge?hedgeHalfWidth:17,
+      hedge?Math.round(hedgeHalfLength(h)*256):tree?14:24),
+      ...(tree?{collisionHeight:Math.max(120,Math.round(h*.55))*256}:{})};
   });
   for(const [s,x] of templeBeds)contacts.push(footprint('planter',s,x,14,70,179));
   return contacts;

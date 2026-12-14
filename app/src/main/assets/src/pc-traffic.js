@@ -3,14 +3,14 @@ import {bridgeRoadAt,bridgeTrafficLanes,bridgeTrafficTarget,opposingTrafficOnRac
 // in analysis/pc/evidence/pc-traffic-and-people-port.md. All positions use the
 // same original integer fields as bikes; no display-space placement is used.
 import {selectRidingCell} from './rider-pose.js?v=0.64';
-import {createCombatRandom} from './pc-combat.js?v=0.64';
-import {PCCrossTraffic,attachCrossCar,stepCrossCar} from './pc-cross-traffic.js?v=edo-rivers12b';
+import {createCombatRandom} from './pc-combat.js?v=city-feedback28';
+import {PCCrossTraffic,attachCrossCar,stepCrossCar} from './pc-cross-traffic.js?v=city-feedback28';
 import {longitudinalCarStep} from './pc-car-motion.js?v=0.64';
-import {trafficCarDecision,trafficNode} from './pc-car-follow.js?v=edo-rivers12b';
-import {edoRoadHalfWidth,edoTrafficTarget} from './edo-road-profile.js?v=edo-rivers12b';
-import {createEdoTrafficFleet} from './edo-traffic-fleet.js?v=edo-fleet13';
+import {trafficCarDecision,trafficNode} from './pc-car-follow.js?v=city-feedback28';
+import {edoRoadHalfWidth,edoTrafficTarget} from './edo-road-profile.js?v=city-feedback28';
+import {createEdoTrafficFleet} from './edo-traffic-fleet.js?v=city-feedback28';
 import {PCResidentRoads,mapResidentRoad} from './pc-resident-roads.js?v=0.64';
-import {nycCarContact} from './nyc-car-art.js?v=edo-street13';
+import {nycCarContact} from './nyc-car-art.js?v=city-feedback28';
 const div=(a,b)=>Math.trunc(a/b)|0,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function nodeAt(route,p) {
  const i=clamp(p>>8,0,route.sampleCount-1),b=i*6;
@@ -78,6 +78,11 @@ export class PCTraffic {
   // 0x44db80/0x44dd00: -25 then 6, integer conversion through /256.
   this.opposingCountdown=div(2500*6*60,256);this.forwardCountdown=0;
   this.backCountdown=-this.opposingCountdown;this.interval=this.opposingCountdown;
+  this.cityTraffic=courseId==='MANHATTAN'||Boolean(route.edoTraffic);
+  if(this.cityTraffic){
+    this.interval=Math.round(this.interval*1.65);
+    this.opposingCountdown=this.interval;this.backCountdown=-this.interval;
+  }
   this.processedHazards=new Set();this.tickCount=0;
   this.residentRoads=routeSet?new PCResidentRoads(routeSet):null;
   this.routeSignals=new Map();
@@ -119,7 +124,10 @@ export class PCTraffic {
   const model=candidates[this.random()%candidates.length];
   //44db80 allocates sixteen 0x210-byte CAR records;44df60 rolls the
   //model before allocation, and rolls the per-car fields only on success.
-  if(this.actors.filter(a=>a.kind==='car'&&!a.remove).length>=16)return null;
+  if(this.actors.filter(a=>a.kind==='car'&&!a.remove).length>=(this.cityTraffic?10:16))return null;
+  if(this.cityTraffic&&!(direction&1)&&this.actors.some(a=>a.kind==='car'&&!a.remove&&
+    a.roadRoute===this.route&&!(a.direction&1)&&Math.abs(a.progress-progress)<6*256&&
+    (a.direction===direction||nodeAt(this.route,progress).leftLanes===1)))return null;
   const node=nodeAt(this.route,progress),multiplier=(this.random()&127)+192;
   const lateral=this.route.edoTraffic?edoTrafficTarget(progress/256,lane):
    bridgeTrafficTarget(this.route,progress,lane)??Math.imul(node.center+lane*250+125,256);

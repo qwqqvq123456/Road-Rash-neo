@@ -1,7 +1,7 @@
 // RHZD bit31=0 -> 4520d0 -> 44b980 -> FAM root4[key][0] cell2.
 // These are original static scenery. No moving CAR body is substituted.
-import {sourceHazardSchedule} from './pc-traffic.js?v=edo-street13';
-import {createCombatRandom} from './pc-combat.js?v=0.64';
+import {sourceHazardSchedule} from './pc-traffic.js?v=city-feedback28';
+import {createCombatRandom} from './pc-combat.js?v=city-feedback28';
 const div=(a,b)=>Math.trunc(a/b)|0;
 export function parkedPoliceActors(data,trafficData,courseId,route,{level=1,random=createCombatRandom(1)}={}){
  const verified=new Set(data.records.filter(r=>r.course===courseId).map(r=>r.sourceOffset));

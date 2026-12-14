@@ -1,4 +1,4 @@
-import {edoSidewalkOuter} from './edo-road-profile.js?v=edo-rivers12b';
+import {edoSidewalkOuter} from './edo-road-profile.js?v=city-feedback28';
 
 // Small off-street lots between shops. The public footway runs continuously
 // across the entrance; an internal aisle separates it from the parking stalls.

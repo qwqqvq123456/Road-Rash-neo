@@ -1,4 +1,4 @@
-import {loadPatrolSprites,patrolPose} from './nyc-patrol-art.js';
+import {loadPatrolSprites,patrolPose} from './nyc-patrol-art.js?v=city-npc29';
 
 export const MODERN_RIDER_STYLES = ['kawasaki', 'bmw', 'ducati', 'honda', 'yamaha', 'suzuki', 'aurora', 'candy', 'tt21', 'tt27', 'tt1', 'tt5', 'tt32', 'tt10', 'tt57', 'tt35', 'tt23', 'tt12'];
 export const MODERN_RIDER_VERSION = '0.91';

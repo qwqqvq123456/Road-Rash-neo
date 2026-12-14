@@ -42,6 +42,7 @@ function createCity(data){
   loft(ring(bottom<=6?2.35:bottom),ring(top),material,id);
  };
  const loft=(base,top,material,id,faceMaterials,rolledRoof=false,faceLight)=>{
+  const first=faces.length;
   const random=Math.sin(base[0][0]*.9+base[0][2]*.43);
   const variation=.94+random*.06;
   let distance=0;
@@ -74,6 +75,17 @@ function createCity(data){
   }
   for(let i=1;i<top.length-1;i++){const vertices=[top[0],top[i],top[i+1],top[i+1]];
    quad(vertices,[.85,.85,.81,1],'sky-roof',id,vertices.map(([x,,z])=>[x/32,z/32]));}
+  if(id==='riverfront'){
+   // The surveyed outlines have both windings. Each extrusion needs its
+   // own bounds and outward direction even though they share a display ID.
+   let area=0;
+   for(let i=0;i<base.length;i++){
+    const a=base[i],b=base[(i+1)%base.length];
+    area+=a[0]*b[2]-a[2]*b[0];
+   }
+   const parcel={winding:Math.sign(area)};
+   for(let i=first;i<faces.length;i++)faces[i].parcel=parcel;
+  }
  };
  const site=(lat,lon)=>geoPoint(data,lat,lon);
  const [wx,wz]=site(40.712743,-74.013379);
@@ -316,7 +328,8 @@ export function drawRiverCity(data,view,emit,accept=()=>true){
  if(!groups){
   const records=new Map();
   for(const face of bridgeCityFaces(data)){
-   if(!records.has(face.id))records.set(face.id,[]);records.get(face.id).push(face);
+   const key=face.parcel??face.id;
+   if(!records.has(key))records.set(key,[]);records.get(key).push(face);
   }
   groups=[...records.values()].map(faces=>{
    let x0=Infinity,z0=Infinity,x1=-Infinity,z1=-Infinity;
@@ -350,14 +363,15 @@ export function drawRiverCity(data,view,emit,accept=()=>true){
    emit([[l,t],[r,t],[r,b],[l,b]].map(([x,y])=>({x,y,depth})),color,face.material,face.uv??baseUV);
    visible.add(face.id);continue;
   }
+ const winding=view.fastSkyline?group.faces[0].parcel?.winding:0;
  for(const {vertices,id,color,material,uv=baseUV,skylineContext,detailRange} of group.faces){
   if(detailRange&&z>detailRange)continue;
-  if(!accept(id,vertices))continue;
-  if(skylineContext){
+  if(skylineContext||winding){
    const [a,b,c]=vertices;
    if(Math.abs(a[1]-c[1])<.001){if(view.camera[1]<=a[1])continue;}
-   else if((view.camera[0]-a[0])*(b[2]-a[2])+(view.camera[2]-a[2])*(a[0]-b[0])<=0)continue;
+   else if(((view.camera[0]-a[0])*(b[2]-a[2])+(view.camera[2]-a[2])*(a[0]-b[0]))*(winding||1)<=0)continue;
   }
+  if(!accept(id,vertices))continue;
   const local=vertices.map(view.local);
   if(local.every(p=>p[2]<view.near)||local.every(p=>p[2]>8500))continue;
   const clipped=local.some(p=>p[2]<view.near);

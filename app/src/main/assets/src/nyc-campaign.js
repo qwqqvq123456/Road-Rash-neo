@@ -1,4 +1,4 @@
-import {EDO_ID,edoStops,edoKm,drawEdoItinerary} from './edo-course.js?v=edo-route22';
+import {EDO_ID,edoStops,edoKm,drawEdoItinerary} from './edo-course.js?v=city-feedback28';
 import {placeVenueCursor,revealMenuPart,travelMenu} from './nyc-menu-motion.js?v=1.90';
 import {createMenuInput} from './nyc-menu-input.js?v=2.01';
 import {drawRivalBikeStyles} from './modern-riders.js?v=2.01';

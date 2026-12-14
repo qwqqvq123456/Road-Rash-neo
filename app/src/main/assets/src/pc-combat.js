@@ -67,6 +67,9 @@ export class PCCombat {
   constructor(data,{character=0,weapon=0,random=null}={}) {
     this.data=data;this.character=character;this.random=random??createCombatRandom(1+character);
     this.relationships=data.combatProfiles[character].relationships.map(row=>row.slice());
+    // Per-race, per-attacker memory. Personality anger also changes on
+    // attempted swings, so it cannot identify who actually struck a cop.
+    this.attackedBy=new WeakSet();
     this.relationDeadline=60;this.lastRelationTick=0;this.reset(weapon);
   }
   reset(weapon=0) {
@@ -188,6 +191,7 @@ export class PCCombat {
          defender.frame<2&&tick>(target.combatStealUntil??0)&&
          (this.random()&3)===3) {
         const weapon=defender.weapon;
+        defender.attackedBy?.add(this);
         this.weapon=weapon;defender.weapon=0;
         actor.weapon=weapon;target.weapon=0;
         actor.combatStealUntil=tick+300;
@@ -205,6 +209,7 @@ export class PCCombat {
       const hit=hitResponse(this.data,actor,target,this.type,this.right,tick,
         clamp(level|0,0,4),this.character);
       if(hit){
+        target.combat?.attackedBy?.add(this);
         hits.push(hit);affected.push(target,actor);
         target.combat?.recordEvent(this,2);this.recordEvent(target.combat,4);
       }

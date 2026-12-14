@@ -1,5 +1,5 @@
-import {createCombatRandom} from './pc-combat.js?v=0.64';
-import {edoRoadSection} from './edo-road-profile.js?v=edo-rivers12b';
+import {createCombatRandom} from './pc-combat.js?v=city-feedback28';
+import {edoRoadSection} from './edo-road-profile.js?v=city-feedback28';
 
 // Every ID is a full turntable. Japanese commuters, commercial vehicles
 // and the occasional import share both sides of the road.

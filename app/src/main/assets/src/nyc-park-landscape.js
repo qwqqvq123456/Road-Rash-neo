@@ -29,6 +29,15 @@ export function installBrooklynParkBands(data){
   return data;
 }
 
+// The L'OR Porch plot anchors the park on the right of the northbound
+// Sixth Avenue return. Keep the two paths and the central entrance clear.
+function bryantFrontage(data){
+  const porch=data.nativeBuildings?.find(b=>b.osmId===702073749);
+  if(!porch)return null;
+  const anchor=Math.round(porch.footprint[0].progress/256);
+  return {first:anchor-9,last:anchor+21,entry:anchor+5};
+}
+
 export function parkLandscapeActors(data,kit){
   const end=data.parkApproach.legs[1].end-5,route=data.routeSet.variants[0],actors=[];
   const add=(name,s,x,mirror=false)=>{
@@ -59,6 +68,18 @@ export function parkLandscapeActors(data,kit){
       for(let i=0;i<2;i++)add(treeNames[(s+i)%3],s+i*1.3,(side?1:-1)*(left+70+(right-left-150)*noise(s+i)));
     }
   }
+  const bryant=bryantFrontage(data);
+  if(bryant){
+    for(let n=0;n<11;n++){
+      const s=bryant.first+1+n*2.66;
+      if(Math.abs(s-bryant.entry)>1.8){
+        add(treeNames[n%3],s,1090+noise(n)*115,n%2===0);
+        if(n%3===1)add('bench-guest-'+n%3,s+.6,923);
+      }
+      add(treeNames[(n+2)%3],s+.35,2440+noise(n+13)*340,n%2===1);
+      add(treeNames[(n+1)%3],s+.68,4300+noise(n+4)*480);
+    }
+  }
   return actors;
 }
 
@@ -66,7 +87,23 @@ export function drawParkLandscape(scene,data,emit,grass,walk){
   if(!data?.parkApproach||!grass)return;
   const end=data.parkApproach.legs[1].end-5;
   const near=Math.max(51,Math.floor(scene.cameraProgress/256)),far=Math.min(end,near+70);
-  if(near>=end)return;
+  if(near>=end){
+    const bryant=data.bryantFrontage??=bryantFrontage(data);
+    if(!bryant||near>bryant.last||near+52<bryant.first)return;
+    const edges=[807,1320,1530,2890,3250,7100];
+    for(let s=Math.max(near,bryant.first);s<bryant.last;s++){
+      for(let j=0;j<edges.length-1;j++){
+        const left=edges[j],right=edges[j+1];
+        const strip=[[s+1,left],[s+1,right],[s,right],[s,left]];
+        const pts=strip.map(([z,x])=>scene.architecture(z*256,x*256,20*256,data.routeSet.variants[0]));
+        if(!pts.every(Boolean))continue;
+        const path=j===1||j===3||Math.abs(s+.5-bryant.entry)<1.1;
+        emit(pts,path?[.88,.83,.74,1]:[.64,.89,.63,1],path?walk?.texture:grass.texture,
+          strip.map(([z,x])=>[x/650,z/4]));
+      }
+    }
+    return;
+  }
   const route=data.routeSet.variants[0];
   // Use the same one-station strips as the roadway so each slope and crest
   // sorts against the corresponding sidewalk, including the far street rows.

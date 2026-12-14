@@ -1,10 +1,10 @@
 import {drawNYCBridges,nycBridgeGround} from './nyc-bridges.js?v=1.49';
 import {bridgeFrame,bridgeWorldX,bridgeDeckY} from './nyc-road-survey.js?v=1.49';
-import {bridgeAxis,geoPoint,bridgeWorldView,drawRiverCity,clipBridgeFace,empireStateSite,empireStreetDetailRange} from './nyc-bridge-landmarks.js?v=1.54';
+import {bridgeAxis,geoPoint,bridgeWorldView,drawRiverCity,clipBridgeFace,empireStateSite,empireStreetDetailRange} from './nyc-bridge-landmarks.js?v=sun32';
 import {parkSkylineVisible} from './nyc-park-towers.js?v=1.52';
 import {eastRiverBanks} from './nyc-bridge-shore.js?v=1.15';
 import {drawWaterfront} from './nyc-bridge-waterfront.js?v=1.15';
-import {nycCarFrame} from './nyc-car-art.js?v=1.52';
+import {nycCarFrame} from './nyc-car-art.js?v=city-feedback28';
 import {skylineLandBands} from './nyc-skyline-ground.js?v=1.48';
 
 const modes={'brooklyn-waterfront':'布鲁克林大桥 / 河岸望下城','brooklyn-promenade':'布鲁克林大桥 / 木栈道望曼哈顿',
@@ -62,8 +62,19 @@ export function drawRaceBridgeCity(renderer,scene,data,bridge,emit){
   focal:renderer.w*.67*(scene.lens??1),horizon:(90+scene.skylineLift)*scene.sy,depthUnit:unit,fastSkyline:true,
  });
  const draws=[];
+ const halfView=view.width/(2*view.focal);
  const coast=(vertices,color,material,uvs=uv)=>{
-  const polygon=clipBridgeFace(vertices.map((p,i)=>[...view.local(p),...uvs[i]]),view.near);
+  // Reject only faces entirely outside one common frustum plane.
+  let outside=7,clipped=false;
+  const local=vertices.map(p=>{
+   const point=view.local(p),x=point[0],z=point[2];
+   outside&=(z<view.near?1:0)|(x< -halfView*z?2:0)|(x>halfView*z?4:0);
+   if(z<view.near)clipped=true;
+   return point;
+  });
+  if(outside)return;
+  if(!clipped){queueFace(draws,local.map(view.project),color,material,uvs);return;}
+  const polygon=clipBridgeFace(local.map((p,i)=>[...p,...uvs[i]]),view.near);
   if(polygon.length>=3)queueFace(draws,polygon.map(view.project),color,material,polygon.map(p=>p.slice(3,5)));
  };
  // The race camera and the reference camera see the same East River banks.
@@ -71,8 +82,9 @@ export function drawRaceBridgeCity(renderer,scene,data,bridge,emit){
  const water=(x,z)=>[gx+heading[1]*x+heading[0]*z,0,gz-heading[0]*x+heading[1]*z];
  for(let d=8;d<9000;d*=1.36){
   const far=d*1.36,edge=d*2,farEdge=far*2;
-  coast([water(-edge,d),water(edge,d),water(farEdge,far),water(-farEdge,far)],[.87,.99,1.08,1],'water',
-   [[-edge/24,d/23],[edge/24,d/23],[farEdge/24,far/23],[-farEdge/24,far/23]]);
+  const patch=[water(-edge,d),water(edge,d),water(farEdge,far),water(-farEdge,far)];
+  // Anchor ripples to the river even as the camera advances along the deck.
+  coast(patch,[.87,.99,1.08,1],'water',patch.map(([x,,z])=>[x/24,z/23]));
  }
  draws.sort((a,b)=>b.order-a.order);
  for(const {pts,color,material,map} of draws)emit(pts,color,material,map);

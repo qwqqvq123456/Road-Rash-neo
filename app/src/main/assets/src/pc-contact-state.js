@@ -1,7 +1,7 @@
 // Browser/Wasm boundary for source object contact fields. Detached rider
 // coordinates are never written into the owner's motorcycle object.
 import {launchContactRider} from './pc-contact-fall.js?v=0.64';
-import {createRiderContactState} from './pc-object-contact.js?v=0.64';
+import {createRiderContactState} from './pc-object-contact.js?v=city-feedback28';
 
 //407bd0, after the NPC state/evaluation callbacks and before407f30.
 // +3c recovers only toward the damaged +38 ceiling. Airborne fall1 has

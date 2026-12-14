@@ -4,9 +4,9 @@
 // source fields. Mounted state dispatch follows408ad0/407bd0; detached
 // recovery is owned by RiderFall, and police/network authority remain separate.
 import {PC_NPC_DATA} from './pc-npc-data.js?v=0.64';
-import {createCombatRandom} from './pc-combat.js?v=0.64';
+import {createCombatRandom} from './pc-combat.js?v=city-feedback28';
 import {pcAngleOf} from './pc-rider-view.js?v=0.64';
-import {edoRoadSection,edoTrafficTarget} from './edo-road-profile.js?v=edo-rivers12b';
+import {edoRoadSection,edoTrafficTarget} from './edo-road-profile.js?v=city-feedback28';
 const div=(a,b)=>Math.trunc(a/b)|0,mul=Math.imul;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const npcSpeed=value=>(value>>12)+(value>>7)+(value>>9);
@@ -119,8 +119,8 @@ export function npcRelativeAngle(actor,other){
 }
 //449e90 ->449e60(mode0) ->449ce0: preserve the progress-ordered scan.
 //The960-unit range belongs to each cursor search, not an absolute bound
-//from the original actor. A rejected lateral interval terminates the scan.
-export function npcObstruction(actor,bodies){
+//from the original actor. Only classic races stop at an off-line body.
+export function npcObstruction(actor,bodies,primaryTarget=null){
   const candidates=bodies.filter(b=>b!==actor&&b.progress>=actor.progress)
     .sort((a,b)=>a.progress-b.progress);
   const low=actor.lateral-0x6000,high=low+0xc000;
@@ -131,10 +131,15 @@ export function npcObstruction(actor,bodies){
     const type=obstacleType(body);
     if(!(type&0x3f)||!((body.routeMask??3)&(actor.routeMask??3)&3))continue;
     cursor=body.progress;
-    if(body===actor.linkedBody)continue;
+    if(body===actor.linkedBody||actor.cityRace&&body===primaryTarget)continue;
     const width=npcObjectWidth(body),left=body.lateral-div(width,2);
-    if(left+width<=low||high<=left)break;
+    if(left+width<=low||high<=left){
+      // An adjacent lane or a parked car must not hide a blocker ahead.
+      if(actor.cityRace)continue;
+      break;
+    }
     const relative=(speed-((type&0x3c)?(body.forwardSpeed??body.rawSpeed??0):0))|0;
+    if(actor.cityRace&&relative<=0)continue;
     if(selected&&!((relative>0&&actor.progress<body.progress)||(relative<0&&body.progress<actor.progress)))continue;
     if(relative===0){selected={body,width,time:0x7fffffff};bestTime=0x7fffffff;continue;}
     const time=div(mul(Math.abs(actor.progress-body.progress),256),Math.abs(relative));
@@ -146,14 +151,15 @@ export function npcObstruction(actor,bodies){
 //source speed branches. The close/angled case retains NPC+19c; it must
 //not rehalve the speed each callback or use progress distance as an angle.
 export function npcAvoidTarget(actor,bodies,variant,primaryTarget,target) {
-  const threat=npcObstruction(actor,bodies);
+  const threat=npcObstruction(actor,bodies,primaryTarget);
   if(!threat||threat.body===primaryTarget)return null;
   const other=threat.body,node=nodeAt(variant,other.progress);
   let offset=div(npcObjectWidth(actor)+threat.width,2)+0x5000;
   if(actor.lateral<=other.lateral)offset=-offset;
   const rawLane=other.lateral-node.center*256+offset;
-  if(variant.edoTraffic){
-    if(Math.abs(rawLane)>(node.right-36)*256)offset=-offset;
+  if(actor.cityRace||variant.edoTraffic){
+    const x=other.lateral+offset;
+    if(x<(node.left+36)*256||x>(node.right-36)*256)offset=-offset;
   }else{
     const lane=(div(div(rawLane,256),250)-Number(rawLane<0))<<24>>24;
     if(lane>=div(node.rightWidth,256)||lane< -div(node.leftWidth,256))offset=-offset;
@@ -166,6 +172,7 @@ export function npcAvoidTarget(actor,bodies,variant,primaryTarget,target) {
   return {targetProgress:other.progress+0x3c0,targetLateral:other.lateral+offset,targetSpeed};
 }
 const fallOf=actor=>actor.fallState??actor.fall?.fallState??0;
+const unavailable=b=>b.removed||b.finished||b.active===false||fallOf(b);
 const rawOf=actor=>actor.core?.pc_race_raw_speed()??actor.rawSpeed??0;
 const attacking=actor=>Boolean(actor.combat?.active&&actor.combat.type>=0);
 const halfLength=actor=>actor.contact?.halfLength??64;
@@ -256,7 +263,8 @@ export class PCNPC {
   }
   evaluate(actor,bodies,variant,playerRank){
     //408cd0 accepts riders in DLBR's OUTER edges, including the shoulder.
-    const origin=npcRiderSearchPosition(actor),compatible=bodies.filter(b=>b!==actor&&Number.isInteger(b.character))
+    const origin=npcRiderSearchPosition(actor),compatible=bodies.filter(b=>b!==actor&&Number.isInteger(b.character)&&
+        (!actor.cityRace||!unavailable(b)))
       .map(body=>({body,position:npcRiderSearchPosition(body)})).filter(({body,position:p})=>
         ((variant.collisionMasks?.[p.progress>>8]??body.routeMask??3)&
           (variant.collisionMasks?.[origin.progress>>8]??actor.routeMask??3)&3)&&
@@ -276,6 +284,9 @@ export class PCNPC {
       front,rear,this.relation);
   }
   step(actor,bodies,variant,{playerRank=14,timeStep=1,tick=this.tick}={}) {
+    if(actor.cityRace&&this.target&&unavailable(this.target)){
+      this.target=null;this.relation=0;
+    }
     const oldState=this.state,target=this.target;
     this.state=npcSelectState(actor,target,this.relation,variant,{state:this.state,
       attackReady:()=>npcAttackReady(actor,target,this.data,this.level,tick,this.random,timeStep)});
@@ -310,6 +321,8 @@ export class PCNPC {
     this.stateElapsed[this.state]+=timeStep;this.stateTicks=this.stateElapsed[this.state];
     this.targetProgress=goal.targetProgress;this.targetLateral=goal.targetLateral;this.targetSpeed=goal.targetSpeed;
     goal.mode=npcDriveMode(effective,goal.targetSpeed,actor.motion.pc_motion_slip_amount());
+    // evaluate() may pick a different rider later in this same tick.
+    if(actor.cityRace&&(attackInput.punch||attackInput.kick))goal.attackTarget=target.combat;
     goal.npcState=this.state;goal.attackInput=attackInput;this.attackInput=attackInput;
     //407bd0 runs selected state BEFORE accumulating188/4082f0. Newly
     //evaluated neighbour and speed ceiling take effect on the next callback.

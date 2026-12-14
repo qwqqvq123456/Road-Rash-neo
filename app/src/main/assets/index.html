@@ -193,7 +193,7 @@ import {installGameLanguage} from '/src/pc-locale.js?v=2.01';
 installGameLanguage(document,()=>localStorage);
 const retry = document.getElementById('retry-startup');
 retry.onclick = () => location.reload();
-import('/src/main.js?v=city-steering27').catch(error => {
+import('/src/main.js?v=sun32').catch(error => {
   document.getElementById('boot-message').textContent = '游戏启动失败：' + error.message;
   retry.hidden = false;
 });

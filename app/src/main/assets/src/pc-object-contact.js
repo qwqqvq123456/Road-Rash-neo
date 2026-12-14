@@ -1,9 +1,9 @@
 // ROADRASH.EXE 0x4368f0/0x436a40, bike callback4049c0 and rider4046b0.
 // Native integer world coordinates, descriptor bounds and source callback order.
 import {beginContactFall as beginFall} from './pc-contact-fall.js?v=0.64';
-import {trafficContactCallback} from './pc-vehicle-contact.js?v=0.64';
-import {vehicleSoundEvents} from './pc-effects-audio.js?v=0.64';
-import {createCombatRandom} from './pc-combat.js?v=0.64';
+import {trafficContactCallback} from './pc-vehicle-contact.js?v=city-feedback28';
+import {vehicleSoundEvents} from './pc-effects-audio.js?v=city-feedback28';
+import {createCombatRandom} from './pc-combat.js?v=city-feedback28';
 const contactSoundRandom=createCombatRandom(1);
 const PROFILE_CAPACITY=[2500,3000,2000,2500,2500,3500,3500,4000,3000,2200,1600,2000,1800,2500,2000,2200];
 const SPEC_CONTACT_GAIN=[196,196,256,196,256,196,196,128,128,128,128,64,128,256,196];

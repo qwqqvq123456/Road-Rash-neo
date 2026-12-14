@@ -23,7 +23,7 @@ export function patrolPose(actor){
     if(slot>=241&&slot<=271&&fall.frame%3===1)return 'roll';
     return 'down';
   }
-  if(combat?.active){
+  if(combat?.active&&combat.type!==-1){
     if(combat.frame===0)return combat.right?'ready':'ride';
     return combat.right?'swingRight':'swingLeft';
   }

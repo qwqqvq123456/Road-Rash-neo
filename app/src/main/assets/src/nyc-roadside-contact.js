@@ -1,11 +1,11 @@
 // Authored street objects use race coordinates: 8.8 lateral, route progress longitudinal.
 import {contactRoadView} from './pc-contact-roads.js?v=0.64';
-import {combatForwardReach,combatLateralReach} from './pc-combat.js?v=city-contact25';
-import {contactFixedObstacle} from './pc-object-contact.js?v=1.44';
+import {combatForwardReach,combatLateralReach} from './pc-combat.js?v=city-feedback28';
+import {contactFixedObstacle} from './pc-object-contact.js?v=city-feedback28';
 import {manhattanPedestrianAt,reserveManhattanRaceLanes} from './manhattan-pedestrians.js?v=edo-scramble3';
 
 import {resolvePersonContact} from './pc-person-contact.js?v=0.64';
-import {sourceTrafficContact} from './pc-traffic.js?v=edo-street13';
+import {sourceTrafficContact} from './pc-traffic.js?v=city-feedback28';
 
 const personContact=sourceTrafficContact('person');
 function radiusOf(actor,type){
@@ -57,9 +57,15 @@ function crossing(body,world,radius,type){
   }
   const height=body.previousHeight+(body.height-body.previousHeight)*entry;
   const clearance=height-(world.height??0);
-  if(Math.abs(clearance)>=12544||type==='person'&&clearance>=personContact.halfHeight)return null;
+  if(world.collisionHeight!=null){
+    if(clearance>world.collisionHeight||clearance+2*(body.contact.halfHeight??8960)<0)return null;
+  }else if(Math.abs(clearance)>=12544||type==='person'&&clearance>=personContact.halfHeight)return null;
   const x=body.previousLateral+(body.lateral-body.previousLateral)*entry;
-  const frontal=forwardEntry&&Math.abs(x-world.lateral)+body.contact.halfWidth/2<radius*256;
+  // A 12-unit tree trunk is narrower than half the bike's contact box.
+  // Requiring the whole bike centre section inside it made a frontal hit
+  // impossible. Test central overlap even for a narrow solid trunk.
+  const core=Math.max(radius*256-body.contact.halfWidth/2,Math.min(radius*256,body.contact.halfWidth/2));
+  const frontal=forwardEntry&&Math.abs(x-world.lateral)<core;
   return {t:entry,frontal,forwardEntry,x};
 }
 
@@ -218,7 +224,11 @@ export class NYCRoadsideContacts{
           if(!action)continue;
           this.markPersonHit(actor,world,tick,-side,body.contact,action);
         }else{
-          contactFixedObstacle(bike,local.lateral,radius*256,frontal,forwardEntry);
+          const impactProgress=Math.round(bike.previousProgress+(bike.progress-bike.previousProgress)*first.t);
+          bike.progressDelta=(bike.progressDelta??0)+impactProgress-bike.progress;
+          bike.progress=impactProgress;bike.lateral=Math.round(x);
+          const hardSide=actor.fixture==='tree'&&Math.abs(bike.contactLateralSpeed??bike.lateralSpeed??0)>=6000;
+          contactFixedObstacle(bike,local.lateral,radius*256,frontal||hardSide,forwardEntry);
           if(!bike.fallEvent)bike.lateral=local.lateral+side*(bike.contact.halfWidth+(radius+1)*256);
           this.hits.set(actor,{type,world,tick,side:-side,owner:body.contact,duration:110});
         }

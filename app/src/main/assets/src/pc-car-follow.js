@@ -1,9 +1,9 @@
 // ROADRASH.EXE 0x449a80 / 0x449c30 / 0x449ce0 / 0x449da0 /
 // 0x44a070 -> 0x44e710. Integer traffic decisions, independent of rendering.
-import {npcSpeed} from './pc-npc.js?v=edo-rivers12b';
+import {npcSpeed} from './pc-npc.js?v=city-feedback28';
 import {sourceTrafficLaneLoss} from './pc-traffic-lane-reference.js?v=0.64';
 import {bridgeRoadAt,bridgeTrafficLanes,bridgeTrafficTarget} from './nyc-bridge-road.js?v=1.18';
-import {edoRoadSection} from './edo-road-profile.js?v=edo-rivers12b';
+import {edoRoadSection} from './edo-road-profile.js?v=city-feedback28';
 const div=(a,b)=>Math.trunc(a/b)|0,mul=Math.imul,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export function trafficAxisGap(a,b,direction=a.direction){
  return direction===0?(b.progress-a.progress)>>4:direction===2?(a.progress-b.progress)>>4:

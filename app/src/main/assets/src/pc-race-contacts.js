@@ -1,5 +1,5 @@
-import {resolveBikeContact,resolveRiderContact} from './pc-object-contact.js?v=0.64';
-import {resolveVehicleContact} from './pc-vehicle-contact.js?v=city-contact25';
+import {resolveBikeContact,resolveRiderContact} from './pc-object-contact.js?v=city-feedback28';
+import {resolveVehicleContact,vehicleContactBounds} from './pc-vehicle-contact.js?v=city-feedback28';
 import {resolvePersonContact} from './pc-person-contact.js?v=0.64';
 import {contactRoadView} from './pc-contact-roads.js?v=0.64';
 
@@ -38,8 +38,11 @@ export function resolveRaceContacts(bikes,riders,world,{tick=0,onPlayerKnockdown
     // Different expanded routes need not have the same global-index order.
     const ta=a.contact?.type,tb=b.contact?.type;
     if(ta!==4&&ta!==8&&tb!==4&&tb!==8)continue;
-    const length=(a.contact?.halfLength??64)+(b.contact?.halfLength??64);
-    const width=(a.contact?.halfWidth??7680)+(b.contact?.halfWidth??7680);
+    const vehiclePair=city&&(ta===4&&tb===16||ta===16&&tb===4);
+    const bounds=body=>vehiclePair?vehicleContactBounds(body,true):
+      {halfLength:body.contact?.halfLength??64,halfWidth:body.contact?.halfWidth??7680};
+    const ba=bounds(a),bb=bounds(b);
+    const length=ba.halfLength+bb.halfLength,width=ba.halfWidth+bb.halfWidth;
     const separated=Math.abs(a.progress-b.progress)>length||city&&Math.abs(a.lateral-b.lateral)>width;
     let swept=null;
     if(separated){

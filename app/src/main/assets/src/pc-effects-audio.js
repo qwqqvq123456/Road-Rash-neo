@@ -1,7 +1,7 @@
 // ROADRASH.EXE4351f0 discrete events,435e60 resource handles,4142c0 playback.
 // No synthesized engine or replacement music. Ordinary effects are centered;
 // native event16/17 spatial loops and the existing event19 siren are separate.
-import {createCombatRandom} from './pc-combat.js?v=0.64';
+import {createCombatRandom} from './pc-combat.js?v=city-feedback28';
 export const PC_EFFECT_EVENTS=Object.freeze({0:'crashlit.wav',1:'crashmed.wav',2:'crashhar.wav',
  3:['gruntm1_.wav','gruntf1_.wav'],4:['gruntm2_.wav','gruntf2_.wav'],5:['gruntm3_.wav','gruntf3_.wav'],
  6:'swishcha.wav',7:'swishgen.wav',8:'chainimp.wav',9:'clubimpa.wav',10:'kick_mw4.wav',

@@ -1,8 +1,8 @@
 // Original RSEC traffic-light controller -> cross-street vehicle requests.
 // ROADRASH.EXE 0x41eca0 / 0x41ef60 / 0x41f040 -> 0x44df60.
 // Uses source sectionData intervals, not invented periodic intersections.
-import {createCombatRandom} from './pc-combat.js?v=0.64';
-import {trafficCarDecision} from './pc-car-follow.js?v=edo-rivers12b';
+import {createCombatRandom} from './pc-combat.js?v=city-feedback28';
+import {trafficCarDecision} from './pc-car-follow.js?v=city-feedback28';
 const div=(a,b)=>Math.trunc(a/b)|0,mul=Math.imul,clamp=(a,b,c)=>Math.max(b,Math.min(c,a));
 const sectionKey=section=>[section.start,section.end,...section.bytes,section.routeMask??3].join(':');
 function nodeAt(route,progress){

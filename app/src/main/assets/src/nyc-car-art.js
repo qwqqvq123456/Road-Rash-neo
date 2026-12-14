@@ -1,7 +1,7 @@
 // Visual replacements for the City CAR slots inherited by the NYC route.
 // Slots keep their original forward, opposing and crossing eligibility.
 import {nycFleetExpansion,nycExpandedVehicle} from './nyc-fleet-expansion.js?v=1.47';
-import {edoFleetDefaults,edoFallbackVehicle} from './edo-traffic-fleet.js?v=edo-fleet13';
+import {edoFleetDefaults,edoFallbackVehicle} from './edo-traffic-fleet.js?v=city-feedback28';
 const models=[
   'accord','camry-cab','accord','suburban','rav4-cab','accord',
   'suburban','interceptor','accord','rav4-cab','camry-cab','accord',

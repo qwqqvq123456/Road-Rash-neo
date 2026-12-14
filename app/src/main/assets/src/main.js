@@ -1,14 +1,15 @@
 import {edoRivers} from './edo-rivers.js?v=edo-rivers12b';
 import {shibuyaSpectators,shibuyaWalkers} from './edo-shibuya.js?v=edo-street13';
-import {EDO_ID,createEdoCourse,edoLootSites,edoPracticeStart,edoResidentCast,edoSidewalkWalkers,edoStops,edoStatus,edoWalkOffset} from './edo-course.js?v=edo-route22';
-import {edoSceneryLandmarks,loadEdoArt} from './edo-scenery.js?v=city-contact25';
-import {edoFurnitureContacts} from './edo-street-furniture.js?v=city-contact25';
-import {edoPlantContacts} from './edo-planting.js?v=city-contact25';
-import {edoParcels} from './edo-buildings.js?v=edo-route22';
-import {edoFrontagePeople} from './edo-shopfronts.js?v=edo-street13';
+import {EDO_ID,createEdoCourse,edoLootSites,edoPracticeStart,edoResidentCast,edoSidewalkWalkers,edoStops,edoStatus,edoWalkOffset} from './edo-course.js?v=city-feedback28';
+import {citySky} from './city-daylight.js?v=sun32';
+import {edoSceneryLandmarks,loadEdoArt} from './edo-scenery.js?v=sun32';
+import {edoFurnitureContacts} from './edo-street-furniture.js?v=city-feedback28';
+import {edoPlantContacts} from './edo-planting.js?v=city-feedback28';
+import {edoParcels} from './edo-buildings.js?v=sun32';
+import {edoFrontagePeople} from './edo-shopfronts.js?v=city-feedback28';
 import {edoTempleVisitors} from './edo-temple-market.js?v=edo-commute9c';
 import {edoCommuterCast} from './edo-commuters.js';
-import {edoGridOffset,edoTrafficTarget} from './edo-road-profile.js?v=edo-rivers12b';
+import {edoGridOffset,edoTrafficTarget} from './edo-road-profile.js?v=city-feedback28';
 /*! 禁止使用ai逆向本软件，涉嫌侵权，立即停止违法行为 */
 import {referenceSignals} from './manhattan-streets.js?v=1.44';
 import {assembleNYC,cityBuildings,nycGridSlot} from './nyc-course-scene.js?v=1.76';
@@ -25,57 +26,57 @@ import {northSquareMedia} from './times-square-north.js?v=1.12';
 import {squareReferenceFixtures} from './times-square-furnishing.js?v=1.58';
 import {squareReferencePreset} from './times-square-look.js?v=1.46';
 import {avenueScenery} from './nyc-avenue-scenery.js?v=1.35';
-import {parkLandscapeActors} from './nyc-park-landscape.js?v=1.76';
+import {parkLandscapeActors} from './nyc-park-landscape.js?v=sun32';
 import {createNYCParkedCars,nearbyParkedCars,parkingBayRows} from './nyc-parked-cars.js?v=1.52';
-import {createEdoParkedCars} from './edo-parking.js?v=edo-street13';
+import {createEdoParkedCars} from './edo-parking.js?v=city-feedback28';
 import {constrainBridgeBike,constrainBridgeRider,bridgeRoadsideOffset} from './nyc-bridge-road.js?v=1.18';
 import {loadNYCFacadeCatalog} from './nyc-building-catalog.js?v=1.52';
 import {nycBridgeMaterials} from './nyc-bridge-materials.js?v=1.89';
 import {nycRoadMaterials} from './nyc-road-materials.js?v=edo-lake16';
-import {bridgeViewName} from './nyc-bridge-look.js?v=1.92';
+import {bridgeViewName} from './nyc-bridge-look.js?v=sun32';
 import {curbsideScenery,installCurbSites} from './nyc-street-assets.js?v=0.99';
 import {hotelEntranceTexture,manhattanPlotFacades} from './manhattan-plot-facades.js?v=2.06';
 import {nativeBuildingWalls} from './pc-native-building.js?v=1.52';
 import {loadManhattanFacadePhotos} from './manhattan-photo.js?v=0.97';
 import {MANHATTAN_ID,installCityRaceRules,installManhattanRules,manhattanDisplay,bonusFinish} from './manhattan-course.js?v=1.62';
 import {manhattanNativeArtwork,manhattanNativeStatus,manhattanStreetActors} from './manhattan-native.js?v=1.35';
-import {sourceRoadsideActors,roadsideSprite,roadsideImageFiles} from './pc-roadside.js?v=0.86';
+import {sourceRoadsideActors,roadsideSprite,roadsideImageFiles} from './pc-roadside.js?v=city-feedback28';
 import {nativeRoadsideGround,roadsideProgressWindow} from './pc-roadside-ground.js?v=0.86';
 import {composePlayerInput} from './pc-player-input.js?v=0.64';
 import {applyPlayerDismount} from './pc-player-extra-controls.js?v=0.64';
 import {sourceKeyboardUiMask} from './pc-gamepad-input.js?v=0.64';
 import {pollGamepad} from './pc-gamepad-input.js?v=0.64';
-import {Renderer} from './renderer.js?v=city-contact25';
+import {Renderer} from './renderer.js?v=sun32';
 import {createWantedHud} from './nyc-pursuit-view.js?v=1.99';
 import {createStartSignal} from './race-start-signal.js?v=2.01';
-import {loadNYCCarArt} from './nyc-car-art.js?v=edo-street13';
-import {assignRivalBikes,loadModernRiders,MODERN_RIDER_STYLES,initialRiderStyles,createModernRiderLibrary} from './modern-riders.js?v=2.01';
+import {loadNYCCarArt} from './nyc-car-art.js?v=city-feedback28';
+import {assignRivalBikes,loadModernRiders,MODERN_RIDER_STYLES,initialRiderStyles,createModernRiderLibrary} from './modern-riders.js?v=city-npc29';
 import {loadRiderArtwork} from './pc-rider-art.js?v=0.66';
 import {PCScene} from './pc-scene.js?v=city-contact25';
 import {selectRidingAction,selectRidingCell} from './rider-pose.js?v=1.96';
-import {snapshotBikeContact,commitBikeContact,snapshotDetachedRider,commitDetachedRider} from './pc-contact-state.js?v=0.64';
+import {snapshotBikeContact,commitBikeContact,snapshotDetachedRider,commitDetachedRider} from './pc-contact-state.js?v=city-feedback28';
 import {createFront} from './front.js?v=2.01';
-import {RiderFall} from './rider-fall.js?v=0.64';
+import {RiderFall} from './rider-fall.js?v=city-feedback28';
 import {PCDualRoad} from './pc-dual-road.js?v=0.64';
 import {PCResidentRoads,mapResidentRoad} from './pc-resident-roads.js?v=0.64';
 import {PCDetachedRoadWindow} from './pc-detached-roads.js?v=0.64';
-import {Rivals} from './rivals.js?v=edo-rivers12b';
+import {Rivals} from './rivals.js?v=city-npc29';
 import {buildCourseDisplay} from './pc-course.js?v=0.64';
-import {PCCombat,combatSpriteSlots,selectCombatTarget} from './pc-combat.js?v=city-contact25';
+import {PCCombat,combatSpriteSlots,selectCombatTarget} from './pc-combat.js?v=city-feedback28';
 import {raceDefinition,raceGridFor,createChampionship,advanceChampionship,PC_COURSE_ORDER} from './pc-race-rules.js?v=0.64';
 import {PCFinishSequence} from './pc-finish-shadow.js?v=0.64';
 import {PCFinishPose} from './pc-finish-pose.js?v=0.64';
-import {PCTraffic,trafficImageFiles,trafficHazardModels,createPoliceSpawn,policeSprite} from './pc-traffic.js?v=edo-street13';
+import {PCTraffic,trafficImageFiles,trafficHazardModels,createPoliceSpawn,policeSprite} from './pc-traffic.js?v=city-feedback28';
 import {attachStreetActions,streetActionLibrary} from './nyc-cast-actions.js?v=1.80';
 import {streetReferenceCast,manhattanPedestrians,manhattanPedestrianFiles} from './manhattan-pedestrians.js?v=edo-scramble3';
-import {NYCRoadsideContacts} from './nyc-roadside-contact.js?v=city-contact25';
-import {resolveRaceContacts} from './pc-race-contacts.js?v=city-contact25';
+import {NYCRoadsideContacts} from './nyc-roadside-contact.js?v=city-feedback28';
+import {resolveRaceContacts} from './pc-race-contacts.js?v=city-feedback28';
 import {contactRoadView,rebaseContactBody} from './pc-contact-roads.js?v=0.64';
-import {parkedPoliceActors,parkedPoliceSprite,parkedPoliceImageFiles} from './pc-static-police.js?v=edo-street13';
+import {parkedPoliceActors,parkedPoliceSprite,parkedPoliceImageFiles} from './pc-static-police.js?v=city-feedback28';
 import {PCPoliceArrest,policeArrestCandidate,penaltyControlInput} from './pc-police-state.js?v=0.64';
 import {PCWreckSequence,wreckProgressFields} from './pc-wreck-state.js?v=0.64';
 import {PCPoliceAudio} from './pc-police-audio.js?v=0.64';
-import {PCEffectsAudio,combatHitEffect,combatSwingEffect} from './pc-effects-audio.js?v=0.64';
+import {PCEffectsAudio,combatHitEffect,combatSwingEffect} from './pc-effects-audio.js?v=city-feedback28';
 import {PCJukebox} from './pc-jukebox.js?v=0.64';
 import {NYCAuctionMusic,NYCRideMusic} from './nyc-ride-music.js?v=1.90';
 import {PCRaceMusicAudio} from './pc-race-music-audio.js?v=0.64';
@@ -93,16 +94,16 @@ import {openSaveFile,sealSaveFile,saveFileOverhead} from './save-file.js';
 import {NATIVE_RRS_MAGIC,decodeNativeRRS,encodeNativeRRS,parseNativeRRSCareer,encodeNativeRRSCareer,nativeRRSPlayerName} from './pc-native-save.js?v=0.64';
 import {PCNativeRelationships} from './pc-native-relationships.js?v=0.64';
 import {createCareer,purchaseBike,awardRacePrize,chargeCareerPenalty} from './pc-career.js?v=0.64';
-import {configurePlayerRace} from './pc-player-config.js?v=1.98';
+import {configurePlayerRace} from './pc-player-config.js?v=city-feedback28';
 import {applyRaceResolution} from './pc-race-resolution.js?v=0.86';
 import {createBrowserOptions,validateBrowserOptions} from './pc-browser-options.js?v=0.64';
 import {inputHeld,isInputCode} from './pc-input-config.js?v=0.64';
 import {sourceSelectThrashLevel,validateSourcePlayerName} from './pc-player-options.js?v=0.64';
-import {recoverPlayerRider} from './pc-player-recovery.js?v=0.64';
+import {recoverPlayerRider} from './pc-player-recovery.js?v=city-feedback28';
 import {NYCLootRun,lootRules,nycLootSites} from './nyc-loot.js?v=1.92';
 import {createLootUI} from './nyc-loot-ui.js?v=1.92';
 import {NYCPatrol} from './nyc-patrol.js?v=1.98';
-import {createNYCCampaign} from './nyc-campaign.js?v=edo-route22';
+import {createNYCCampaign} from './nyc-campaign.js?v=city-feedback28';
 import {createRaceStandings} from './nyc-race-standings.js?v=2.02';
 const $=id=>document.getElementById(id),canvas=$('game');
 const renderWantedHud=createWantedHud($('nyc-wanted'));
@@ -729,6 +730,7 @@ function reset(freshStart=true){
     getBike:()=>({roadRoute:activeVariant,progress:core.pc_motion_progress(),lateral:core.pc_motion_lateral()})});
   const gridOffset=previewOffset-(lootPickupPractice||squareChallenge?24*256:0);
   const cityRace=cityRaceSelected();
+  riderFall.recoveryTicks=cityRace?120:0;
   const credits=$('manhattan-credits');
   if(credits)credits.hidden=selectedCourse!==MANHATTAN_ID;
   assets.solidFootprints=selectedCourse===EDO_ID?
@@ -830,9 +832,9 @@ async function selectCourse(id,{preserveMovieFlow=false}={}){
         spectators:baseCast.spectators.map(model=>({...model}))};
       cast.profiles.push(...cast.residents.map(model=>model.profile));
       attachStreetActions(cast.spectators,'nyc-cast107',actions);
-      const [edoArt,trafficImages,nycCars,nycPolice,nycHelicopter,tt27TuckRear]=await Promise.all([
+      const [edoArt,trafficImages,nycCars,nycPolice,nycHelicopter,tt27TuckRear,daySky]=await Promise.all([
         loadEdoArt(renderer),loadTrafficImages(id,[...cast.profiles,...cast.commuters].map(model=>({model})),cast),loadNYCCarArt(renderer,get,{edo:true}),assets.loadPatrolArt(),
-        renderer.load('manhattan/patrol-helicopter-turns.webp',false,'1.99'),renderer.load('custom-bikes/animated/tt27-tuck-rear.webp',false,'1.97')]);
+        renderer.load('manhattan/patrol-helicopter-turns.webp',false,'1.99'),renderer.load('custom-bikes/animated/tt27-tuck-rear.webp',false,'1.97'),citySky(renderer,true)]);
       if(token!==selectionToken)return;
       selectedCourse=id;manhattanData=data;routeSet=data.routeSet;raceLevel=championship.level;
       dualRoad=new PCDualRoad(routeSet,variant=>displayRoute(variant));
@@ -842,8 +844,9 @@ async function selectCourse(id,{preserveMovieFlow=false}={}){
         roadRoute:activeVariant,progress:Math.round((sample-6+j*.83)*256),lateral:(j%2?1:-1)*edoWalkOffset(sample-6+j*.83,.55+(j%3)*.09,j%2?1:-1)*256,
         height:16*256,heading:0,action:'Stnd',actionTick:0,contact:{type:32}})));
       roadsidePeople.push(...shibuyaSpectators(cast,activeVariant));
-      roadsidePeople.push(...edoFrontagePeople(edoParcels(activeVariant,edoSceneryLandmarks),cast,activeVariant));
-      Object.assign(assets,{edoArt,trafficImages,nycCars,nycPolice,nycHelicopter,tt27TuckRear,spectatorCast:cast,
+      edoArt.streetLots=edoParcels(activeVariant,edoSceneryLandmarks);
+      roadsidePeople.push(...edoFrontagePeople(edoArt.streetLots,cast,activeVariant));
+      Object.assign(assets,{daySky,edoArt,trafficImages,nycCars,nycPolice,nycHelicopter,tt27TuckRear,spectatorCast:cast,
         roads:nycRoadMaterials(renderer,assets.classicRoads,{japaneseMarkings:true}),edgeMaterials:new Map(),shoulders:new Map(),rails:new Map(),
         bridgeSlots:{},bridgeImages:new Map(),roadsideActors:[],roadsideImages:new Map(),
         manhattanPedestrians:[...shibuyaWalkers(cast,activeVariant),...edoSidewalkWalkers(cast,activeVariant),...edoTempleVisitors(cast,activeVariant)],
@@ -899,12 +902,12 @@ async function selectCourse(id,{preserveMovieFlow=false}={}){
         const placed=new Set(pedestrians.map(person=>person.model));
         const extraWalkers=[...courseCrew,...Object.values(hdPeople.characters),...Object.values(neighborhoodCast).flat()].filter(model=>!placed.has(model));
         pedestrians.push(...streetReferenceCast(data,referenceCast,walkers,extraWalkers));
-        const [image,trafficImages,city,horizonImage,photoRecords,nycCars,policeArt,tt27TuckRear,helicopter]=await Promise.all([
+        const [image,trafficImages,city,horizonImage,photoRecords,nycCars,policeArt,tt27TuckRear,helicopter,daySky]=await Promise.all([
           renderer.imageLoader.load('/public/assets/manhattan/facades-v1.webp?v=1.83'),loadTrafficImages(MANHATTAN_ID,pedestrians,spectatorCast),
           courseResource(cachedScenery,MANHATTAN_ID,()=>loadScenery('CITY',{includeFacades:false})),renderer.load('manhattan/horizon-native-v079.webp',false,'1.83'),
           get('/public/assets/manhattan/photos/facades-webp.json?v=1.83'),loadNYCCarArt(renderer,get),assets.loadPatrolArt(),
           renderer.load('custom-bikes/animated/tt27-tuck-rear.webp',false,'1.97').catch(()=>null),
-          renderer.load('manhattan/patrol-helicopter-turns.webp',false,'1.99')]);
+          renderer.load('manhattan/patrol-helicopter-turns.webp',false,'1.99'),citySky(renderer,false)]);
         assets.nycHelicopter=helicopter;
         renderer.setTextureDetail(helicopter.texture,0,true);
         assets.nycPolice=policeArt;
@@ -1016,7 +1019,7 @@ async function selectCourse(id,{preserveMovieFlow=false}={}){
           [key,await renderer.imageLoader.load('/public/assets/nyc-v100/'+key+'.webp')])));
         const plotFacades=manhattanPlotFacades(renderer,nativeBuildings,catalogue,cladding,{residentLimit:renderer.mobileArt?40:192});
         const roads=nycRoadMaterials(renderer,assets.classicRoads);
-        return {data,art,roads,squareKit,squareDisplays,trafficImages,nycCars,roadsideImages,roadsideActors,nativeBuildings,nativeBuildingImages,plotFacades,parkGround,pedestrians,bridgeMaterials,squarePeople,spectatorCast};
+        return {data,daySky,art,roads,squareKit,squareDisplays,trafficImages,nycCars,roadsideImages,roadsideActors,nativeBuildings,nativeBuildingImages,plotFacades,parkGround,pedestrians,bridgeMaterials,squarePeople,spectatorCast};
       })().catch(error=>{manhattanLoad=null;throw error;});
       const result=await manhattanLoad;if(token!==selectionToken)return;
       manhattanData=result.data;selectedCourse=id;routeSet=result.data.routeSet;raceLevel=championship.level;
@@ -1024,7 +1027,7 @@ async function selectCourse(id,{preserveMovieFlow=false}={}){
       sceneryManifestData=null;installVariant(routeSet.variants[0],true);playerRoads=new PCResidentRoads(routeSet);
       assets.mountain=result.art.mountain;assets.facades=result.art.facades;assets.edgeMaterials=result.art.edgeMaterials;assets.shoulders=result.art.shoulders;assets.rails=result.art.rails;assets.bridgeSlots=result.art.metadata.bridgeSlots;assets.bridgeImages=result.art.bridgeImages;assets.trafficImages=result.trafficImages;
       assets.roadsideActors=result.roadsideActors;assets.roadsideImages=result.roadsideImages;
-      assets.nycCars=result.nycCars;assets.roads=result.roads;
+      assets.daySky=result.daySky;assets.nycCars=result.nycCars;assets.roads=result.roads;
       assets.manhattanPedestrians=result.pedestrians;assets.nycBridgeMaterials=result.bridgeMaterials;
       assets.squarePeople=result.squarePeople;assets.spectatorCast=result.spectatorCast;
       assets.squareKit=result.squareKit;assets.squareDisplays=result.squareDisplays;assets.nativeBuildings=result.nativeBuildings;assets.nativeBuildingImages=result.nativeBuildingImages;assets.plotFacades=result.plotFacades;assets.manhattanParkGround=result.parkGround;assets.manhattanPlazaPaving=result.art.plazaPaving;
@@ -1293,10 +1296,12 @@ function applyBikeContacts(previousProgress,previousLateral){
       if(!selectCombatTarget(body,targets,type))
         input.aimRight=assets.nycImpacts.pedestrianTarget(body,raceTick,type)?.right;
     }
-    // Resolve a city officer's swing against the racer they are pursuing,
-    // even when another bike crosses closer during the wind-up.
-    const pursuit=body.rival?.isPolice&&body.rival.npc.patrol;
-    const combatTargets=pursuit?targets.filter(t=>t.combat===body.rival.npc.target?.combat):targets;
+    // Keep a city NPC's intended opponent throughout the wind-up, even
+    // after a duel ends or another rider crosses closer.
+    const rival=body.rival;
+    const intended=rival?.isPolice?rival.npc.target?.combat:rival?.attackTarget;
+    const combatTargets=cityContact&&rival?targets.filter(t=>t.combat===intended&&
+      !t.rival?.finished&&!(t.isPlayer&&(finishSequence.crossed||policeArrest.triggered||wreckSequence.triggered))):targets;
     const result=attacker.tick(input,body,combatTargets,raceTick,raceLevel-1);
     if(result.attackSound){
       const a=result.attackSound,eventId=combatSwingEffect(a.type,a.playerInvolved,a.flags,a.frame);
@@ -1588,10 +1593,11 @@ function frame(time){
       if(lootRun)for(const rival of rivals.items)applyCargo(rival.core,rival.motion,lootRun.weight(rival.index));
       rivals.tick(core.pc_motion_progress(),core.pc_motion_lateral(),activeVariant,
         {playerSpeed:rawSpeed,playerRank:(rivals.rank(core.pc_motion_progress())-1),playerCharacter,
-          playerFallState:riderFall.fallState,finishProgress:raceInfo.finishProgress,trafficBodies:traffic.renderObjects(),
+          playerFallState:riderFall.fallState,finishProgress:raceInfo.finishProgress,
+          trafficBodies:[...traffic.renderObjects(),...nearbyParkedCars(assets.parkedCars,core.pc_motion_progress())],
           playerRiderProgress:core.pc_rider_progress(),playerRiderLateral:core.pc_rider_lateral(),playerRiderSpeed:core.pc_rider_speed(),
           playerRiderForwardSpeed:core.pc_rider_forward_speed(),playerRiderRoadRoute:riderFall.roadRoute??activeVariant,
-          raceOutcome:policeArrest.triggered?4:wreckSequence.triggered?5:1,playerCombat,playerContact,sourceTick:raceTick});
+          raceOutcome:policeArrest.triggered?4:wreckSequence.triggered?5:cityRaceSelected()&&finishSequence.crossed?2:1,playerCombat,playerContact,sourceTick:raceTick});
       if(priorFallState===3 && riderFall.fallState===0){pcControls.pc_race_fall_end();playerContact.halfHeight=8960;}
       applyBikeContacts(previousProgress,previousLateral);
       if(selectedCourse===MANHATTAN_ID){

@@ -1,7 +1,7 @@
 // Original player rider callback434660: one recovery pass at43466e..46a1,
 // before control gates. Falling players then call407bd0 at4346e8; the
 // source non-keyboard/race-state bypass calls it at434943 as well.
-import {recoverNpcRider} from './pc-contact-state.js?v=0.64';
+import {recoverNpcRider} from './pc-contact-state.js?v=city-feedback28';
 
 export function recoverPlayerRider(contact,fallState,
   {timeStep=1,npcDelegated=fallState!==0}={}){

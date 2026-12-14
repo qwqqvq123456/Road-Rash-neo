@@ -3,8 +3,8 @@
 // existing independently checked module. Airborne and detached objects are
 // intentionally excluded from this grounded subset.
 import {beginContactFall} from './pc-contact-fall.js?v=0.64';
-import {vehicleSoundEvents} from './pc-effects-audio.js?v=0.64';
-import {createCombatRandom} from './pc-combat.js?v=0.64';
+import {vehicleSoundEvents} from './pc-effects-audio.js?v=city-feedback28';
+import {createCombatRandom} from './pc-combat.js?v=city-feedback28';
 const contactSoundRandom=createCombatRandom(1);
 const mul=Math.imul,div=(a,b)=>Math.trunc((a|0)/b)|0;
 const add=(a,b)=>(a+b)|0,sub=(a,b)=>(a-b)|0,abs=a=>a<0?(-a)|0:a|0;
@@ -16,6 +16,13 @@ const height=b=>b.contact?.halfHeight??b.halfHeight??8960;
 const weight=b=>b.contact?.weight??b.weight??(type(b)===4?256:1800);
 const forward=b=>b.forwardSpeed??b.rawSpeed;
 const response=b=>b.contact?.response??192;
+// The photographed car sprites include mirrors and transparent margins.
+// Keep their core bodies solid while giving city passes a small tolerance.
+export function vehicleContactBounds(body,city=false){
+ const car=type(body)===16;
+ return {halfWidth:Math.round(width(body)*(city?(car ? .86 : .85):1)),
+  halfLength:Math.round(length(body)*(city?(car ? .92 : .90):1))};
+}
 function moveProgress(body,delta){body.progress=add(body.progress,delta);body.progressDelta=add(body.progressDelta??0,delta);}
 function bikeCallback(b,other,z,x,flags){
   const sound=vehicleSoundEvents(z,x,{isPlayer:b.isPlayer===true,fallState:b.fallState||b.fallEvent||0,
@@ -69,9 +76,12 @@ export function resolveVehicleContact(bike,car,{city=false}={}){
   }else if([bike,car].some(b=>(b.height??0)!==0||(b.previousHeight??0)!==0)||height(car)!==8960)return -1;
   const fields=['progress','lateral','previousProgress','previousLateral','rawSpeed','lateralSpeed'];
   if(![bike,car].every(b=>fields.every(k=>Number.isInteger(b[k])))||!Number.isInteger(bike.steerState))return -1;
+  const bikeBounds=vehicleContactBounds(bike,city),carBounds=vehicleContactBounds(car,city);
   if(!((bike.routeMask??0)&(car.routeMask??0)&3)||
-    abs(sub(bike.progress,car.progress))>length(bike)+length(car)||
-    abs(sub(bike.lateral,car.lateral))>width(bike)+width(car))return 0;
+    abs(sub(bike.progress,car.progress))>bikeBounds.halfLength+carBounds.halfLength||
+    abs(sub(bike.lateral,car.lateral))>bikeBounds.halfWidth+carBounds.halfWidth)return 0;
+  const contactWidth=body=>body===bike?bikeBounds.halfWidth:carBounds.halfWidth;
+  const contactLength=body=>body===bike?bikeBounds.halfLength:carBounds.halfLength;
   const [a,b]=bike.progress>=car.progress?[bike,car]:[car,bike];
   const wa=weight(a),wb=weight(b),sum=wa+wb;
   let z=0,x=0,fa=0,fb=0;
@@ -80,10 +90,10 @@ export function resolveVehicleContact(bike,car,{city=false}={}){
   // 0x436a40 assigns the first object's weighted impulse to the second
   // with a sign change. Preserve this source ordered asymmetry.
   const impulse=field=>div(mul(mul(sub(field(b),field(a)),wb),2),sum);
-  if(abs(sub(a.previousProgress,b.previousProgress))>length(a)+length(b)){
-    if(b.lateral-width(b)<a.lateral-div(width(a),2)&&a.lateral+div(width(a),2)<b.lateral+width(b)&&height(b)>0x2000)fa|=0x40;
-    if(a.lateral-width(a)<b.lateral-div(width(b),2)&&b.lateral+div(width(b),2)<a.lateral+width(a)&&height(a)>0x2000)fb|=0x40;
-    const penetration=length(a)+length(b)-abs(sub(a.progress,b.progress))+8;
+  if(abs(sub(a.previousProgress,b.previousProgress))>contactLength(a)+contactLength(b)){
+    if(b.lateral-contactWidth(b)<a.lateral-div(contactWidth(a),2)&&a.lateral+div(contactWidth(a),2)<b.lateral+contactWidth(b)&&height(b)>0x2000)fa|=0x40;
+    if(a.lateral-contactWidth(a)<b.lateral-div(contactWidth(b),2)&&b.lateral+div(contactWidth(b),2)<a.lateral+contactWidth(a)&&height(a)>0x2000)fb|=0x40;
+    const penetration=contactLength(a)+contactLength(b)-abs(sub(a.progress,b.progress))+8;
     if(b.previousProgress<a.previousProgress){
       fa|=1;fb|=2;moveProgress(a,splitA(penetration));
       if(type(a)!==4||display<20)moveProgress(b,-splitB(penetration));
@@ -93,8 +103,8 @@ export function resolveVehicleContact(bike,car,{city=false}={}){
     }
     z=impulse(forward);
   }
-  if(abs(sub(a.previousLateral,b.previousLateral))>width(a)+width(b)){
-    const p=width(a)+width(b)-abs(sub(a.lateral,b.lateral))+0x800;
+  if(abs(sub(a.previousLateral,b.previousLateral))>contactWidth(a)+contactWidth(b)){
+    const p=contactWidth(a)+contactWidth(b)-abs(sub(a.lateral,b.lateral))+0x800;
     if(b.previousLateral<a.previousLateral){fa|=4;fb|=8;a.lateral=add(a.lateral,splitA(p));b.lateral=sub(b.lateral,splitB(p));}
     else{fa|=8;fb|=4;a.lateral=sub(a.lateral,splitA(p));b.lateral=add(b.lateral,splitB(p));}
     x=impulse(b=>b.lateralSpeed);
@@ -102,11 +112,11 @@ export function resolveVehicleContact(bike,car,{city=false}={}){
   if(!fa){
     z=impulse(forward);x=impulse(b=>b.lateralSpeed);
     if(abs(div(z,4))<abs(x)||a.lateralSpeed<=forward(a)){
-      const p=width(a)+width(b)-abs(sub(a.lateral,b.lateral))+0x800;
+      const p=contactWidth(a)+contactWidth(b)-abs(sub(a.lateral,b.lateral))+0x800;
       if(type(a)!==4){if(x<0){fa|=8;a.lateral=sub(a.lateral,splitA(p));}else{fa|=4;a.lateral=add(a.lateral,splitA(p));}}
       if(type(b)!==4){if(-x<1){fb|=8;b.lateral=sub(b.lateral,splitB(p));}else{fb|=4;b.lateral=add(b.lateral,splitB(p));}}
     }else{
-      const p=length(a)+length(b)-abs(sub(a.progress,b.progress))+8;
+      const p=contactLength(a)+contactLength(b)-abs(sub(a.progress,b.progress))+8;
       if(z<0){fa|=2;if(type(a)!==4||display<20)moveProgress(a,-splitA(p));}else{fa|=1;moveProgress(a,splitA(p));}
       if(-z<1){fb|=2;if(type(b)!==4||display<20)moveProgress(b,-splitB(p));}else{fb|=1;moveProgress(b,splitB(p));}
     }

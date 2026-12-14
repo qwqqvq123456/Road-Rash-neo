@@ -7,10 +7,11 @@ export function riderRunInputMask({forward=false,backward=false,left=false,right
   return (forward?0x800:0)|(backward?0x1000:0)|(left?0x4000:0)|(right?0x2000:0);
 }
 export class RiderFall {
-  constructor(data) {
+  constructor(data,{recoveryTicks=0}={}) {
     this.data=data;
     this.groups=data.groups;
     this.actions=data.fallActions;
+    this.recoveryTicks=recoveryTicks;
     this.reset();
   }
   reset() {
@@ -79,7 +80,13 @@ export class RiderFall {
     let frames=this.actions[String(this.action)];
     if(!frames)return;
     let descriptor=frames[this.frame];
-    if(this.deadline<0)this.deadline=tick+descriptor.durationTicks;
+    if(this.deadline<0){
+      // Extend only the first prone cell. Every authored getting-up frame
+      // still plays, followed by the ordinary pause, run and mount actions.
+      const natural=frames.reduce((n,row)=>n+row.durationTicks,0);
+      const rest=this.action===36&&this.frame===0?Math.max(0,(this.recoveryTicks??0)-natural):0;
+      this.deadline=tick+descriptor.durationTicks+rest;
+    }
     while(tick>=this.deadline) {
       const control=descriptor.control&15;
       if(control===0 && this.frame+1<frames.length) {
