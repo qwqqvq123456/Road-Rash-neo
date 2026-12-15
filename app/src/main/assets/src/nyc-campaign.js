@@ -1,10 +1,11 @@
+import {creditDaily,dailyCount,dailyLimit,dailyPoints,recoveryCheckpoint} from './city-rewards.js?v=rewards41';
 import {EDO_ID,edoStops,edoKm,drawEdoItinerary} from './edo-course.js?v=city-feedback28';
 import {placeVenueCursor,revealMenuPart,travelMenu} from './nyc-menu-motion.js?v=1.90';
 import {createMenuInput} from './nyc-menu-input.js?v=2.01';
 import {drawRivalBikeStyles} from './modern-riders.js?v=2.01';
 import {treasures,treasureCollections,treasureIds,formatMass,formatBand} from './nyc-treasures.js?v=1.92';
-import {bikes,garageClasses,supplies,skills,auctionRules,NYCMarket,readMarket,validProfile,normalizeRiderName} from './nyc-market.js?v=2.01';
-import {encodeProgress,decodeProgress,maxProgressBytes,validCheckpoint} from './nyc-progress.js?v=2.01';
+import {bikes,garageClasses,supplies,skills,auctionRules,NYCMarket,readMarket,validProfile,normalizeRiderName} from './nyc-market.js?v=rewards41';
+import {encodeProgress,decodeProgress,maxProgressBytes,validCheckpoint} from './nyc-progress.js?v=rewards41';
 import {openSaveFile,sealSaveFile,saveFileOverhead,SaveFileError} from './save-file.js';
 import {duelRivals,duelRival,podiumPrizes,finishBands,finishPrize,stakeStep,stakeCap,stakeLimit} from './nyc-race-terms.js?v=1.98';
 
@@ -39,7 +40,7 @@ function itemCard(item,slot){
   return `<article class="nyc-item ${product?'':'sealed'}">${contents}<strong class="item-mass">${mass}</strong>${odds}<div>${chip('size',size[item.size])}${chip('quality',quality[item.quality])}</div>${item.value===undefined?'':`<b>${points(item.value)}</b>`}</article>`;
 }
 
-export function createNYCCampaign(root,{startRace,checkCourse,practice=null,challenge=false,directLoop=false,edo=false,prepareOnLoad=false,requestCourse,onPageChange,ads,onRewardPlayback,musicEnabled,toggleBackgroundMusic}){
+export function createNYCCampaign(root,{startRace,checkCourse,practice=null,challenge=false,police=false,directLoop=false,edo=false,prepareOnLoad=false,requestCourse,onPageChange,ads,services,onRewardPlayback,musicEnabled,toggleBackgroundMusic}){
   const localOnly=document.documentElement.hasAttribute('data-4399');
   const menuInput=createMenuInput(root);
   let storage;
@@ -57,7 +58,11 @@ export function createNYCCampaign(root,{startRace,checkCourse,practice=null,chal
   if(localOnly&&savedProfile)delete savedProfile.riderName;
   if(savedProfile?.checkpoint&&!validCheckpoint(savedProfile.checkpoint))delete savedProfile.checkpoint;
   let model=challenge?newChallengeMarket():new NYCMarket(savedProfile);
+  const sponsor=services&&!localOnly&&storage&&!practice&&!challenge?services:null;
+  const canWatchWeb=()=>!!sponsor?.available();
+  const arrested=()=>model.profile.checkpoint?.arrestPending!==undefined;
   function auctionPage(){
+    if(arrested())return 'postrace';
     const phase=model.profile.auctionSession?.phase;
     if(!phase)return null;
     return phase==='offer'||phase==='summary'?'postrace':'hall';
@@ -106,7 +111,69 @@ export function createNYCCampaign(root,{startRace,checkCourse,practice=null,chal
     if(localOnly)delete model.profile.riderName;
     previous=raw;
   }
+  // Serialize wallet mutations across tabs. An ad can outlive the original
+  // screen; never credit a newly imported save or a different race.
+  async function sponsored(action){
+    if(!sponsor||busy)return;
+    const rescue=action==='rescue',daily=action==='daily';
+    const cp=model.profile.checkpoint;
+    const round=model.profile.completedRaces;
+    if(rescue&&(!arrested()||!ready||!checkCourse(cp)))return;
+    if(daily?page!=='street':page!=='postrace')return;
+    if(!daily&&!rescue&&!model.canChooseRacePrize(round))return;
+    if(!canWatchWeb()){message='当前没有可用广告，请稍后再试。';render();return;}
+    busy=true;message='正在请求广告…';render();
+    let saved=false,next=null;
+    async function decide(){
+      if(saveIsStale())return;
+      if(daily&&dailyCount(model.profile,sponsor.day())>=dailyLimit){message='今日补给已领完。';return;}
+      onRewardPlayback?.(true);
+      const outcome=await sponsor.watch(action,()=>{
+        if(saveIsStale())return false;
+        const before=structuredClone(model.profile);
+        let pointsGranted=0;
+        if(rescue){
+          next=recoveryCheckpoint(cp);
+          if(!next)return false;
+          model.profile.checkpoint=next;
+        }else if(daily){
+          if(!creditDaily(model.profile,sponsor.day()))return false;
+          pointsGranted=dailyPoints;
+        }else{
+          if(!model.chooseRacePrize(round,'doubled'))return false;
+          pointsGranted=model.profile.lastRace.prize;
+        }
+        if(!persist()){model.profile=before;return false;}
+        saved=true;
+        return pointsGranted;
+      });
+      if(saved){
+        if(rescue){
+          try{await launchRace(next);}
+          catch{message='续跑已保存，请从主菜单继续比赛。';}
+        }else message='已加领 '+points(daily?dailyPoints:model.profile.lastRace.prize)+'。';
+      }else if(outcome==='completed'){
+        if(!saveIsStale())message='未能保存奖励，请检查本机存储空间。';
+      }else if(outcome==='cancelled')message='';
+      else message=outcome==='skipped'?'广告未看完，未扣次数。':'广告暂不可用，未扣次数。可稍后再试。';
+    }
+    try{
+      if(navigator.locks)await navigator.locks.request('moto.city.sponsor',{ifAvailable:true},lock=>{
+        if(lock)return decide();
+        message='另一页正在领取奖励。';
+      });
+      else await decide();
+    }catch{message='广告暂不可用，请稍后重试。';}
+    finally{
+      onRewardPlayback?.(false);busy=false;
+      if(!root.hidden){
+        try{readCurrentSettlement();}catch{message='浏览器存储不可用，请检查本机设置。';}
+        page=auctionPage()||'street';render();
+      }
+    }
+  }
   async function settleRacePrize(choice){
+    if(choice==='doubled'&&!localOnly)return sponsored('prize');
     const raceNumber=model.profile.completedRaces;
     if(page!=='postrace'||!model.canChooseRacePrize(raceNumber))return;
     busy=true;
@@ -132,12 +199,12 @@ export function createNYCCampaign(root,{startRace,checkCourse,practice=null,chal
       const decision=model.chooseRacePrize(raceNumber,choice);
       if(!decision)return;
       if(!persist()){model.profile=before;return;}
-      if(decision.interstitial)await ads?.showInterstitial();
+      if(localOnly&&decision.interstitial)await ads?.showInterstitial();
     }
     try{
       // Keep two tabs on the same receipt from issuing competing ad requests.
       if(navigator.locks){
-        await navigator.locks.request('moto.4399.race-settlement',{ifAvailable:true},async lock=>{
+        await navigator.locks.request(localOnly?'moto.4399.race-settlement':'moto.city.sponsor',{ifAvailable:true},async lock=>{
           if(lock)await decide();
           else message='另一页正在处理本场奖金。';
         });
@@ -166,6 +233,12 @@ export function createNYCCampaign(root,{startRace,checkCourse,practice=null,chal
       if(profile.checkpoint&&!checkCourse(profile.checkpoint))throw Error('此比赛存档与当前赛道不匹配，请切换到对应城市后载入。');
       const note=legacy?'这是旧版明文存档，无法校验是否改过。仅迁移你信任的备份。\n\n':'';
       if(!window.confirm(note+`载入 ${bikes[profile.bike].name}、余额 ${points(profile.wallet)} 的存档？这会替换本机长岛市进度。`))return;
+      // Daily quota belongs to this browser, not to an imported save.
+      if(sponsor){
+        const current=readMarket(storage,key).dailySponsor;
+        if(current)profile.dailySponsor=current;
+        else delete profile.dailySponsor;
+      }
       const restored=new NYCMarket(profile);restored.expire();
       const old=model;model=restored;
       if(!persist(true)){model=old;render();return;}
@@ -212,6 +285,7 @@ export function createNYCCampaign(root,{startRace,checkCourse,practice=null,chal
   async function launchRace(checkpoint,wager=null){
     const loadout=checkpoint?{bike:bikes[checkpoint.bike],hanger:checkpoint.hanger,club:checkpoint.club,
       weapon:checkpoint.weapon,issuedWeapon:checkpoint.issuedWeapon,wager:checkpoint.wager}:{...model.loadout(),wager};
+    if(police)Object.assign(loadout,{bike:bikes.tt32,weapon:1,club:true,hanger:false,wager:null});
     loadout.rivalStyles=checkpoint?.rivalStyles??raceBikes(loadout.bike.style);
     await startRace(loadout,checkpoint);
     nextField=null;
@@ -271,6 +345,22 @@ export function createNYCCampaign(root,{startRace,checkCourse,practice=null,chal
   root.addEventListener('focusin',event=>previewVenue(event.target));
   new ResizeObserver(()=>placeVenueCursor(root.querySelector('.race-home'))).observe(root);
 
+  const disclosure='<small class="sponsor-note">自愿观看 · 播放时将连接 Playgama 广告服务</small>';
+  function dailyOffer(){
+    if(!canWatchWeb())return '';
+    const left=dailyLimit-dailyCount(model.profile,sponsor.day());
+    return `<div class="daily-offer">
+      ${button('daily',`<span>每日补给 · ${left} / ${dailyLimit} 次可领</span><b>${left?'看广告 +'+points(dailyPoints):'今日已领完'}</b>`,'','sponsor-button',busy||!left)}
+      <small>Playgama · 北京时间零点刷新</small></div>`;
+  }
+  function privacy(){
+    if(!services?.stats)return '';
+    const choice=services.choice();
+    return `<details class="city-privacy" data-panel="stats" ${choice?'':'open'}>
+      <summary>游戏统计 · ${choice==='yes'?'已开启':choice?'已关闭':'可选'}</summary>
+      <div><span>允许统计访问、比赛和广告完成情况？随机标识每日更换，记录保留 30 天，不上传昵称或存档。</span>
+      ${choice!=='yes'?button('stats-yes','允许'):''}${choice!=='no'?button('stats-no',choice?'关闭统计':'不用了'):''}</div></details>`;
+  }
   function street(){
     const resume=Boolean(model.profile.checkpoint);
     if(selectedVenue==='resume'&&!resume)selectedVenue='street';
@@ -285,6 +375,7 @@ export function createNYCCampaign(root,{startRace,checkCourse,practice=null,chal
     };
     return `<div class="venue-stage" aria-hidden="true"><i class="venue-photo on-air" data-venue="${selectedVenue}"></i><i class="venue-photo"></i></div>
       ${localOnly?'':'<button type="button" data-nyc="rename" class="nyc-rider-badge" aria-label="修改车手昵称" aria-haspopup="dialog"><span>车手</span><strong></strong><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 13.5-.8 4.3 4.3-.8L17 6.5 13.5 3zM11.5 5l3.5 3.5"/></svg></button>'}
+      ${dailyOffer()}
       <section class="race-home" data-venue="${selectedVenue}"><div class="venue-caption"><p><b class="venue-category">${category}</b><span class="venue-detail">${detail}</span></p><h1>${name}</h1></div>
       <nav aria-label="主菜单"><div class="race-destinations">
         ${resume?card('resume','继续比赛'):''}${card('prepare','赛事准备')}
@@ -488,6 +579,7 @@ export function createNYCCampaign(root,{startRace,checkCourse,practice=null,chal
             <button type="button" class="event-music" data-nyc="toggle-music" aria-label="背景音乐" aria-pressed="${backgroundMusic}">
               背景音乐 <span aria-hidden="true">${backgroundMusic?'开':'关'}</span>
             </button>
+            ${!practice&&!challenge?button('play-police','警察模式','','patrol-enter'):''}
             ${!practice&&!challenge?button('switch-city',edo?'换至长岛市':'换至江户市','','edo-switch'):''}
           </div>
         </div>
@@ -560,9 +652,9 @@ export function createNYCCampaign(root,{startRace,checkCourse,practice=null,chal
 
   const challengeExits=()=>button('replay','再抢一次','','secondary')+button('full-loop','挑战完整长岛市环线 →','','primary');
   function launch(){
-    const title=challenge?'时代广场抢包':edo?'江户市山麓线':'长岛市双桥环线';
+    const title=police?'警察模式 · 限时追缉':challenge?'时代广场抢包':edo?'江户市山麓线':'长岛市双桥环线';
     return `${heading(title)}<div class="nyc-caption"><h2 role="status">${error?'赛道加载失败':'正在准备发车…'}</h2>
-      <p>${challenge?'从发光的手提包上骑过，赶在 65 秒内撤离。到站后用透镜鉴宝，再决定出价。':edo?'涩谷起跑，终点在富士山麓。':'中央公园起跑，全程 26.2 公里。'}</p>
+      <p>${police?'120 秒内亲手击倒 5 名车手。追到车侧发动攻击，标记变黄时小心反击。':challenge?'从发光的手提包上骑过，赶在 65 秒内撤离。到站后用透镜鉴宝，再决定出价。':edo?'涩谷起跑，终点在富士山麓。':'中央公园起跑，全程 26.2 公里。'}</p>
       <p>↑ 或 W 加速，← → 转向，空格挥击。触屏使用画面上的骑行按钮。</p>
       ${error?button('reload','重新加载','','primary'):''}</div>`;
   }
@@ -579,20 +671,30 @@ export function createNYCCampaign(root,{startRace,checkCourse,practice=null,chal
         }).join('')}</div>`}</dialog>`;
   }
   function postrace(view){
+    if(arrested()){
+      const cp=model.profile.checkpoint;
+      const here=(cp.course===EDO_ID)===edo;
+      return `${heading('被警察截停')}<section class="cargo-desk prize-choice" aria-busy="${busy}">
+        <div class="cargo-heading"><div><small>本场仅一次 · 自愿观看</small><h2>返回存档点</h2></div></div>
+        <p>从最近一次安全存档处重新出发，恢复当时的名次、手提包和车辆状态，解除当前追捕。放弃续跑将按被捕结算。</p>
+        <div class="prize-actions">${button('decline-rescue','结束比赛','','secondary',busy)}
+        ${!here?button('resume-city','返回原赛道','','primary',busy):canWatchWeb()?button('rescue','看广告 · 继续比赛','','primary',busy||!ready):''}</div>
+        ${canWatchWeb()?disclosure:'<small>广告暂不可用，可直接结束比赛。</small>'}</section>`;
+    }
     const {summary}=view.auctionSession;
-    const race=!practice&&!challenge&&model.profile.lastRace;
+    const race=!challenge&&model.profile.lastRace;
     const bagCount=view.bags.length;
     const doubled=race?.adChoice==='doubled';
     const rank=race?.place?`第 ${race.place} 名`:race?.result==='busted'?'被捕':race?.result==='wrecked'?'车辆损毁':'';
     const prizeLine=race?.place?`<div><dt>名次奖金 · 已到账</dt><dd>${points(race.prize*(doubled?2:1))}${doubled?` <small>含广告加领 ${points(race.prize)}</small>`:''}</dd></div>`:'';
     if(race?.adChoice==='pending'){
-      const canWatch=localOnly&&ads&&storage;
+      const canWatch=localOnly?ads&&storage:canWatchWeb();
       return `${heading('赛后结算')}<section class="cargo-desk prize-choice" aria-labelledby="prize-title" aria-busy="${busy}">
         <div class="cargo-heading"><div><small>${rank} · 名次奖金已到账</small><h2 id="prize-title">${points(race.prize)}</h2></div></div>
         <div class="prize-cargo"><span>手提包</span><b>${bagCount} 包待开封</b></div>
         <p>${canWatch?'看完广告可再领一份名次奖金。':''}手提包收益单独结算。</p>
         <div class="prize-actions">${button('prize-standard','普通结算','',canWatch?'secondary':'primary',busy)}
-          ${canWatch?button('prize-double',`看广告 · 加领 ${points(race.prize)}`,'','primary',busy):''}</div></section>`;
+          ${canWatch?button('prize-double',`看广告 · 加领 ${points(race.prize)}`,'','primary',busy):''}</div>${!localOnly&&canWatch?disclosure:''}</section>`;
     }
     if(summary){
       const origins={retained:'留存',unsold:'流拍',purchased:'竞得'};
@@ -667,6 +769,7 @@ export function createNYCCampaign(root,{startRace,checkCourse,practice=null,chal
       ${next==='launch'?launch():next==='street'?street():next==='garage'?garage():inShowroom?showroom(view,next==='bike-detail'):next==='supply'?supply(view):next==='prepare'?prepare(view):next==='postrace'?postrace(view):hall(view)}
       ${inShowroom?button('garage-back',next==='showroom'?'← 返回种类':'← 返回展厅','','street-back'):['garage','supply','prepare'].includes(next)?back():''}
       ${!localOnly&&!challenge&&['street','hall'].includes(next)?`<details class="progress-files" data-panel="files"><summary>进度管理</summary><div class="nyc-file-actions">${button('save','保存进度')}${button('export','导出进度')}${button('import','载入文件','', '',!ready&&!requestCourse)}</div></details>`:''}
+      ${next==='street'?privacy():''}
       ${message?`<p class="nyc-status" role="status">${message}</p>`:''}</div>
       <aside class="menu-guide" aria-label="菜单操作">
         <span><kbd class="key-guide">方向键</kbd><kbd class="pad-guide">十字键</kbd>选择</span>
@@ -785,7 +888,9 @@ export function createNYCCampaign(root,{startRace,checkCourse,practice=null,chal
   }
   window.addEventListener('storage',event=>{
     if(event.storageArea!==storage||(event.key!==key&&event.key!==null))return;
-    if(!busy)syncAuctionTab();
+    if(!busy&&sponsor&&!root.hidden&&page==='street'&&event.key===key){
+      readCurrentSettlement();show(auctionPage()||'street');
+    }else if(!busy)syncAuctionTab();
   });
   function updateAuction(change){
     if(saveIsStale()){syncAuctionTab();return;}
@@ -823,10 +928,22 @@ export function createNYCCampaign(root,{startRace,checkCourse,practice=null,chal
       target.querySelector('span').textContent=enabled?'开':'关';
       return;
     }
+    if(action==='play-police'){location.assign('?run='+(edo?'edo':'nyc-loop')+'&challenge=police');return;}
     if(action==='switch-city'){
       location.assign(edo?'?menu=prepare':'?city=edo&menu=prepare');return;
     }
     message='';
+    if(action==='stats-yes'||action==='stats-no'){
+      if(!services?.privacy(action==='stats-yes'))message='未能保存统计偏好。';
+      root.querySelector('.city-privacy').open=false;render();return;
+    }
+    if(action==='daily'||action==='rescue'){await sponsored(action);return;}
+    if(action==='resume-city'&&arrested()){
+      location.assign(model.profile.checkpoint.course===EDO_ID?'?run=edo':'?run=nyc-loop');return;
+    }
+    if(action==='decline-rescue'&&arrested()){
+      updateAuction(()=>model.finishOfficialRace('busted',[],[],model.profile.checkpoint.arrestPending));return;
+    }
     if(action==='prize-standard'||action==='prize-double'){
       await settleRacePrize(action==='prize-double'?'doubled':'standard');return;
     }
@@ -955,9 +1072,23 @@ export function createNYCCampaign(root,{startRace,checkCourse,practice=null,chal
   }
 
   persist();show(page);
+  function refreshOffers(){
+    if(!root.hidden&&!busy&&['street','postrace'].includes(page))render();
+  }
+  services?.ready.then(()=>{
+    if(!services.stats)return;
+    refreshOffers();
+    if(sponsor){
+      window.addEventListener('online',refreshOffers);
+      window.addEventListener('offline',refreshOffers);
+      const schedule=()=>setTimeout(()=>{refreshOffers();schedule();},sponsor.untilReset()+100);
+      schedule();
+    }
+  });
   if(page==='launch'||page==='prepare'||model.profile.checkpoint)requestCourse?.();
   return {hide,riderName,loadout:()=>model.loadout(),
     saveCheckpoint(checkpoint){
+      if(checkpoint&&model.profile.checkpoint?.sponsorUsed)checkpoint.sponsorUsed=true;
       if(checkpoint&&model.profile.checkpoint?.wager)checkpoint.wager=model.profile.checkpoint.wager;
       model.profile.checkpoint=checkpoint;return persist();
     },
@@ -981,10 +1112,16 @@ export function createNYCCampaign(root,{startRace,checkCourse,practice=null,chal
       await launchRace(checkpoint);
     },
     setReady(ok){ready=ok;error=!ok;finishCourseWait(ok);if(!root.hidden)render();},
-    returnToStreet(note=''){if(challenge){location.assign(location.pathname);return;}message=note;show('street');},
+    returnToStreet(note=''){if(police){location.assign(edo?'?city=edo&menu=prepare':'?menu=prepare');return;}if(challenge){location.assign(location.pathname);return;}message=note;show('street');},
     afterRace(result,bags,place,finishers,assaults){
       if(practice&&!challenge){message='练习结束。';show(auctionPage()||'street');return;}
-      const receipt=challenge?null:model.finishOfficialRace(result,finishers,bags,assaults,Boolean(localOnly&&storage&&ads));
+      const cp=model.profile.checkpoint;
+      if(result==='busted'&&canWatchWeb()&&cp&&!cp.sponsorUsed&&validCheckpoint(cp)&&checkCourse(cp)){
+        cp.arrestPending=assaults??0;
+        if(persist()){message='';show('postrace');return;}
+        delete cp.arrestPending;
+      }
+      const receipt=challenge?null:model.finishOfficialRace(result,finishers,bags,assaults,Boolean(localOnly&&storage&&ads||canWatchWeb()));
       if(challenge)model.beginAuctionSession(bags);
       confirmingExit=false;catalogOpen=false;indexEntry=null;skill=null;bagChoice=null;message='';
       if(!persist()&&receipt?.adChoice==='pending')delete receipt.adChoice;

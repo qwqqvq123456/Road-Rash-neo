@@ -990,3 +990,58 @@ html[data-nyc-travel]::view-transition-new(root) {animation:nyc-scene-arrive 340
 .edo-itinerary {columns:2;padding-inline-start:1.8em;line-height:1.85}
 
 .edo-itinerary-map {display:block;width:100%;height:auto}
+
+#nyc-campaign .event-start-options .patrol-enter {
+  border-color:#7ce0ff;color:#fff;background:#094878;box-shadow:inset 3px 0 #51e0ff,inset -3px 0 #ff555d;
+}
+#pursuit-hud {
+  color:white;background:#06192dee;border-left:3px solid #56deff;
+  padding:.6em .85em;min-width:16em;font:600 clamp(10px,1.5cqw,15px)/1.4 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+#pursuit-hud[hidden]{display:none}
+#pursuit-hud div{display:flex;align-items:center;gap:1em;margin-bottom:.25em}
+#pursuit-hud b{color:#6be5ff}
+#pursuit-hud time{margin-left:auto;color:#ffd392}
+#pursuit-hud label{display:flex;gap:.6em;align-items:center;margin-top:.4em;font-size:.86em;color:#bae7ff}
+#pursuit-health{flex:1;width:0;height:.65em;accent-color:#35dafa}
+#pursuit-hp{min-width:3.2em;text-align:right}
+#pursuit-hud.danger{border-color:#ffac24}
+#pursuit-hud.danger #pursuit-guide{color:#ffbf49}
+
+/* Opt-in sponsorship and statistics live outside the normal menu loop. */
+.daily-offer {position:absolute;right:var(--gutter);top:calc(clamp(15px,3.6vh,40px) + 48px);display:grid;gap:5px;text-align:right}
+#nyc-campaign .daily-offer .sponsor-button {
+  display:grid;gap:3px;text-align:left;background:#131a1af5;border:1px solid #859281;border-left:4px solid #d9fa48;
+  color:#fff;border-radius:4px;padding:9px 16px;font-size:12px;font-weight:500
+}
+.daily-offer b {color:#d9fa48;font-size:17px}
+.daily-offer small {font-size:11px;text-shadow:0 1px 3px #000;color:#fff;background:#101617cb;padding:3px 6px;border-radius:3px}
+.sponsor-note {display:block;margin-top:12px;color:#b6c3c1}
+.city-privacy {max-width:630px;align-self:start;color:#c3cccc;font-size:12px}
+.city-privacy summary {cursor:pointer;display:list-item;padding:7px 0;width:max-content}
+.city-privacy div {display:flex;align-items:center;gap:8px;background:#161d20ed;border:1px solid #414a49;border-radius:4px;padding:8px 12px}
+#nyc-campaign .city-privacy button {flex:none;background:#2e3938;border:1px solid #616c6a;color:#fff;font-size:13px;padding:6px 12px}
+#nyc-campaign [aria-busy=true] .prize-actions {opacity:.65}
+@media(max-height:530px) {
+  .daily-offer {top:10px;right:calc(var(--gutter) + 138px)}
+  .daily-offer small {display:none}
+  #nyc-campaign [data-scene=street]:has(.daily-offer) .nyc-rider-badge {max-width:30%}
+}
+@media(max-width:600px) {
+  .city-privacy div {flex-wrap:wrap}
+  #nyc-campaign .daily-offer .sponsor-button {padding:6px 10px}
+}
+
+[data-scene=street]:has(.daily-offer) .nyc-status {top:calc(clamp(15px,3.6vh,40px) + 146px)}
+@media(max-height:530px){
+  [data-scene=street]:has(.daily-offer) .nyc-status {top:76px}
+}
+dialog.ad-choice{background:#161e20;color:#f5f5ed;border:1px solid #66706b;border-top:3px solid #d9fa48;border-radius:6px;width:min(90vw,440px);padding:24px;line-height:1.6;text-align:left}
+.ad-choice::backdrop{background:#02070bd6}
+.ad-choice small,.ad-choice a{color:#d9fa48;font-size:13px}
+.ad-choice h2{margin:4px 0;font-size:24px}
+.ad-choice p{font-size:14px;color:#ced8d5;margin:10px 0}
+.ad-choice div{display:flex;gap:12px;margin-top:20px}
+.ad-choice button{background:#2b3635;color:white;border:1px solid #63716d;padding:10px 14px;border-radius:4px;flex:1;font-size:15px;font-weight:700}
+.ad-choice button[value=play]{background:#d9fa48;color:#111813;border-color:transparent}

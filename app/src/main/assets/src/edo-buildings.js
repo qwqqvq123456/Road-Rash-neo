@@ -1,3 +1,5 @@
+import {fitElectricFronts,drawElectricStore} from './edo-electric.js?v=city35';
+import {drawUpperFloors} from './edo-upper-floors.js?v=arch33';
 import {edoRiverFrontage} from './edo-rivers.js?v=edo-rivers12b';
 import {clearEdoParkingParcels} from './edo-parking.js?v=city-feedback28';
 import {railParcelConflict} from './edo-rail.js?v=edo-lake15';
@@ -88,6 +90,13 @@ export function edoParcels(route,landmarks){
     const frontage=towerApproach&&start>323?edoBuildings[templeShopfronts[Math.floor(start)%templeShopfronts.length]]:model;
     lots.push({model:frontage,start,end,edge:towerApproach?edge+1240:edge,sign});
   }
+  // Keep the three shops between the temple gate and the pagoda. Their
+  // single-storey tiled ridges leave the upper galleries visible on approach.
+  for(const lot of lots){
+    if(lot.sign<0&&lot.start>=1117&&lot.end<=1131){
+      lot.model={...lot.model,volumes:[slab(0,1,0,1,0,1,'hip')]};
+    }
+  }
   const towers=edoBuildings.filter(m=>['station-hotel','split-office','pencil-office','glass-atrium','business-hotel','tile-mansion'].includes(m.id));
   for(let start=15;start<route.sampleCount;start+=13+random()*8){
     const area=edoArea(start);
@@ -150,6 +159,7 @@ export function edoParcels(route,landmarks){
     const lot=streetLots.find(l=>l.sign===side&&l.start>=from&&l.start<to&&l.edge<1250);
     if(lot)lot.model=edoBuildings.find(m=>m.id===id);
   }
+  fitElectricFronts(streetLots);
   streetLots.sort((a,b)=>a.start-b.start);
   // A building follows a straight chord of the curved street. Accumulate the
   // same centre-line second differences as PCScene once, independently of the
@@ -159,7 +169,7 @@ export function edoParcels(route,landmarks){
   for(let i=0;i<route.sampleCount;i++){
     heading+=route.pairs[i*2];
     axis[i+1]=axis[i]+heading;
-    grade[i+1]=grade[i]+route.pairs[i*2+1];
+    grade[i+1]=route.streetElevations?.[i+1]??(grade[i]+route.pairs[i*2+1]);
   }
   for(const lot of streetLots){
     const start=lot.start,end=Math.min(route.sampleCount,lot.end);
@@ -233,6 +243,7 @@ export function drawEdoParcels(lots,near,limit,projectRoad,paint){
       const x=sign*(edge+v.setback*model.depth),back=sign*(edge+v.depth*model.depth);
       const bottom=v.base?edoFloorHeight(v.base)+plinth:0,top=edoFloorHeight(v.top)+plinth,profile=profiles[v.roof];
       const rise=Math.min(128,Math.abs(back-x)*.32);
+      const tiledRoof=v.roof!=='flat'&&start>=945&&start<1250;
       // One signed entrance per frontage. Wide frontages get ordinary display
       // windows on either side instead of repeating the name above every bay.
       const photoHeight=EDO_DOOR_CLEAR_HEIGHT/doorFractions[model.shop];
@@ -253,7 +264,13 @@ export function drawEdoParcels(lots,near,limit,projectRoad,paint){
             endTint,model.wall,[[u*repeats,-(lh-bottom)/(levels*2)],[w*repeats,-(rh-bottom)/(levels*2)],[w*repeats,0],[u*repeats,0]]);
         }
       };
-      if(a>=near)cap(a);
+      if(start<near+32&&edge<1350&&start<1550&&v.roof==='flat'){
+        drawUpperFloors(model,sign,a,b,x,Math.max(streetFloor,bottom),top,near,project,paint);
+      }
+      if(model.electric!=null&&!v.base&&a<near+72){
+        drawElectricStore(lot,near,project,paint,streetFloor,top);
+      }
+      if(a>=near)cap(model.electric!=null&&!v.base?a+.018:a);
       cap(b);
       // Anchor UVs to the original parcel. Crossing a station or clipping
       // the near edge must never re-fit a whole image to the remaining wall.
@@ -318,7 +335,8 @@ export function drawEdoParcels(lots,near,limit,projectRoad,paint){
           const [u,h]=profile[j-1],[w,k]=profile[j];
           const tx=x+(back-x)*u,ty=x+(back-x)*w,lh=top+rise*h,rh=top+rise*k;
           paint([project(s,tx,lh),project(t,tx,lh),project(t,ty,rh),project(s,ty,rh)],
-            h<k?roofLight:roofTint,null);
+            tiledRoof?(h<k?sunlit:shaded):(h<k?roofLight:roofTint),tiledRoof?'kawara':null,
+            tiledRoof?[[s-a,u*model.depth/256],[t-a,u*model.depth/256],[t-a,w*model.depth/256],[s-a,w*model.depth/256]]:null);
         }
         s=t;
       }

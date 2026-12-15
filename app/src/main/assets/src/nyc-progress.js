@@ -1,4 +1,4 @@
-import {bikes,skills,supplies,validBag,validProfile} from './nyc-market.js?v=2.01';
+import {bikes,skills,supplies,validBag,validProfile} from './nyc-market.js?v=rewards41';
 import {validWager} from './nyc-race-terms.js?v=1.98';
 
 const format='moto-nyc-campaign';
@@ -22,6 +22,8 @@ export const maxProgressBytes=4*1024*1024;
 export function validCheckpoint(c){
   return record(c)&&(c.course===undefined||c.course==='EDO'||c.course==='MANHATTAN')&&Object.hasOwn(bikes,c.bike)&&typeof c.hanger==='boolean'&&typeof c.club==='boolean'&&
     integer(c.weapon,2)&&(c.issuedWeapon===undefined||integer(c.issuedWeapon,2))&&(c.wager==null||validWager(c.wager))&&
+    (c.sponsorUsed===undefined||typeof c.sponsorUsed==='boolean')&&
+    (c.arrestPending===undefined||(!c.sponsorUsed&&integer(c.arrestPending)))&&
     integer(c.tick,0x7fffffff)&&riderOk(c.player)&&Array.isArray(c.rivals)&&c.rivals.length===14&&
     (c.rivalStyles===undefined||(Array.isArray(c.rivalStyles)&&c.rivalStyles.length===14&&new Set(c.rivalStyles).size===14&&
       c.rivalStyles.every(id=>typeof id==='string'&&Object.hasOwn(bikes,id)&&id!==c.bike)))&&

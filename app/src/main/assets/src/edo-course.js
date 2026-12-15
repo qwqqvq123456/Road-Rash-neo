@@ -1,3 +1,4 @@
+import {shuto,onShuto,shutoLift} from './edo-shuto.js?v=city35';
 import {edoRivers,edoRiverAt} from './edo-rivers.js?v=edo-rivers12b';
 import {edoRoadHalfWidth,edoRoadSection,edoSidewalkOuter} from './edo-road-profile.js?v=city-feedback28';
 import {edoFixtureAtKerb} from './edo-street-furniture.js?v=city-feedback28';
@@ -17,6 +18,9 @@ export const edoStops=[
 ];
 const landmarkApproaches={shibuya:9,tower:124,akihabara:19,asakusa:19,skytree:97,lawson:14,oishi:34};
 export function edoPracticeStart(practice){
+  if(practice==='shuto-entry')return shuto.first;
+  if(practice==='shuto')return shuto.first+31;
+  if(practice==='akiba-central')return 754;
   if(practice==='shibuya-skyline')return 79;
   if(practice==='shibuya-crossing')return 93.25;
   if(practice==='shibuya-cars')return 117;
@@ -42,6 +46,7 @@ export function edoDistrict(s){
   if(s<620)return '芝公园';
   if(s<945)return '秋叶原';
   if(s<1250)return '浅草';
+  if(onShuto(s))return '首都高 6号 · 向岛线';
   if(s<1550)return '隅田川 · 押上';
   if(s>=2480)return '河口湖北岸';
   if(s>=1840)return '船津 · 河口湖';
@@ -140,12 +145,19 @@ export function createEdoCourse(){
     sideHeights:fill(count*2,20),edgeShapeBaseline:fill(count*6,0),sideKeys:fill(count*2,192),
     terrainBaseline:fill(count*12,0),sectionData:repeat([0,2,45,0]),sectionKeys:fill(count,0),
     forks:[],segments:[0],trafficLaneNodeSpans:[[0,count,0]],trafficRoadNodeSpans:[[0,count,85000]]};
-  const roadElevations=edoElevations(count);
+  const streetElevations=edoElevations(count);
+  const roadElevations=streetElevations.map((y,i)=>y+shutoLift(i));
+  route.streetElevations=streetElevations;
   route.roadElevations=roadElevations;
   route.skylineHeadings=[0];
   for(let s=0;s<count;s++){
     const {halfWidth}=edoRoadSection(s);
-    route.surface.push(-halfWidth,halfWidth,-Math.round(edoSidewalkOuter(s,-1)),Math.round(edoSidewalkOuter(s,1)),0,0);
+    if(onShuto(s)){
+      // Native edge contact uses the same inside faces for bikes and fallen
+      // riders. A non-negative edge byte disables the fractional verge offset.
+      route.surface.push(-halfWidth,halfWidth,-shuto.edge,shuto.edge,0,0);
+      route.edges[2*s]=route.edges[2*s+1]=0;
+    }else route.surface.push(-halfWidth,halfWidth,-Math.round(edoSidewalkOuter(s,-1)),Math.round(edoSidewalkOuter(s,1)),0,0);
     // PC motion and fork calculations encode physical widths in 250-unit lanes.
     const width=Math.ceil(halfWidth*256/250);
     route.widths.push(width,width);

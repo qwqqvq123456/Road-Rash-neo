@@ -96,16 +96,17 @@ const corners=[
   {front:'magnet',side:'steel',returnArt:'mall-screens',returnFace:3,h:1630,plan:[[686,1210],[2085,1550],[2085,2860],[686,2640]]},
   {front:'sign-stack',side:'stone',returnArt:'media',returnFace:3,h:1340,plan:[[625,3750],[1840,4100],[1840,5090],[625,4900]]},
   {front:'music-tower',side:'brick',h:930,plan:[[-1800,3580],[-890,3450],[-920,4220],[-1840,4390]]},
-  // Hachiko's station wing is on the eastern side. Recess the small block
-  // beyond the western forecourt so it cannot mask the shopping-street face.
-  {front:'station-vision',side:'stone',h:855,plan:[[-5750,-1610],[-4430,-1490],[-4110,-625],[-5680,-590]]},
+  // Two near corners look back across the scramble. Leave the diagonal
+  // crossing and the western pedestrian forecourt clear.
+  {front:'station-vision',side:'stone',returnArt:'fashion',returnFace:1,h:967,
+    plan:[[-2820,-2110],[-1250,-2000],[-1190,-740],[-2780,-735]]},
   {front:'station-wing',side:'steel',returnArt:'station-wing',returnFace:3,h:660,plan:[[1290,-1890],[2520,-1670],[2480,-90],[1240,-365]]},
   {front:'mall-screens',side:'stone',h:1250,plan:[[2130,1570],[3110,1860],[3110,2910],[2130,2620]]},
   {front:'center-gai',side:'glazing',h:1070,plan:[[-4500,1220],[-3710,1050],[-3790,1540],[-4590,1740]]},
 ];
 // UV heights of the actual lintels in each authored elevation, measured
 // above the ground edge. The entrance crop is scaled independently of the LED.
-const doorFraction={qfront:.105,'station-wing':.10,'center-gai':.147,magnet:.118,
+const doorFraction={qfront:.105,'station-wing':.10,'center-gai':.147,magnet:.118,fashion:.115,
   'music-tower':.106,'mall-screens':.167,'station-vision':.083,'sign-stack':.105,media:.11,
   'shibuya-bookcorner':.115,'shibuya-clinic':.128};
 const sideTint=[.80,.82,.85,1];
@@ -222,6 +223,50 @@ function drawModi(near,limit,project,paint){
     }
   }
 }
+// Local billboard frames run continuously around the station corner. Clip
+// both faces in station space and keep a fixed UV seam as the rider passes.
+function drawApproachScreens(near,limit,project,paint,tick){
+  if(near>95.8||limit<87)return;
+  const rim=[.13,.15,.18,1],lamp=[1,.91,.77,1],screen=[1.08,1.06,1.04,1];
+  function sheet(a,b,lo,hi,color,skin,uv=[0,0,1,1]){
+    const s=96+a[1]/256,t=96+b[1]/256;
+    if(Math.max(s,t)<=near||Math.min(s,t)>limit)return;
+    const l=s<near?(near-s)/(t-s):0,r=t<near?(near-s)/(t-s):1;
+    const at=(f,y)=>project(s+(t-s)*f,a[0]+(b[0]-a[0])*f,y);
+    const u=f=>uv[0]+(uv[2]-uv[0])*f;
+    paint([at(l,hi),at(r,hi),at(r,lo),at(l,lo)],color,skin,
+      [[u(l),uv[1]],[u(r),uv[1]],[u(r),uv[3]],[u(l),uv[3]]]);
+  }
+  // The station arcade and bilingual Hachiko sign stay below the screen.
+  const plans=[
+    [[1210,-430],[1217,-1830],[1310,-1930],[2460,-1725]],
+    [[-2720,-2150],[-1300,-2055],[-1197,-1965],[-1147,-790]]
+  ];
+  for(const [side,plan] of plans.entries()){
+    const lo=side?1194:660,hi=side?1642:1290;
+    const swap=Math.floor((tick+side*142)/285)%2;
+    const source=swap?'station-vision':'mall-screens';
+    const crop=swap?[.015,.01,.985,.425]:[.05,.092,.93,.305];
+    const second=swap?'mall-screens':'media';
+    const secondCrop=swap?[.04,.335,.93,.612]:[.105,.18,.874,.554];
+    for(let i=0;i<3;i++){
+      const a=plan[i],b=plan[i+1];
+      sheet(a,b,lo-36,lo,rim);sheet(a,b,hi,hi+29,rim);
+      sheet(a,b,lo-39,lo-32,lamp);
+      if(i===1){
+        sheet(a,b,lo,hi,rim);
+        for(let j=0;j<10;j++)sheet(a,b,lo+17+j*(hi-lo)/10,lo+23+j*(hi-lo)/10,[.96,.43,.26,1]);
+      }else if(i===0)sheet(a,b,lo,hi,screen,source,crop);
+      else sheet(a,b,lo,hi,screen,second,secondCrop);
+    }
+    // The return faces point across the intersection toward QFRONT and MAGNET.
+    const back=side?[[-1147,-790],[-2780,-775]]:[[2460,-120],[1210,-430]];
+    sheet(...back,lo,hi,screen,second,secondCrop);
+    sheet(...back,hi,hi+29,rim);
+    if(side)sheet([-2780,-775],[-2720,-2150],lo-36,hi+29,rim);
+    else sheet([2460,-1725],[2460,-120],lo-36,hi+29,rim);
+  }
+}
 export function drawShibuya(near,limit,project,paint,sprite,tick=0){
   const {center,first,last,edge}=shibuya;
   if(near>=last||limit<=first)return;
@@ -296,6 +341,48 @@ export function drawShibuya(near,limit,project,paint,sprite,tick=0){
         // A short stone plinth reaches under the pavement on graded lots.
         panel(0,1,-15,0,'stone',310,sideTint);
       }else panel(0,1,-15,roof,side,350,sideTint);
+      if(front==='station-wing'&&k===returnFace){
+        // Wrap a slim concourse canopy around the Hachiko side, projecting
+        // out toward the tactile paving. The fascia reads from north to south.
+        const offset=(t,d,y)=>project(a+(b-a)*t,x0+(x1-x0)*t-d,y);
+        const panel=(left,right,out,back,hi,lo,color,skin)=>{
+          const l=Math.max(t0,left),r=Math.min(t1,right);
+          if(r<=l)return;
+          const u=t=>(t-left)/(right-left);
+          paint([offset(l,out,hi),offset(r,out,hi),offset(r,back,lo),offset(l,back,lo)],color,skin,
+            [[u(l),0],[u(r),0],[u(r),1],[u(l),1]]);
+        };
+        const zinc=[.67,.7,.69,1],dark=[.2,.25,.28,1];
+        panel(.08,.94,175,0,195,189,dark);
+        panel(.08,.94,175,175,211,195,zinc);
+        panel(.08,.94,177,177,202,195,[.12,.48,.24,1]);
+        panel(.32,.87,174,174,357,211,light,'hachiko-gate');
+        for(const t of [.1,.31,.52,.73,.92]){
+          panel(t,t+.014,133,133,191,0,zinc);
+          panel(t,t+.006,135,135,191,0,dark);
+        }
+      }
+      if(primary&&(front==='qfront'||front==='magnet')){
+        // Follow the glass prow with a projecting zinc canopy and a
+        // recessed roof terrace. Every segment shares its neighbour's edge.
+        const offset=(t,d,y)=>project(a+(b-a)*t-d/256,x0+(x1-x0)*t,y);
+        const strip=(d1,y1,d2,y2,c,skin,uv)=>paint([offset(t0,d1,y1),offset(t1,d1,y1),
+          offset(t1,d2,y2),offset(t0,d2,y2)],c,skin,uv);
+        const eave=front==='qfront'?qfrontLobby:shopLobby;
+        strip(58,eave+14,58,eave,[.83,.8,.72,1]);
+        strip(58,eave,0,eave-5,[.22,.25,.26,1]);
+        strip(6,h,6,h-19,[.68,.68,.66,1]);
+        strip(-19,h+76,-19,h,[.31,.44,.52,.75]);
+        strip(-19,h+84,-19,h+76,[.77,.79,.79,1]);
+        if(front==='magnet'){
+          strip(-33,h+232,-33,h+88,faceLight,'station-crown',[[0,.51],[1,.51],[1,1],[0,1]]);
+          for(let n=0;n<9;n++){
+            const t=n/9;
+            if(t<t0||t>t1)continue;
+            paint([offset(t,-17,h+88),offset(t+.006,-17,h+88),offset(t+.006,-17,h),offset(t,-17,h)],[.19,.22,.23,1]);
+          }
+        }
+      }
     }
     if(crownV){
       // The advertised top storey is a thin roof sign. Its ends and back
@@ -316,6 +403,7 @@ export function drawShibuya(near,limit,project,paint,sprite,tick=0){
       }
     }
   }
+  drawApproachScreens(near,limit,project,paint,tick);
   drawModi(near,limit,project,paint);
   centerGaiEntrance(near,project,paint);
   const lightPhase=shibuyaVehicleLight(tick);

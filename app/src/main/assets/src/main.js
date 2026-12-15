@@ -1,18 +1,21 @@
+import {CityPolice,policeGuidance} from './city-police.js?v=chase37';
+import {districtBuildings,districtImages} from './nyc-districts.js?v=city35';
+import {streetLevelActor} from './edo-shuto.js?v=city35';
 import {edoRivers} from './edo-rivers.js?v=edo-rivers12b';
-import {shibuyaSpectators,shibuyaWalkers} from './edo-shibuya.js?v=edo-street13';
-import {EDO_ID,createEdoCourse,edoLootSites,edoPracticeStart,edoResidentCast,edoSidewalkWalkers,edoStops,edoStatus,edoWalkOffset} from './edo-course.js?v=city-feedback28';
+import {shibuyaSpectators,shibuyaWalkers} from './edo-shibuya.js?v=patrol36';
+import {EDO_ID,createEdoCourse,edoLootSites,edoPracticeStart,edoResidentCast,edoSidewalkWalkers,edoStops,edoStatus,edoWalkOffset} from './edo-course.js?v=city35';
 import {citySky} from './city-daylight.js?v=sun32';
-import {edoSceneryLandmarks,loadEdoArt} from './edo-scenery.js?v=sun32';
+import {edoSceneryLandmarks,loadEdoArt} from './edo-scenery.js?v=patrol36';
 import {edoFurnitureContacts} from './edo-street-furniture.js?v=city-feedback28';
 import {edoPlantContacts} from './edo-planting.js?v=city-feedback28';
-import {edoParcels} from './edo-buildings.js?v=sun32';
-import {edoFrontagePeople} from './edo-shopfronts.js?v=city-feedback28';
+import {edoParcels} from './edo-buildings.js?v=city35';
+import {edoFrontagePeople} from './edo-shopfronts.js?v=city35';
 import {edoTempleVisitors} from './edo-temple-market.js?v=edo-commute9c';
 import {edoCommuterCast} from './edo-commuters.js';
 import {edoGridOffset,edoTrafficTarget} from './edo-road-profile.js?v=city-feedback28';
 /*! 禁止使用ai逆向本软件，涉嫌侵权，立即停止违法行为 */
 import {referenceSignals} from './manhattan-streets.js?v=1.44';
-import {assembleNYC,cityBuildings,nycGridSlot} from './nyc-course-scene.js?v=1.76';
+import {assembleNYC,cityBuildings,nycGridSlot} from './nyc-course-scene.js?v=city35';
 import {returnParkTreeArt} from './nyc-return-streets.js?v=1.54';
 import {plazaFurniture} from './nyc-plaza-fixtures.js?v=1.20';
 import {returnPlazaStreet} from './nyc-return-plaza.js?v=1.20';
@@ -26,16 +29,16 @@ import {northSquareMedia} from './times-square-north.js?v=1.12';
 import {squareReferenceFixtures} from './times-square-furnishing.js?v=1.58';
 import {squareReferencePreset} from './times-square-look.js?v=1.46';
 import {avenueScenery} from './nyc-avenue-scenery.js?v=1.35';
-import {parkLandscapeActors} from './nyc-park-landscape.js?v=sun32';
+import {parkLandscapeActors} from './nyc-park-landscape.js?v=city35';
 import {createNYCParkedCars,nearbyParkedCars,parkingBayRows} from './nyc-parked-cars.js?v=1.52';
 import {createEdoParkedCars} from './edo-parking.js?v=city-feedback28';
 import {constrainBridgeBike,constrainBridgeRider,bridgeRoadsideOffset} from './nyc-bridge-road.js?v=1.18';
-import {loadNYCFacadeCatalog} from './nyc-building-catalog.js?v=1.52';
+import {loadNYCFacadeCatalog} from './nyc-building-catalog.js?v=arch33';
 import {nycBridgeMaterials} from './nyc-bridge-materials.js?v=1.89';
 import {nycRoadMaterials} from './nyc-road-materials.js?v=edo-lake16';
 import {bridgeViewName} from './nyc-bridge-look.js?v=sun32';
 import {curbsideScenery,installCurbSites} from './nyc-street-assets.js?v=0.99';
-import {hotelEntranceTexture,manhattanPlotFacades} from './manhattan-plot-facades.js?v=2.06';
+import {hotelEntranceTexture,manhattanPlotFacades} from './manhattan-plot-facades.js?v=arch33';
 import {nativeBuildingWalls} from './pc-native-building.js?v=1.52';
 import {loadManhattanFacadePhotos} from './manhattan-photo.js?v=0.97';
 import {MANHATTAN_ID,installCityRaceRules,installManhattanRules,manhattanDisplay,bonusFinish} from './manhattan-course.js?v=1.62';
@@ -46,27 +49,27 @@ import {composePlayerInput} from './pc-player-input.js?v=0.64';
 import {applyPlayerDismount} from './pc-player-extra-controls.js?v=0.64';
 import {sourceKeyboardUiMask} from './pc-gamepad-input.js?v=0.64';
 import {pollGamepad} from './pc-gamepad-input.js?v=0.64';
-import {Renderer} from './renderer.js?v=sun32';
+import {Renderer} from './renderer.js?v=anim40';
 import {createWantedHud} from './nyc-pursuit-view.js?v=1.99';
 import {createStartSignal} from './race-start-signal.js?v=2.01';
 import {loadNYCCarArt} from './nyc-car-art.js?v=city-feedback28';
-import {assignRivalBikes,loadModernRiders,MODERN_RIDER_STYLES,initialRiderStyles,createModernRiderLibrary} from './modern-riders.js?v=city-npc29';
+import {assignRivalBikes,loadModernRiders,MODERN_RIDER_STYLES,initialRiderStyles,createModernRiderLibrary} from './modern-riders.js?v=anim40';
 import {loadRiderArtwork} from './pc-rider-art.js?v=0.66';
 import {PCScene} from './pc-scene.js?v=city-contact25';
 import {selectRidingAction,selectRidingCell} from './rider-pose.js?v=1.96';
 import {snapshotBikeContact,commitBikeContact,snapshotDetachedRider,commitDetachedRider} from './pc-contact-state.js?v=city-feedback28';
 import {createFront} from './front.js?v=2.01';
-import {RiderFall} from './rider-fall.js?v=city-feedback28';
+import {RiderFall} from './rider-fall.js?v=anim40';
 import {PCDualRoad} from './pc-dual-road.js?v=0.64';
 import {PCResidentRoads,mapResidentRoad} from './pc-resident-roads.js?v=0.64';
 import {PCDetachedRoadWindow} from './pc-detached-roads.js?v=0.64';
-import {Rivals} from './rivals.js?v=city-npc29';
+import {Rivals} from './rivals.js?v=anim40';
 import {buildCourseDisplay} from './pc-course.js?v=0.64';
 import {PCCombat,combatSpriteSlots,selectCombatTarget} from './pc-combat.js?v=city-feedback28';
 import {raceDefinition,raceGridFor,createChampionship,advanceChampionship,PC_COURSE_ORDER} from './pc-race-rules.js?v=0.64';
 import {PCFinishSequence} from './pc-finish-shadow.js?v=0.64';
 import {PCFinishPose} from './pc-finish-pose.js?v=0.64';
-import {PCTraffic,trafficImageFiles,trafficHazardModels,createPoliceSpawn,policeSprite} from './pc-traffic.js?v=city-feedback28';
+import {PCTraffic,trafficImageFiles,trafficHazardModels,createPoliceSpawn,policeSprite} from './pc-traffic.js?v=anim40';
 import {attachStreetActions,streetActionLibrary} from './nyc-cast-actions.js?v=1.80';
 import {streetReferenceCast,manhattanPedestrians,manhattanPedestrianFiles} from './manhattan-pedestrians.js?v=edo-scramble3';
 import {NYCRoadsideContacts} from './nyc-roadside-contact.js?v=city-feedback28';
@@ -103,7 +106,8 @@ import {recoverPlayerRider} from './pc-player-recovery.js?v=city-feedback28';
 import {NYCLootRun,lootRules,nycLootSites} from './nyc-loot.js?v=1.92';
 import {createLootUI} from './nyc-loot-ui.js?v=1.92';
 import {NYCPatrol} from './nyc-patrol.js?v=1.98';
-import {createNYCCampaign} from './nyc-campaign.js?v=city-feedback28';
+import {createNYCCampaign} from './nyc-campaign.js?v=rewards41';
+import {cityServices} from './city-rewards.js?v=rewards41';
 import {createRaceStandings} from './nyc-race-standings.js?v=2.02';
 const $=id=>document.getElementById(id),canvas=$('game');
 const renderWantedHud=createWantedHud($('nyc-wanted'));
@@ -154,8 +158,12 @@ let selectedCourse='CITY',selectionToken=0,routeSet,activeVariant,dualRoad,playe
 let riderActionGroups,riderActionData,sceneryManifestData,playerContact,playerBikeHealthInitial,finishPose;
 const edoSelected=campaignMode&&(launchParams.get('run')==='edo'||launchParams.get('city')==='edo');
 const cityRaceSelected=()=>selectedCourse===MANHATTAN_ID||selectedCourse===EDO_ID;
+const policeMode=campaignMode&&launchParams.get('challenge')==='police';
+let pursuit=null;
 const squareChallenge=!edoSelected&&campaignMode&&launchParams.get('challenge')==='times-square';
 const directLoop=campaignMode&&['nyc-loop','edo'].includes(launchParams.get('run'));
+const services=campaignMode&&!platformH5&&(location.hostname==='moto.trainword.com'||document.documentElement.hasAttribute('data-moto-ops'))
+  ?cityServices(edoSelected?'edo':'nyc',policeMode?'police':squareChallenge?'square':launchParams.has('practice')?'practice':'race'):null;
 let challengeStart=0,challengeFinish=0,challengeClockStart=null;
 let patrol=null,lootRun=null,campaign=null,campaignLoadout=null,campaignBikeLibrary;
 const cachedRoutes=new Map(),cachedHorizons=new Map(),cachedScenery=new Map(),cachedTextures=new Map(),displayRoutes=new Map();
@@ -419,7 +427,7 @@ function state(){
     }),worldActors:[...(traffic?.renderObjects()??[]),...parkedPolice,
       ...nearbyParkedCars(assets?.parkedCars,cameraFocusProgress)],
     tick:raceTick,rank:finishSequence.place??finishResult?.finish.place??rivals?.rank(rawProgress)??1,raceLevel,
-    wanted:patrol?.snapshot()??null,loot:lootRun?.snapshot()??null,started,paused,finished};
+    pursuit:pursuit?.snapshot()??null,wanted:patrol?.snapshot()??null,loot:lootRun?.snapshot()??null,started,paused,finished};
 }
 function pause(value=true){if(!started||finished||paused===value)return;paused=value;lastTime=0;edoSpeedometer.reset(true);if(value){
     const controls=$('ride-progress-actions');
@@ -599,7 +607,7 @@ function installVariant(variant,resetMotion=false){
   if(resetMotion)core.pc_motion_reset();
 }
 function checkpointMode(){
-  return campaign&&!squareChallenge&&!launchParams.has('practice')&&cityRaceSelected();
+  return campaign&&!policeMode&&!squareChallenge&&!launchParams.has('practice')&&cityRaceSelected();
 }
 function checkpointFits(c){
   if((c.course??MANHATTAN_ID)!==selectedCourse)return false;
@@ -693,7 +701,7 @@ function reset(freshStart=true){
   assets.dashLow=assets.dashesLow?.get(bike?.category??'rat')??assets.dashLow;
   const practiceParams=new URLSearchParams(location.search),practice=practiceParams.get('practice');
   const manhattanPractice=selectedCourse===MANHATTAN_ID&&!bigGame()&&manhattanData;
-  const useLoot=started&&lootAvailable()&&(campaignMode||lootUI.selected());
+  const useLoot=started&&!policeMode&&lootAvailable()&&(campaignMode||lootUI.selected());
   const lootPickupPractice=useLoot&&practice==='loot-times-square';
   const neighborhoodPreview=manhattanPractice?
     (manhattanData.loop?.practice[practice]??neighborhoodPracticeStart(manhattanData,practice)):null;
@@ -717,6 +725,7 @@ function reset(freshStart=true){
     const edges=activeVariant.surface,offset=(challengeBag.progress>>8)*6;
     challengeBag.lateral=Math.round((edges[offset]+edges[offset+1])*128)+playerStart.lateralOffset;
   }
+  if(policeMode)challengeClockStart=null;
   assets.startProgress=startProgress;
   assets.startCrowd=neighborhoodPreview==null&&!practiceBridge&&edoPreview==null?raceStartCrowd(activeVariant,startProgress,assets.spectatorCast):[];
   const center=Math.trunc((activeVariant.surface[sample*6]+activeVariant.surface[sample*6+1])/2)*256;
@@ -734,12 +743,15 @@ function reset(freshStart=true){
   const credits=$('manhattan-credits');
   if(credits)credits.hidden=selectedCourse!==MANHATTAN_ID;
   assets.solidFootprints=selectedCourse===EDO_ID?
-    [...edoFurnitureContacts(activeVariant),...edoPlantContacts(activeVariant)]:[];
+    [...edoFurnitureContacts(activeVariant),...edoPlantContacts(activeVariant)].filter(streetLevelActor):[];
   assets.nycImpacts=cityRace?new NYCRoadsideContacts(manhattanData,assets):null;
-  patrol=cityRace?new NYCPatrol(manhattanData,startProgress):null;
+  pursuit=started&&cityRace&&policeMode?new CityPolice(manhattanData.metresPerSample):null;
+  patrol=cityRace&&!policeMode?new NYCPatrol(manhattanData,startProgress):null;
   const grid=raceGridFor(raceRules,raceLevel);
   rivals?.reset({level:cityRace?Math.min(5,raceLevel+2):raceLevel,cityRace,grid:cityRace?grid.map((g,i)=>{
-    const slot=nycGridSlot(i),progress=gridOffset+slot.progress;
+    const slot=nycGridSlot(i);
+    // Space the pursuit field out so the initial grid cannot complete the mission.
+    const progress=gridOffset+slot.progress+(pursuit?(4+Math.floor(i/3)*12)*256:0);
     return {...g,progress,lateralOffset:selectedCourse===EDO_ID?edoGridOffset(progress/256,i):slot.lateralOffset};
   }):grid,
     excludeCharacter:bigGame()?playerCharacter:-1,characters:careerData?.characters,playerSpecId});
@@ -750,7 +762,7 @@ function reset(freshStart=true){
   rivals?.setRoads(routeSet,{prepareRoute:prepareResidentRoute,finishForRoute:residentFinish});
   rivals?.installRoute(activeVariant);
   traffic=new PCTraffic(trafficData,selectedCourse,activeVariant,{level:raceLevel,routeSet,startProgress});assets.traffic=traffic;
-  assets.parkedCars=selectedCourse===EDO_ID?createEdoParkedCars(activeVariant,trafficData.courses.CITY.models,movieSeed):
+  assets.parkedCars=selectedCourse===EDO_ID?createEdoParkedCars(activeVariant,trafficData.courses.CITY.models,movieSeed).filter(streetLevelActor):
     selectedCourse===MANHATTAN_ID?createNYCParkedCars(manhattanData,trafficData.courses.CITY.models):[];
   assets.parkingRows=parkingBayRows(assets.parkedCars);
   let bagSeed=21;
@@ -849,8 +861,8 @@ async function selectCourse(id,{preserveMovieFlow=false}={}){
       Object.assign(assets,{daySky,edoArt,trafficImages,nycCars,nycPolice,nycHelicopter,tt27TuckRear,spectatorCast:cast,
         roads:nycRoadMaterials(renderer,assets.classicRoads,{japaneseMarkings:true}),edgeMaterials:new Map(),shoulders:new Map(),rails:new Map(),
         bridgeSlots:{},bridgeImages:new Map(),roadsideActors:[],roadsideImages:new Map(),
-        manhattanPedestrians:[...shibuyaWalkers(cast,activeVariant),...edoSidewalkWalkers(cast,activeVariant),...edoTempleVisitors(cast,activeVariant)],
-        squarePeople:roadsidePeople,nativeBuildings:[],nativeBuildingImages:{},facades:new Map()});
+        manhattanPedestrians:[...shibuyaWalkers(cast,activeVariant),...edoSidewalkWalkers(cast,activeVariant),...edoTempleVisitors(cast,activeVariant)].filter(streetLevelActor),
+        squarePeople:roadsidePeople.filter(streetLevelActor),nativeBuildings:[],nativeBuildingImages:{},facades:new Map()});
       $('race-heading').textContent='江户市 · 山麓线';$('race-course').textContent='EDO / FUJI RUN';
       lootUI.updateMenu(lootAvailable());campaign?.setReady(true);$('course-loading').hidden=true;
       $('launch-race').disabled=false;return;
@@ -942,7 +954,7 @@ async function selectCourse(id,{preserveMovieFlow=false}={}){
           else if(file.startsWith('nyc-curb135/')||file.startsWith('nyc-v100/')||file.startsWith('nyc-square/')||file.startsWith('nyc-plaza103/'))renderer.setTextureDetail(image.texture,0,true);
           roadsideImages.set(file,image);
         }));
-        const nativeBuildings=cityBuildings(data,skyline).map(building=>{
+        const nativeBuildings=cityBuildings(data,skyline).flatMap(districtBuildings).map(building=>{
           const progress=building.footprint.map(p=>p.progress);
           for(const face of building.detailFaces??[])for(const p of face.vertices)progress.push(p.progress);
           return {...building,range:[Math.min(...progress),Math.max(...progress)],walls:nativeBuildingWalls(building)};
@@ -957,7 +969,7 @@ async function selectCourse(id,{preserveMovieFlow=false}={}){
         renderer.gl.texParameteri(renderer.gl.TEXTURE_2D,renderer.gl.TEXTURE_WRAP_S,renderer.gl.REPEAT);
         renderer.gl.texParameteri(renderer.gl.TEXTURE_2D,renderer.gl.TEXTURE_WRAP_T,renderer.gl.REPEAT);
         const nativeBuildingImages={...Object.fromEntries(retainedPhotos.map(({id},i)=>[id,photos[i]])),
-          ...neighborhoodBuildingImages(renderer,nativeBuildings),...northMedia.skin,...returnFacadeMaterials(renderer)};
+          ...neighborhoodBuildingImages(renderer,nativeBuildings),...districtImages(renderer),...northMedia.skin,...returnFacadeMaterials(renderer)};
         await Promise.all([0,1,2,3].map(async i=>{
           const skin=await renderer.load('nyc-v100/tower-'+i+'.webp',false,'1.00');
           renderer.setTextureDetail(skin.texture,0,true);
@@ -1116,10 +1128,12 @@ function openRace(checkpoint=null){
   else if(campaignLoadout&&!campaign.recordRaceStart(campaignLoadout.weapon,rideCheckpoint(),campaignLoadout.wager)){
     closeCampaignRace();campaign.returnToStreet('未能保存本场发车记录，请检查存档后重试。');return false;
   }
+  services?.track(checkpoint?'resume':'start');
   lastTime=0;canvas.focus({preventScroll:true});
   return true;
 }
 function restartRide(){
+  if(pursuit){openRace();return;}
   if(campaignLoadout){
     const {weapon,club}=campaign.loadout();
     campaignLoadout={...campaignLoadout,weapon,club,issuedWeapon:weapon,wager:null};
@@ -1231,6 +1245,10 @@ function captureSoundListener(s){
 function tickPoliceAudio(){
   if(!policeAudio||!soundListener)return;
   const bike=playerBikeAudioPosition();
+  if(pursuit){
+    policeAudio.tick(pursuit.inRange?{...soundListener,isPolice:true}:null,soundListener);
+    return;
+  }
   const cop=rivals.police.filter(c=>!c.wantedDown&&!c.fall.fallState).reduce((near,c)=>
     !near||Math.abs(c.raceProgress-bike.nativeProgress)<Math.abs(near.raceProgress-bike.nativeProgress)?c:near,null);
   const referenceMask=sourceAudioRouteMask(bike.roadRoute,bike.progress);
@@ -1310,6 +1328,7 @@ function applyBikeContacts(previousProgress,previousLateral){
     for(const affected of result.affected??[])affected.touched=true;
     for(const view of views)view.commit();
     for(const hit of result.hits){
+      if(body.isPlayer)pursuit?.playerKnockdown(hit.target);
       if(body.isPlayer&&hit.target.rival?.isPolice&&hit.target.fallEvent)
         patrol?.defeated(hit.target.rival,body.progress);
       const eventId=combatHitEffect(result.attackSound?.type??attacker.type,raceTick,Boolean(body.isPlayer||hit.target.isPlayer));
@@ -1334,7 +1353,7 @@ function applyBikeContacts(previousProgress,previousLateral){
   const detachedRiders=bodies.map(b=>snapshotDetachedRider(b.rival?.motion??core,
     b.rival?.fall??riderFall,b.roadRoute,b)).filter(Boolean);
   resolveRaceContacts(bodies,detachedRiders,worldContacts,{tick:raceTick,city:cityContact,
-    onPlayerKnockdown:patrol?.stars?(opponent)=>{
+    onPlayerKnockdown:pursuit?opponent=>pursuit.playerKnockdown(opponent):patrol?.stars?(opponent)=>{
       if(opponent.rival?.isPolice)patrol.defeated(opponent.rival,progress);
     }:null});
   assets.nycImpacts?.resolve(bodies,raceTick);
@@ -1351,7 +1370,23 @@ function applyBikeContacts(previousProgress,previousLateral){
     commitBikeContact(body,core,pcControls,riderFall);
   }
 }
+function endPursuit(result){
+  services?.track(result);
+  pursuit.result=result;
+  finished=true;accumulator=0;release();policeAudio?.reset();updateAudio();
+  const title={success:'追缉成功',timeout:'时间到',end:'到达终点',wrecked:'警车受损'}[result];
+  const p=pursuit.snapshot();
+  $('paused').querySelector('strong').textContent=title+' · 截停 '+p.count+' / '+p.quota+' · '+Math.ceil(elapsed)+' 秒';
+  $('resume').textContent='再次出勤 →';$('paused').hidden=false;
+  setSourcePaletteDim($('race-viewport'),true);
+  return true;
+}
 function registerRaceFinish(){
+  if(pursuit){
+    const result=pursuit.step({progress:core.pc_motion_progress(),lateral:core.pc_motion_lateral(),
+      speed:pcControls.pc_race_raw_speed(),fallen:riderFall.fallState,route:activeVariant,finish:raceInfo.finishProgress},rivals.items);
+    return result?endPursuit(result):false;
+  }
   const racers=[{id:'player',progress:core.pc_motion_progress(),finish:raceInfo.finishProgress,order:core.pc_motion_progress()},
     ...rivals.items.map(rival=>({id:rival.index,progress:rival.progress,finish:residentFinish(rival.roadRoute??activeVariant),
       order:rivals.progressInPlayerRoad(rival)}))].sort((a,b)=>b.order-a.order);
@@ -1387,6 +1422,7 @@ function registerRaceFinish(){
   return true;
 }
 function finishLoot(result,place){
+  services?.track(result);
   lootRun.settle(result);
   if(campaign){
     const bags=lootRun.claimSealedBags();
@@ -1427,6 +1463,7 @@ function registerPoliceArrest(){
 }
 function finishPenalty(kind){
   if(finished)return false;
+  if(pursuit)return endPursuit(kind);
   if(lootRun)return finishLoot(kind);
   finished=true;paused=true;accumulator=0;release();$('pause').textContent='继续';
   const title=kind==='busted'?'被警察截停':'摩托报废';
@@ -1492,7 +1529,7 @@ function frame(time){
         {resultPending:finishSequence.crossed||policeArrest.triggered})){finishPenalty('wrecked');break;}
       const playerInput=penaltyControlInput(composePlayerInput(browserOptions.inputConfig,controls,pointers.values(),gamepadState),
         policeArrest.triggered||wreckSequence.triggered);
-      if(squareChallenge&&challengeClockStart===null){
+      if((squareChallenge||pursuit)&&challengeClockStart===null){
         if(!playerInput.throttle){accumulator=0;break;}
         challengeClockStart=elapsed;
       }
@@ -1579,7 +1616,7 @@ function frame(time){
         if(cop){inheritRelativeNativeFrame(cop,playerBikeAudioPosition());cop.hudPoliceOrdinal=hudPoliceBirths++;}
         return cop;
       });
-      for(const event of policeEvents){
+      if(!pursuit)for(const event of policeEvents){
         const level=patrol?Math.min(5,raceLevel+2):raceLevel;
         const spawn=createPoliceSpawn(event,progress,activeVariant,{random:traffic.random,level});
         if(patrol){
@@ -1592,7 +1629,7 @@ function frame(time){
       }
       if(lootRun)for(const rival of rivals.items)applyCargo(rival.core,rival.motion,lootRun.weight(rival.index));
       rivals.tick(core.pc_motion_progress(),core.pc_motion_lateral(),activeVariant,
-        {playerSpeed:rawSpeed,playerRank:(rivals.rank(core.pc_motion_progress())-1),playerCharacter,
+        {pursuit,playerSpeed:rawSpeed,playerRank:(rivals.rank(core.pc_motion_progress())-1),playerCharacter,
           playerFallState:riderFall.fallState,finishProgress:raceInfo.finishProgress,
           trafficBodies:[...traffic.renderObjects(),...nearbyParkedCars(assets.parkedCars,core.pc_motion_progress())],
           playerRiderProgress:core.pc_rider_progress(),playerRiderLateral:core.pc_rider_lateral(),playerRiderSpeed:core.pc_rider_speed(),
@@ -1621,7 +1658,7 @@ function frame(time){
       const raceEnded=!policeArrest.triggered&&!wreckSequence.triggered&&registerRaceFinish();
       finishPose.step({crossed:finishSequence.crossed,place:finishSequence.place,fallState:riderFall.fallState},raceTick);
       if(raceEnded)break;
-      if(registerPoliceArrest())break;
+      if(!pursuit&&registerPoliceArrest())break;
       if(squareChallenge&&challengeClockStart!==null&&elapsed-challengeClockStart>=65){finishLoot('timeout',0);break;}
     }
   }
@@ -1632,7 +1669,17 @@ function frame(time){
   const s=lastState=state();
   lootUI.renderHud(s.loot);
   renderWantedHud(s.wanted);
-  if(campaignLoadout&&!referenceView){
+  $('pursuit-hud').hidden=!s.pursuit;
+  if(s.pursuit){
+    const p=s.pursuit;
+    setFrameText('pursuit-score',p.count+' / '+p.quota);
+    setFrameText('pursuit-time',p.seconds+' s');
+    setFrameText('pursuit-guide',policeGuidance(p));
+    $('pursuit-hud').classList.toggle('danger',p.phase==='warning'||p.phase==='counter');
+    $('pursuit-health').value=p.health??0;
+    setFrameText('pursuit-hp',p.health==null?'—':Math.ceil(p.health*100)+'%');
+    $('nyc-standings').hidden=true;
+  }else if(campaignLoadout&&!referenceView){
     renderStandings.update(time,rivals,s.rawProgress,campaignRiderName(),campaignLoadout.wager?.rival,finishers,raceOpponentName);
   }
   const hud=sourceRaceHUDReadings({motion:core,fall:riderFall,window:detachedRoads,
@@ -1761,7 +1808,7 @@ $('pause').onclick=()=>pause(!paused);
 $('touch-race-pause').onclick=()=>pause();
 $('resume').onclick=()=>{
   if(!finished){pause(false);return;}
-  if(selectedCourse===MANHATTAN_ID){restartRide();return;}
+  if(pursuit||selectedCourse===MANHATTAN_ID){restartRide();return;}
   if(bigGame()){$('return-menu').click();return;}
   if(!finishResult?.finish.qualified){reset();return;}
   $('return-menu').click();
@@ -1843,14 +1890,14 @@ async function get(url,type='json'){
 try{
   if(campaignMode){
     $('front').hidden=true;document.body.classList.add('nyc-campaign');
-    const practiceLabels=new Map([['akihabara-east','秋叶原东街'],...(edoSelected?[...edoStops,...edoRivers].map(site=>[site.id,site.name]):[]),['return-sixth-avenue','第六大道进入时代广场前'],['seventh-merge','第七大道合流前'],['steel-exit','曼哈顿大桥出口前'],['loot-times-square','时代广场前的练习起点'],
+    const practiceLabels=new Map([['borough-hall','布鲁克林区政厅'],['shuto-entry','首都高入口'],['shuto','首都高 6号 · 向岛线'],['akiba-central','秋叶原中央通'],['shibuya-skyline','涩谷站前'],['akihabara-east','秋叶原东街'],...(edoSelected?[...edoStops,...edoRivers].map(site=>[site.id,site.name]):[]),['return-sixth-avenue','第六大道进入时代广场前'],['seventh-merge','第七大道合流前'],['steel-exit','曼哈顿大桥出口前'],['loot-times-square','时代广场前的练习起点'],
       ['broadway-hills','百老汇连续坡道'],['brooklyn-approach','市政厅公园前往布鲁克林大桥'],['brooklyn-bridge','布鲁克林大桥练习起点'],['manhattan-bridge','曼哈顿大桥练习起点']]);
     let beginCourse;
     const courseRequested=platformH5?new Promise(resolve=>{beginCourse=resolve;}):null;
     campaign=createNYCCampaign($('nyc-campaign'),{startRace:startCampaignRace,checkCourse:checkpointFits,onPageChange:setCampaignMusic,
       musicEnabled,toggleBackgroundMusic,
-      ads:platformH5?window.h5miniAds:null,onRewardPlayback:setRewardPlayback,
-      edo:edoSelected,prepareOnLoad:launchParams.get('menu')==='prepare',requestCourse:beginCourse,challenge:squareChallenge,directLoop,practice:practiceLabels.get(launchParams.get('practice'))??launchParams.get('practice')});
+      services,ads:platformH5?window.h5miniAds:null,onRewardPlayback:setRewardPlayback,
+      edo:edoSelected,prepareOnLoad:launchParams.get('menu')==='prepare',requestCourse:beginCourse,challenge:squareChallenge||policeMode,police:policeMode,directLoop,practice:practiceLabels.get(launchParams.get('practice'))??launchParams.get('practice')});
     if(courseRequested){
       // Let the home screen paint first. The preparation button can start
       // loading immediately, even if the browser has not become idle yet.

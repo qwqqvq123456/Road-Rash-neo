@@ -1,4 +1,4 @@
-import {edoArea,edoParcelRise,parcelProjection} from './edo-buildings.js?v=city-feedback28';
+import {edoArea,edoParcelRise,parcelProjection} from './edo-buildings.js?v=city35';
 import {EDO_DOOR_CLEAR_HEIGHT,EDO_GROUND_FLOOR_HEIGHT,edoFloorHeight} from './edo-building-scale.js';
 import {edoRoadHalfWidth,edoSidewalkOuter} from './edo-road-profile.js?v=city-feedback28';
 import {edoFixtureAtKerb} from './edo-street-furniture.js?v=city-feedback28';
@@ -96,18 +96,18 @@ function shopsFor(lots){
     const roof=edoFloorHeight(mountFloors);
     const capRoof=edoFloorHeight(bay.top),lane=lot.sign>0?1:0;
     let campaign=null;
-    if(area===2&&advertisingBuildings.has(lot.model.id)&&capRoof>=edoFloorHeight(2)-5&&start-lastMediaStation[lane]>4.8){
+    if(lot.model.electric==null&&area===2&&advertisingBuildings.has(lot.model.id)&&capRoof>=edoFloorHeight(2)-5&&start-lastMediaStation[lane]>4.8){
       const posters=postersBySide[lane];
       campaign=campaigns[posters[campaignNumber[lane]++%posters.length]];
       lastMediaStation[lane]=start;
     }
     let tenant=null;
-    if(start>=752&&start<925&&electric&&capRoof>edoFloorHeight(2.8)&&start-lastTenant[lane]>6.4){
+    if(lot.model.electric==null&&start>=752&&start<925&&electric&&capRoof>edoFloorHeight(2.8)&&start-lastTenant[lane]>6.4){
       tenant=tenantBySide[lane][tenantIndex[lane]++%3];lastTenant[lane]=start;
     }
     shops.push({lot,start,end,seed,electric,traditional,rackSkin,roof,capRoof,campaign,tenant,
       hasRack:electric||traditional||isFood&&seed%2===0,
-      blade:electric||market&&seed%3===0,awning:electric||traditional||isFood});
+      blade:lot.model.electric==null&&(electric||market&&seed%3===0),awning:electric||traditional||isFood});
   }
   shops.sort((a,b)=>a.start-b.start);
   configurations.set(lots,shops);

@@ -1,4 +1,4 @@
-import {loadPatrolSprites,patrolPose} from './nyc-patrol-art.js?v=city-npc29';
+import {loadPatrolSprites,patrolPose} from './nyc-patrol-art.js?v=anim40';
 
 export const MODERN_RIDER_STYLES = ['kawasaki', 'bmw', 'ducati', 'honda', 'yamaha', 'suzuki', 'aurora', 'candy', 'tt21', 'tt27', 'tt1', 'tt5', 'tt32', 'tt10', 'tt57', 'tt35', 'tt23', 'tt12'];
 export const MODERN_RIDER_VERSION = '0.91';
@@ -262,7 +262,8 @@ export function createModernRiderLibrary(renderer, get, slots, initial, preferre
 // A rider and their detached bike retain the same style throughout recovery.
 export function modernRiderFrame(assets, style, actor, close=false) {
   if(actor.patrol){
-    return assets.nycPolice?.[patrolPose(actor)];
+    const poses=assets.nycPolice;
+    return poses?.[patrolPose(actor)]??poses?.kneel;
   }
   if (!MODERN_RIDER_STYLES.includes(style)) return null;
   if(actor.bikeStyle && assets.rivalBikes){

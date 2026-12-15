@@ -11,9 +11,9 @@ import {nycHighrises} from './nyc-highrises.js?v=1.19';
 import {parkBuildings} from './nyc-park-towers.js?v=1.52';
 import {clearBridgeApproachBuilding} from './nyc-bridge-road.js?v=1.18';
 import {nycBuildingGround} from './nyc-bridges.js?v=1.50';
-import {roundNYCCorners} from './nyc-route-transitions.js?v=1.50';
+import {roundNYCCorners} from './nyc-route-transitions.js?v=city35';
 import {installLoopElevations} from './nyc-loop-elevations.js?v=1.47';
-import {installBrooklynParkBands} from './nyc-park-landscape.js?v=1.76';
+import {installBrooklynParkBands} from './nyc-park-landscape.js?v=city35';
 
 export function assembleNYC(archive,north,survey,loop,returnSquare,squareLandmarks,returnStreets){
   const data=prependParkCourse(archive,north);

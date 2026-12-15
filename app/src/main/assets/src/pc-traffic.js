@@ -47,11 +47,11 @@ export function sourceHazardSchedule(data,courseId,route,level=1,random=createCo
  }
  return result.sort((a,b)=>a.progress-b.progress);
 }
-function spriteFromGroup(model,tag,viewYaw) {
+function spriteFromGroup(model,tag,viewYaw,baseCell=0) {
  const group=model?.groups?.findIndex(g=>g.tag===tag);
  if(group===undefined||group<0)return null;
  const g=model.groups[group];
- const cell=selectRidingCell({groups:model.groups,ridingActions:{0:{group,groupCount:1,cell:0,tag}}},0,{viewYaw,leanAngle:0});
+ const cell=selectRidingCell({groups:model.groups,ridingActions:{0:{group,groupCount:1,cell:baseCell,tag}}},0,{viewYaw,leanAngle:0});
  const image=model.slots[cell?.slot];
  return image?.file&&Number.isFinite(image.anchorX)&&Number.isFinite(image.anchorY)?
   {...cell,...image,model,groupDuration:g.durationTicks,sourceScale:0x200}:null;
@@ -339,7 +339,7 @@ export function createPoliceSpawn(event,playerProgress,route,{random=createComba
  return {character:15,sourceMode:2,progress,lateral:node.center*256,rawSpeed:0,
   chaseRange,level,sourceSPECByte:[4,0,13,6,9][clamp(level-1,0,4)],sourceRecord:event};
 }
-export function policeSprite(data,{viewYaw=0,rawSpeed=0,action='Ride',tick=0}={}) {
+export function policeSprite(data,{viewYaw=0,rawSpeed=0,action='Ride',tick=0,cell=0}={}) {
  const tag=action==='Ride'&&rawSpeed<300?'Stop':action;
- return spriteFromGroup(data.police,tag,viewYaw);
+ return spriteFromGroup(data.police,tag,viewYaw,cell);
 }

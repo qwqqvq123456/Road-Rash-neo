@@ -1,9 +1,13 @@
+import {districtMaterials,drawStationTowers} from './edo-electric.js?v=city35';
+import {drawShuto,onShuto,shutoMaterials} from './edo-shuto.js?v=city35';
+import {upperMaterials} from './edo-upper-floors.js?v=arch33';
+import {drawPagoda} from './edo-pagoda.js?v=arch33';
 import {drawFoothills,lakeMaterials,lakeApproach,lakeBank} from './edo-lakeside.js?v=edo-lake15';
 import {drawEdoRivers,edoWaterfrontAt,loadEdoRiverMaterials} from './edo-rivers.js?v=edo-rivers12b';
 import {drawEdoParking,edoParkingEntranceAt,edoParkingSign} from './edo-parking.js?v=city-feedback28';
-import {cornerArt,drawShibuya,shibuya,shibuyaGround} from './edo-shibuya.js?v=edo-street13';
-import {drawEdoParcels,edoParcels,shopTiles,wallTiles} from './edo-buildings.js?v=sun32';
-import {drawEdoShopfronts,loadEdoShopfrontSigns,shopfrontArt} from './edo-shopfronts.js?v=city-feedback28';
+import {cornerArt,drawShibuya,shibuya,shibuyaGround} from './edo-shibuya.js?v=patrol36';
+import {drawEdoParcels,edoParcels,shopTiles,wallTiles} from './edo-buildings.js?v=city35';
+import {drawEdoShopfronts,loadEdoShopfrontSigns,shopfrontArt} from './edo-shopfronts.js?v=city35';
 import {drawTempleMarket,templeMarketSkins} from './edo-temple-market.js?v=edo-commute9c';
 import {drawEdoRail,railArt} from './edo-rail.js?v=edo-lake15';
 import {edoRoadHalfWidth,edoSidewalkOuter} from './edo-road-profile.js?v=city-feedback28';
@@ -31,7 +35,7 @@ export async function loadEdoArt(renderer){
     const cutout=name==='river-bus'||name==='sumida-hall'||name==='mori-jp'||name==='skytree-distant'||name==='funatsu-homes'||name==='lake-shore'||name==='lavender';
     const image=await renderer.load('edo/'+name+'.webp',false,'1',false,cutout);
     if(!cutout)renderer.setTextureDetail(image.texture,0,true);
-    if(shopSkins.includes(name)||name==='river-arches'||name==='river-current'){
+    if(name==='pagoda'||shopSkins.includes(name)||name==='river-arches'||name==='river-current'){
       renderer.perspectiveTextures??=new Set();
       renderer.perspectiveTextures.add(image.texture);
       if(repeatSkins.has(name)||name==='river-current'){
@@ -72,7 +76,7 @@ export async function loadEdoArt(renderer){
   images['drum-skin']={texture:renderer.texture(drum)};
   renderer.setTextureDetail(images['drum-skin'].texture,0,true);renderer.perspectiveTextures.add(images['drum-skin'].texture);
   for(const lanes of [2,4,6])images['crosswalk-'+lanes]=edoJunctionRoad(renderer,lanes);
-  Object.assign(images,lakeMaterials(renderer),loadEdoRiverMaterials(renderer),loadTowerMaterials(renderer),edoWalkMaterials(renderer),loadEdoFurnitureMaterials(renderer),loadEdoShopfrontSigns(renderer));
+  Object.assign(images,districtMaterials(renderer),shutoMaterials(renderer),upperMaterials(renderer),lakeMaterials(renderer),loadEdoRiverMaterials(renderer),loadTowerMaterials(renderer),edoWalkMaterials(renderer),loadEdoFurnitureMaterials(renderer),loadEdoShopfrontSigns(renderer));
   images.groundTextures=new Set(['pavement','walk-guide','walk-crossing','junction','forecourt-asphalt','river-water','river-current','crop-beds','flower-beds','lake-ripples'].map(name=>images[name].texture));
   return images;
 }
@@ -85,7 +89,13 @@ const light=[1,1,1,1],shade=[.73,.78,.83,1],sidewalk=[.55,.56,.55,1];
 export function drawEdoStreet(scene,route,art,emit,tick=0){
   const station=scene.cameraProgress/256,limit=Math.min(route.sampleCount-2,station+94);
   const near=Math.max(Math.floor(station),station-.75);
-  const project=(s,x,y)=>scene.bridgeProject(Math.round(s*256),x,y);
+  const deck=(s,x,y)=>scene.bridgeProject(Math.round(s*256),x,y);
+  const project=(s,x,y)=>{
+    const i=Math.floor(s);
+    if(!onShuto(i)||!route.streetElevations)return deck(s,x,y);
+    const height=k=>route.roadElevations[k]-route.streetElevations[k];
+    return deck(s,x,y-height(i)-(s-i)*(height(i+1)-height(i)));
+  };
   const paint=(corners,tint,skin,uv,layer=0)=>{
     if(corners.some(p=>!p))return;
     emit(corners,tint,art[skin]?.texture,uv,layer);
@@ -119,8 +129,10 @@ export function drawEdoStreet(scene,route,art,emit,tick=0){
   drawEdoRivers(near,limit,project,paint,sprite,tick,route.roadElevations);
   drawTempleMarket(near,limit,project,paint);
   drawTokyoTower(route,near,project,paint);
+  drawShuto(near,limit,deck,paint);
   drawTowerJunction(near,limit,project,paint,sprite);
   drawShibuya(near,limit,project,paint,sprite,tick);
+  drawStationTowers(near,limit,project,paint);
   for(let s=Math.floor(near);s<limit;s++){
     if(s>=shibuya.first&&s<shibuya.last)continue;
     const a=Math.max(near,s),b=s+1;
@@ -152,7 +164,7 @@ export function drawEdoStreet(scene,route,art,emit,tick=0){
     // Native road mips can drop a row when its height falls below a source
     // pixel. Continue the underlying asphalt through the full approach,
     // including the joint between the textured plaza and native lane tiles.
-    paint([project(b,-farKerb,0),project(b,farKerb,0),project(a,nearKerb,0),project(a,-nearKerb,0)],
+    paint([deck(b,-farKerb,0),deck(b,farKerb,0),deck(a,nearKerb,0),deck(a,-nearKerb,0)],
       [.29,.29,.32,1],null,null,-3);
   }
   if(near<111&&limit>106){
@@ -188,7 +200,10 @@ export function drawEdoStreet(scene,route,art,emit,tick=0){
   block(1900,1903.5,-2220,-840,475,'lawson','lawson',15,[.65,.975],undefined,2);
   block(1897,1897.25,-920,-902,565,'office','office');
   block(1897,1897.25,-1005,-817,565,'lawson','lawson',510,[.97,.99],[[.33,.108],[.67,.108],[.67,.305],[.33,.305]]);
-  for(const site of edoSceneryLandmarks)if(site!==tokyoTower)sprite(site.id,site.s,site.x,site.h);
+  for(const site of edoSceneryLandmarks){
+    if(site.id==='pagoda')drawPagoda(site,near,project,paint);
+    else if(site!==tokyoTower)sprite(site.id,site.s,site.x,site.h);
+  }
   // The far-bank buildings use the same parcel geometry as the street.
   if(near<1440&&limit>1372){
     for(let s=Math.max(1372,Math.floor(near/6)*6);s<Math.min(limit,1440);s+=6){
@@ -196,16 +211,18 @@ export function drawEdoStreet(scene,route,art,emit,tick=0){
     }
   }
   drawFoothills(near,limit,project,paint,sprite);
-  drawEdoPlanting(near,limit,project,paint,sprite);
-  drawEdoFurniture(near,limit,project,paint,sprite,320*scene.sx);
-  // Rural distribution poles follow the far side of the shoulder. Break
-  // the run at the open forecourt, where the cable disappears off street.
+  // Keep surface-street props out of the ramp mouths and parapets.
+  const kerbProject=(s,x,y)=>onShuto(s)?null:project(s,x,y);
+  const kerbSprite=(id,s,...args)=>{if(!onShuto(s))sprite(id,s,...args);};
+  drawEdoPlanting(near,limit,kerbProject,paint,kerbSprite);
+  drawEdoFurniture(near,limit,kerbProject,paint,kerbSprite,320*scene.sx);
+  // Leave the Lawson forecourt and the open lake view clear of wires.
   const poleSpacing=10;
-  for(let s=Math.max(1570,Math.floor(near/poleSpacing)*poleSpacing);s<limit;s+=poleSpacing){
+  for(let s=Math.max(1570,Math.floor(near/poleSpacing)*poleSpacing);s<Math.min(limit,lakeApproach);s+=poleSpacing){
     if(s>=1880&&s<=1910)continue;
     const x=-edoSidewalkOuter(s,-1)-18;
     sprite('pole',s,x,560,8);
-    if(s+poleSpacing>=route.sampleCount||s===1870)continue;
+    if(s+poleSpacing>=lakeApproach||s===1870)continue;
     const endX=-edoSidewalkOuter(s+poleSpacing,-1)-18;
     for(let t=0;t<4;t++){
       const a=Math.max(near,s+poleSpacing*t/4),b=Math.min(limit,s+poleSpacing*(t+1)/4);

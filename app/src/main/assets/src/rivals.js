@@ -1,6 +1,6 @@
 // Opponent object layer: ordinary source NPC road following and continuous
 // target steering. Full police/network dispatch remains separate.
-import {RiderFall} from './rider-fall.js?v=city-feedback28';
+import {RiderFall} from './rider-fall.js?v=anim40';
 import {createBikeContactState} from './pc-object-contact.js?v=city-feedback28';
 import {PCCombat,sourceInitialWeapon} from './pc-combat.js?v=city-feedback28';
 import {commitBikeContact,recoverNpcRider} from './pc-contact-state.js?v=city-feedback28';
@@ -179,7 +179,7 @@ export class Rivals {
     return police;
   }
   tick(playerProgress,playerLateral,variant,{playerSpeed=0,playerRank=14,playerCharacter=0,playerFallState=0,playerRiderProgress=playerProgress,
-    playerRiderLateral=playerLateral,playerRiderSpeed=playerSpeed,playerRiderForwardSpeed=playerRiderSpeed,playerRiderRoadRoute=variant,finishProgress=Infinity,trafficBodies=[],raceOutcome=1,playerCombat=null,playerContact=null,sourceTick=null}={}) {
+    playerRiderLateral=playerLateral,playerRiderSpeed=playerSpeed,playerRiderForwardSpeed=playerRiderSpeed,playerRiderRoadRoute=variant,finishProgress=Infinity,trafficBodies=[],raceOutcome=1,playerCombat=null,playerContact=null,sourceTick=null,pursuit=null}={}) {
     this.installRoute(variant);
     const all=this.actors;
     const playerTargetProgress=playerFallState?playerRiderProgress:playerProgress;
@@ -194,7 +194,7 @@ export class Rivals {
       riderSpeed:playerFallState?playerRiderSpeed:playerSpeed});
     for(const item of all)item.rawSpeed=item.core.pc_race_raw_speed();
     const bodies=[player,...all,...trafficBodies];
-    this.duels?.update(all,player,variant,trafficBodies,{tick:sourceTick??this.duels.clock+1,finishProgress,raceOutcome});
+    if(!pursuit)this.duels?.update(all,player,variant,trafficBodies,{tick:sourceTick??this.duels.clock+1,finishProgress,raceOutcome});
     // Source police searches type8 riders. A fallen target must remain a
     // live object as it slides/runs independently of its motorcycle.
     const riderSample=Math.max(0,Math.min(playerRiderRoadRoute.sampleCount-1,playerTargetProgress>>8));
@@ -233,12 +233,18 @@ export class Rivals {
         rival.finished=true;rival.core.pc_race_set_finished(1);
       }
       const localPlayer=localBodies.find(body=>body.isPlayer);
-      this.duels?.prepare(rival,localPlayer);
+      if(!pursuit)this.duels?.prepare(rival,localPlayer);
       let decision=rival.finished?{targetProgress:rival.progress+0x3c0,
         targetLateral:rival.lateral,targetSpeed:0,mode:2}:
         rival.npc.step(rival,localBodies,actorRoute,{playerRank,raceOutcome,tick:sourceTick??rival.tick??0});
-      decision=this.duels?.goal(rival,localPlayer,actorRoute,decision)??decision;
+      decision=pursuit?pursuit.goal(rival,localPlayer,actorRoute,localBodies,decision):
+        this.duels?.goal(rival,localPlayer,actorRoute,decision)??decision;
       if(Number.isInteger(decision.setRawSpeed)){rival.core.pc_race_set_contact_speed(decision.setRawSpeed);sourceSpeed=decision.setRawSpeed;}
+      if(rival.pulledOver){
+        const i=(rival.progress>>8)*6,surface=actorRoute.surface;
+        const left=surface[i],right=surface[i+1];
+        decision.targetLateral=(rival.lateral<(left+right)*128?left+54:right-54)*256;
+      }
       rival.policeAttackInput=rival.isPolice?decision.attackInput:{};
       rival.npcAttackInput=rival.isPolice?{}:(decision.attackInput??{});
       if(decision.attackTarget)rival.attackTarget=decision.attackTarget;
@@ -249,7 +255,7 @@ export class Rivals {
       rival.core.pc_race_set_surface_load(m.pc_motion_surface_load());
       let speed,gripFall=0;
       if(!priorFall){
-        if(rival.finished)m.pc_motion_steer(0,sourceSpeed,1);
+        if(rival.finished&&!rival.pulledOver)m.pc_motion_steer(0,sourceSpeed,1);
         else m.pc_motion_npc_steer(decision.targetProgress,decision.targetLateral,sourceSpeed,1);
         const effect=m.pc_motion_grip(sourceSpeed,1,cls);
         gripFall=m.pc_motion_grip_fall_event();

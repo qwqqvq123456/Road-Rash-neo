@@ -63,7 +63,7 @@ export function roundNYCCorners(data){
   }
   data.cornerTransitions=transitions.map(({first,last,centre,radiusMetres,originalTurnDegrees})=>
     ({first,last,centre,radiusMetres,originalTurnDegrees}));
-  Object.assign(data.loop.practice,{'park-south':350,'cadman-turn':2377,'court-turn':2540,
+  Object.assign(data.loop.practice,{'park-south':350,'cadman-turn':2377,'court-turn':2540,'borough-hall':2566,
     'return-slope':data.loop.returnStart+740});
   return data;
 }

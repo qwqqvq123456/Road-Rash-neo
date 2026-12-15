@@ -1,5 +1,5 @@
 import {paintParkTower} from './nyc-park-towers.js?v=1.52';
-import {nycFacadeChoice} from './nyc-building-catalog.js?v=1.52';
+import {nycFacadeChoice} from './nyc-building-catalog.js?v=arch33';
 import {manhattanTowerArt} from './manhattan-tower-art.js?v=1.21';
 
 // Unphotographed faces get separate drawings fitted to their mapped frontage.

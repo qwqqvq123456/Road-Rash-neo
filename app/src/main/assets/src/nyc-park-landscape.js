@@ -61,6 +61,18 @@ export function parkLandscapeActors(data,kit){
     }
     if(n%9===2)add('potted-yew',s+.8,-1350);
   }
+  // Cadman Plaza West faces the memorial lawn. Preserve the opening
+  // on its cross axis and the break at Tillary Street.
+  for(let s=2412;s<2505;s+=3.35){
+    if(Math.abs(s-2452)<5||Math.abs(s-2489)<3.5)continue;
+    add(treeNames[Math.floor(s)%3],s,-955-noise(s)*140,s%2<1);
+    add(treeNames[Math.floor(s+1)%3],s+.94,-1840-noise(s+2)*680);
+  }
+  // Keep the steps and portico visible across the open Court Street plaza.
+  for(let s=2533;s<2576;s+=3.8){
+    add(treeNames[Math.floor(s)%3],s,-2430-noise(s)*570);
+    if(s<2560)add(treeNames[Math.floor(s+2)%3],s+.6,-1120-noise(s)*140,true);
+  }
   for(let s=data.loop.brooklyn[0]+3;s<data.bridges[1].firstSample-10;s+=7){
     for(const side of [0,1])for(const [from,to] of data.nativeDisplay.parkBands[s*2+side]??[]){
       const left=Math.max(930,from),right=Math.min(10500,to);
@@ -87,6 +99,29 @@ export function drawParkLandscape(scene,data,emit,grass,walk){
   if(!data?.parkApproach||!grass)return;
   const end=data.parkApproach.legs[1].end-5;
   const near=Math.max(51,Math.floor(scene.cameraProgress/256)),far=Math.min(end,near+70);
+  if(near>=2412-45&&near<2505){
+    for(let s=Math.max(2412,near);s<Math.min(2505,near+45);s++){
+      if(Math.abs(s-2489)<3)continue;
+      for(const [a,b,path] of [[655,773,true],[773,1480,false],[1480,1720,true],[1720,2980,false],[2980,6500,false]]){
+        const quad=[[s+1,-a],[s+1,-b],[s,-b],[s,-a]];
+        const pts=quad.map(([z,x])=>scene.architecture(z*256,x*256,20*256,data.routeSet.variants[0]));
+        const paved=path||Math.abs(s-2452)<1.6;
+        if(pts.every(Boolean))emit(pts,paved?[.89,.86,.82,1]:[.65,.89,.64,1],
+          paved?walk?.texture:grass.texture,quad.map(([z,x])=>[x/640,z/4]));
+      }
+    }
+  }
+  if(near>=2533-45&&near<2578){
+    for(let s=Math.max(2533,near);s<Math.min(2578,near+45);s++){
+      for(const [a,b] of [[742,2250],[2250,5300]]){
+        const quad=[[s+1,-a],[s+1,-b],[s,-b],[s,-a]];
+        const pts=quad.map(([z,x])=>scene.architecture(z*256,x*256,20*256,data.routeSet.variants[0]));
+        const lawn=a===2250&&s<2575&&s%12>1;
+        if(pts.every(Boolean))emit(pts,lawn?[.65,.87,.64,1]:[.96,.9,.82,1],
+          lawn?grass.texture:walk?.texture,quad.map(([z,x])=>[x/640,z/4]));
+      }
+    }
+  }
   if(near>=end){
     const bryant=data.bryantFrontage??=bryantFrontage(data);
     if(!bryant||near>bryant.last||near+52<bryant.first)return;

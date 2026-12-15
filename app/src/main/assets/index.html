@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>暴力摩托 · 网页版</title><link rel="stylesheet" href="/src/style.css?v=0.64"><link rel="stylesheet" href="/src/flow.css?v=2.01"><link rel="stylesheet" href="/src/tt27-display.css?v=1.64"><link rel="stylesheet" href="/src/nyc-loot.css?v=2.02"><link rel="stylesheet" href="/src/nyc-campaign.css?v=prep-music21"></head><body class="menu-active">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>暴力摩托 · 网页版</title><link rel="stylesheet" href="/src/style.css?v=0.64"><link rel="stylesheet" href="/src/flow.css?v=2.01"><link rel="stylesheet" href="/src/tt27-display.css?v=1.64"><link rel="stylesheet" href="/src/nyc-loot.css?v=2.02"><link rel="stylesheet" href="/src/nyc-campaign.css?v=rewards41"></head><body class="menu-active">
 <script>
   const initialMode=new URLSearchParams(location.search);
   if(initialMode.get('classic')!=='1'&&!initialMode.has('view'))document.body.classList.add('nyc-campaign');
@@ -143,6 +143,11 @@
 <span id="race-start-announcement" role="status" aria-live="assertive" aria-atomic="true"></span>
 <div class="nyc-race-info">
   <div id="manhattan-status" class="manhattan-status" hidden></div>
+  <aside id="pursuit-hud" hidden aria-label="警察追缉">
+    <div><b>交警追缉</b><strong id="pursuit-score"></strong><time id="pursuit-time"></time></div>
+    <span id="pursuit-guide"></span>
+    <label>目标体力<progress id="pursuit-health" max="1" value="0"></progress><span id="pursuit-hp"></span></label>
+  </aside>
   <aside id="loot-hud" aria-label="携带的手提包" hidden>
     <strong id="loot-weight"></strong><span id="loot-secured"></span>
     <div><button id="loot-cycle" type="button">B 换固定包</button><button id="loot-discard" type="button">G 丢最重包</button></div>
@@ -193,7 +198,7 @@ import {installGameLanguage} from '/src/pc-locale.js?v=2.01';
 installGameLanguage(document,()=>localStorage);
 const retry = document.getElementById('retry-startup');
 retry.onclick = () => location.reload();
-import('/src/main.js?v=sun32').catch(error => {
+import('/src/main.js?v=rewards41').catch(error => {
   document.getElementById('boot-message').textContent = '游戏启动失败：' + error.message;
   retry.hidden = false;
 });

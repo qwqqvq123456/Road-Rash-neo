@@ -1,8 +1,10 @@
+import {drawFuji,fujiReveal,lakeReflection} from './edo-fuji.js?v=fuji34';
 import {citySkyUV,streetLightMap,streetUV,riverPetals} from './city-daylight.js?v=sun32';
-import {shibuya} from './edo-shibuya.js?v=edo-street13';
-import {drawEdoStreet} from './edo-scenery.js?v=sun32';
+import {shibuya} from './edo-shibuya.js?v=patrol36';
+import {drawEdoStreet} from './edo-scenery.js?v=patrol36';
 import {edoLaneSegments,edoRoadSection} from './edo-road-profile.js?v=city-feedback28';
 import {drawSquareDetails} from './times-square-buildings.js?v=1.09';
+import {nycPlotDetails} from './nyc-plot-details.js?v=arch33';
 import {drawLoopGate} from './nyc-loop-course.js?v=1.62';
 import {drawSquareReference} from './times-square-look.js?v=1.46';
 import {drawReferenceFixture,squareReferenceLabels} from './times-square-furnishing.js?v=1.58';
@@ -19,10 +21,11 @@ import {isParkSkylineTower,parkSkylineVisible} from './nyc-park-towers.js?v=1.52
 import {cityCrossFacadeTiles,cityFacadeBoundaryPart} from './pc-city-wall.js?v=0.64';
 import {nativeBuildingWalls,projectNativeWall} from './pc-native-building.js?v=1.52';
 import {drawTimesStreet,timesStreetSigns} from './manhattan-streets.js?v=1.44';
-import {drawParkLandscape} from './nyc-park-landscape.js?v=sun32';
+import {drawParkLandscape} from './nyc-park-landscape.js?v=city35';
 import {browserRaceRaster} from './pc-race-resolution.js?v=0.79';
 import {riderFrameUV} from './pc-rider-art.js?v=0.66';
-import {modernRiderFrame} from './modern-riders.js?v=city-npc29';
+import {modernRiderFrame} from './modern-riders.js?v=anim40';
+import {patrolFallFrame} from './nyc-patrol-art.js?v=anim40';
 import {sourceHUDNeedles,sourceHUDNeedleQuad,sourceHUDMeterBlits} from './pc-hud-readings.js?v=edo-clock20';
 import {sourceViewportMaterialMip,sourceMaterialMipUvs} from './pc-material-mip.js?v=0.64';
 import {drawReturnStreetGround,returnParkTreeArt} from './nyc-return-streets.js?v=1.54';
@@ -126,7 +129,7 @@ export class Renderer {
         return mapping.xy+vec2(u,v)*mapping.zw;
       }
       ${billboardShader}
-      // Reflected sky and broken bands of sunlight on the two river materials.
+      // Reflected sky and broken bands of sunlight on river and lake surfaces.
       // Limit high-frequency glints to resolvable ripples at this distance.
       vec3 riverLight(vec3 water,vec2 uv,vec2 footprint){
         float across=abs(rasterPosition.x-sunX);
@@ -402,7 +405,7 @@ export class Renderer {
     const paletteRow=indexed?(scheme??0)+1:-motion;
     const terrainTriangle=Boolean(eyeDepths&&(!testDepth||texture===this.streetLight?.texture||texture===this.bridgeGroundTexture||this.perspectiveTextures?.has(texture)));
     const textureDetail=this.textureDetails.get(texture)??0;
-    const detail=this.riverTexture&&texture===this.riverTexture&&eyeDepths?-2:
+    const detail=eyeDepths&&(texture===this.riverTexture||texture===this.lakeTexture)?-2:
       terrainTriangle?-1:indexed||(this.displayQuality==='original'&&textureDetail<3)?0:textureDetail;
     // 0x450720/0x450080 construct one bilinear CCB map for the complete
     // quad. Affine UVs on two independent triangles produced the visible
@@ -447,6 +450,7 @@ export class Renderer {
     if(canvas.width!==bufferWidth||canvas.height!==bufferHeight){canvas.width=bufferWidth;canvas.height=bufferHeight;}
     this.daylight=assets.daySky&&!this.squareView?(track.edo?1:track.custom?.loop?-1:0):0;
     this.riverTexture=this.daylight&&(track.edo?assets.edoArt['river-current']?.texture:assets.nycBridgeMaterials?.water?.texture);
+    this.lakeTexture=this.daylight&&track.edo&&assets.edoArt['lake-ripples']?.texture;
     this.depthOrigin=0;
     this.bridgeGroundTexture=assets.nycBridgeMaterials?.['city-ground']?.texture;
     this.adSeconds=(state.tick??0)/60;
@@ -535,7 +539,7 @@ export class Renderer {
     }else if(track.edo){
       sky(assets.edoArt.sky.texture);
       const station=scene.cameraProgress/256;
-      const reveal=Math.max(0,Math.min(1,(station-1530)/130));
+      const reveal=fujiReveal(station);
       if(reveal<1){
         const roofs=assets.edoArt['urban-roofs'],headings=track.variant.skylineHeadings;
         const index=Math.max(0,Math.min(headings.length-2,Math.floor(station)));
@@ -553,12 +557,14 @@ export class Renderer {
         }
         flatGround=false;
       }
+      let fuji;
       if(reveal){
-        const width=w*1.27,height=width*assets.edoArt.fuji.height/assets.edoArt.fuji.width;
-        const x=-width*.065-w*.025*Math.cos((Math.min(station,1800)-1530)/64);
-        const bottom=h*.54;
         flatGround=true;
-        drawQuad([[x,bottom-height],[x+width,bottom-height],[x+width,bottom],[x,bottom]],[1,1,1,reveal],assets.edoArt.fuji.texture);
+        // Equal depth uses per-vertex UVs along the sloping ridge without
+        // writing to the road depth buffer or applying street fog to the sky.
+        fuji=drawFuji(station,skyUV,w,h,(points,tint,uv)=>{
+          drawQuad(points,tint,assets.edoArt.fuji.texture,false,0,uv,this.depthOrigin+32,0,false);
+        });
         flatGround=false;
       }
       drawEdoStreet(scene,track.variant,assets.edoArt,(pts,tint,texture,uv,layer)=>{
@@ -567,7 +573,12 @@ export class Renderer {
         flatGround=layer===-3||assets.edoArt.groundTextures.has(texture);
         worldDepth=Math.min(...pts.map(p=>p.depth))+layer*-2;
         worldOrder=layer;
-        drawQuad(pts.map(p=>[p.x,p.y]),tint,texture,false,0,uv??undefined,pts.map(p=>p.depth));
+        const corners=pts.map(p=>[p.x,p.y]);
+        drawQuad(corners,tint,texture,false,0,uv??undefined,pts.map(p=>p.depth));
+        if(fuji&&this.lakeTexture&&texture===this.lakeTexture&&!outsideView(corners)){
+          const reflection=lakeReflection(fuji,corners,(90+scene.skylineLift)*scene.sy,state.motionTick??state.tick??0);
+          drawQuad(corners,[.86,.95,1,.51],assets.edoArt.fuji.texture,false,0,reflection,this.depthOrigin+32,0,false);
+        }
       },state.motionTick??state.tick??0);
       flatGround=false;worldDepth=Infinity;worldOrder=0;
     }else sprite(assets.mountain,(w-backdropWidth)/2,0,backdropWidth,assets.mountain.height*horizonScale);
@@ -1465,12 +1476,27 @@ export class Renderer {
     });
     flatGround=false;
     const streetDepth=!nycBridgeAt(track.custom,scene.cameraProgress/256);
-    for(const building of visibleBuildings)if(building.detailFaces){
-      drawSquareDetails(scene,building,(points,color)=>{
+    const drawDetails=(details,alpha)=>{
+      if(alpha<=0)return;
+      drawSquareDetails(scene,details,(points,color)=>{
         const depths=points.map(p=>p.depth);
         worldDepth=Math.min(...depths)-256;worldOrder=30;
-        drawQuad(points.map(p=>[p.x,p.y]),opacity(color,buildingOpacity(building)),this.white,false,0,undefined,depths);
+        drawQuad(points.map(p=>[p.x,p.y]),opacity(color,alpha),this.white,false,0,undefined,depths);
       });
+    };
+    for(const building of visibleBuildings){
+      if(building.detailFaces){
+        drawDetails(building,buildingOpacity(building));
+        continue;
+      }
+      if(!streetDepth||!track.custom?.loop||!building.range||building.range[0]>=scene.cameraProgress+30*256)continue;
+      const details=nycPlotDetails(building);
+      if(!details)continue;
+      // Fade at the far end of the wall, inside the native 31-station window.
+      const distance=(details.end-scene.cameraProgress)/256,alpha=buildingOpacity(building);
+      for(const group of [details.roof,details.street]){
+        drawDetails(group,alpha*Math.min(1,(group.range-distance)/5));
+      }
     }
     let wallCount=0;
     const deckWalls=wall=>{
@@ -1644,7 +1670,7 @@ export class Renderer {
       groundHeight:rival.fall.fallState?(rival.riderGroundHeight??0):(rival.bikeGroundHeight??0),
       fallState:rival.fall.fallState,fall:rival.fall,action:rival.ridingAction,heading:rival.drawHeading??rival.motion.pc_motion_heading(),
       leanAngle:rival.motion.pc_motion_lean(),motion:rival.motion,combat:rival.combat,isPolice:rival.isPolice,patrol:rival.isPolice&&Boolean(track.edo||track.custom),
-      rawSpeed:rival.core.pc_race_raw_speed(),hasLoot:state.loot?.carriers.has(rival.index)}));
+      rawSpeed:rival.core.pc_race_raw_speed(),targeted:state.pursuit?.target!=null&&state.pursuit.target===rival.index,hasLoot:state.loot?.carriers.has(rival.index)}));
     // The detached rider and loose bike have independent descriptors and
     // world positions. Source 0x407a90 hides the bike during mounting.
     for(const rival of state.rivals??[])if((!rival.isPolice||track.custom||track.edo)&&rival.fall.fallState)
@@ -1676,12 +1702,12 @@ export class Renderer {
       const world=assets.nycImpacts?.world(pedestrian,true,motionTick)??reserveManhattanRaceLanes(manhattanPedestrianAt(pedestrian,motionTick),track.custom);
       actors.push({world,roadRoute:world.roadRoute,progress:world.progress,lateral:world.lateral,height:world.height,heading:world.heading,impact:assets.nycImpacts?.angle(pedestrian,motionTick)});
     }
-    actors.push({isPlayer:true,roadRoute:state.riderRoadRoute??state.roadRoute,progress:state.rawRiderProgress,lateral:state.rawRiderLateral,
+    actors.push({isPlayer:true,patrol:Boolean(state.pursuit),roadRoute:state.riderRoadRoute??state.roadRoute,progress:state.rawRiderProgress,lateral:state.rawRiderLateral,
       slot:state.riderSlot,flags:state.riderFlags??0,scheme:state.playerRemap??14,height:state.rawRiderHeight,
       groundHeight:state.fallState?(state.riderGroundHeight??0):(state.bikeGroundHeight??0),
       fallState:state.fallState,fall:assets.playerFall,action:state.riderAction,heading:state.riderHeading??state.heading,leanAngle:state.leanAngle,
       motion:assets.playerMotion,combat:assets.playerCombat,poseDescriptor:state.riderPoseDescriptor});
-    if(state.fallState)actors.push({isPlayer:true,looseBike:true,roadRoute:state.roadRoute,fall:assets.playerFall,progress:state.rawProgress,
+    if(state.fallState)actors.push({isPlayer:true,patrol:Boolean(state.pursuit),looseBike:true,roadRoute:state.roadRoute,fall:assets.playerFall,progress:state.rawProgress,
       lateral:state.rawLateral,height:state.rawBikeHeight??0,groundHeight:state.bikeGroundHeight??0,heading:state.heading,leanAngle:0,
       motion:assets.playerMotion,scheme:state.playerRemap??14});
     const visibleActors=actors.map(actor=>{
@@ -1763,10 +1789,11 @@ export class Renderer {
         if(actor.world?.plaza&&x+width>0&&x<w&&bottom>0&&y<h)plazaPeople++;
         continue;
       }
-      let residualLean=0;
+      let residualLean=0,policeFall=null;
       if(actor.looseBike||actor.fallState){
         const view=scene.viewAngles(actor.progress,actor.lateral,actor.heading,0,actor.looseBike?4:8,actor.roadRoute);
-        const cell=actor.looseBike?actor.fall?.bikePose(view):actor.fall?.pose(view);
+        if(actor.patrol)policeFall=patrolFallFrame(assets,actor,view.viewYaw);
+        const cell=policeFall??(actor.looseBike?actor.fall?.bikePose(view):actor.fall?.pose(view));
         if(!cell)continue;
         actor.slot=cell.slot;actor.flags=cell.flags;
       }else{
@@ -1776,13 +1803,13 @@ export class Renderer {
           actor.combat?.pose(view)??selectRidingCell(assets.actionData,actor.action,view);
         if(cell){actor.slot=cell.slot;actor.flags=cell.flags;residualLean=mountedResidualLean(cell,actor.heading);}
       }
-      const tuckAnchor=(track.custom||track.edo)&&assets.tt27TuckRear&&actor.isPlayer&&this.riderStyle==='tt27'&&actor.action===3&&actor.slot===252?
+      const tuckAnchor=(track.custom||track.edo)&&assets.tt27TuckRear&&actor.isPlayer&&!actor.patrol&&this.riderStyle==='tt27'&&actor.action===3&&actor.slot===252?
         assets.modernRiders?.tt27?.[3]?.anchor:null;
       const shadowSlot=tuckAnchor?3:actor.slot;
-      const shadowImage=assets.riderShadows?.[shadowSlot];
+      const shadowImage=(policeFall?assets.policeShadows:assets.riderShadows)?.[shadowSlot];
       if(shadowImage){
         const ground=actor.project(actor.progress,actor.lateral,actor.groundHeight??0,actor.flags,0x200,actor.roadRoute);
-        const shadow=riderShadowGeometry(assets.shadowManifest,shadowSlot,ground,actor.flags);
+        const shadow=riderShadowGeometry(assets.shadowManifest,shadowSlot,ground,actor.flags,policeFall?'cop':'rider');
         if(shadow&&!behindCrest(ground)){
           const depth=bridgeDepth||track.edo?surfaceDepth(ground,Math.max(...shadow.points.map(p=>p[1]))):
             streetBlend?ground.depth:null;
@@ -1792,11 +1819,11 @@ export class Renderer {
         }
       }
       const closeArt=Math.abs(actor.progress-state.rawProgress)<14*256;
-      const sprite=(tuckAnchor?assets.tt27TuckRear:null)??modernRiderFrame(assets,this.riderStyle,actor,closeArt)??
+      const sprite=policeFall??(tuckAnchor?assets.tt27TuckRear:null)??modernRiderFrame(assets,this.riderStyle,actor,closeArt)??
         assets.riderArtwork?.[this.riderTextureMode??'hd']?.[actor.slot]??assets.riders?.[actor.slot];
       const anchor=tuckAnchor??sprite?.anchor??assets.riderAnchors?.[actor.slot];
       if(!sprite||!anchor)continue;
-      if(actor.isPlayer&&canvas.dataset)Object.assign(canvas.dataset,{riderSlot:String(actor.slot),riderArtwork:tuckAnchor?'tt27-tuck-rear':'atlas',riderTextureHeight:String(sprite.height??anchor.height),riderWorldHeight:String(anchor.height)});
+      if(actor.isPlayer&&!actor.looseBike&&canvas.dataset)Object.assign(canvas.dataset,{riderSlot:String(actor.slot),riderArtwork:actor.patrol?'patrol':tuckAnchor?'tt27-tuck-rear':'atlas',riderTextureHeight:String(sprite.height??anchor.height),riderWorldHeight:String(anchor.height)});
       const point=actor.project(actor.progress,actor.lateral,actor.height,actor.flags,0x200,actor.roadRoute);
       if(!point)continue;
       const flip=Boolean(actor.flags&1)&&!sprite.handledMirror;
@@ -1832,6 +1859,13 @@ export class Renderer {
           flash(1.3,side?[.05,.47,1,alpha]:[1,.09,.13,alpha]);
           flash(.56,[.98,.98,1,alpha]);
         }
+      }
+      if(actor.targeted&&!actor.fallState&&spriteHeight>5){
+        const x=point.x,y=top-6,d=Math.max(8,Math.min(16,spriteWidth*.45));
+        const marker=(r,c)=>drawQuad([[x-r,y-r],[x+r,y-r],[x,y],[x,y]],c,undefined,false,0,undefined,point.depth-.7);
+        marker(d+2,[.12,.04,.07,alpha]);
+        const danger=state.pursuit.phase==='warning'||state.pursuit.phase==='counter';
+        marker(d,danger?[1,.63,.06,alpha]:state.pursuit.inRange?[.13,.9,1,alpha]:[1,.16,.17,alpha]);
       }
       if(actor.hasLoot&&!actor.fallState&&spriteHeight>10)
         lootMarker(point.x,top-5,Math.min(11,Math.max(4,spriteWidth*.24)),alpha,point.depth-.6);

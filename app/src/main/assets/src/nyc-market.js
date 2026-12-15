@@ -102,6 +102,7 @@ export function validProfile(p){
     (p.riderName===undefined||(typeof p.riderName==='string'&&normalizeRiderName(p.riderName)===p.riderName))&&
     Array.isArray(p.bags)&&p.bags.every(validBag)&&Array.isArray(p.stock)&&p.stock.every(validBag)&&
     Array.isArray(p.bikes)&&has(bikes,p.bike)&&p.bikes.includes(p.bike)&&p.owned&&p.equipment&&p.tools&&
+    (p.dailySponsor===undefined||(/^\d{4}-\d\d-\d\d$/.test(p.dailySponsor?.day)&&Number.isInteger(p.dailySponsor.count)&&p.dailySponsor.count>=0&&p.dailySponsor.count<=3))&&
     (p.lastRace==null||validRaceReceipt(p.lastRace))&&
     (p.completedRaces===undefined||(Number.isSafeInteger(p.completedRaces)&&p.completedRaces>=0))&&
     (p.lastRace?.adChoice===undefined||(p.completedRaces>0&&p.lastRace.result==='extracted'&&p.lastRace.prize>0&&

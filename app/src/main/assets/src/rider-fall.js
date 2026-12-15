@@ -17,6 +17,7 @@ export class RiderFall {
   reset() {
     this.detachedRoads?.release();this.roadRoute=null;
     this.fallState=0;this.event=0;this.action=2;this.queued=-1;
+    this.fallTicks=-1;this.landingTicks=-1;this.restTicks=-1;
     this.frame=0;this.deadline=-1;this.loops=0;
     this.riderProgress=0;this.riderLateral=0;this.riderSpeed=0;
     this.riderHeight=0;
@@ -69,6 +70,7 @@ export class RiderFall {
   }
   enter(event,progress,lateral) {
     if(this.fallState!==0)return false;
+    this.fallTicks=-1;this.landingTicks=-1;this.restTicks=-1;
     this.fallState=1;this.event=event;
     this.riderProgress=progress;this.riderLateral=lateral;
     this.queued=-1;
@@ -166,6 +168,18 @@ export class RiderFall {
       this.reset();return;
     }
     if(this.fallState===1)this.transitionWhileFalling();
+    // The cop's loose bike and rider have independent animation clocks.
+    // Keep the impact origin across changes of the ordinary rider descriptor.
+    this.fallTicks++;
+    if(this.action===33||this.action===35){
+      this.landingTicks=-1;this.restTicks=-1;
+    }else{
+      // A cop resolves Lan to FFl immediately. There is no Lan hold to
+      // suppress the low-speed check on the next 407f30 callback.
+      this.landingTicks++;
+      if(this.fallState===2||this.restTicks>=0||(this.landingTicks>0&&this.riderSpeed<0x9c4))
+        this.restTicks++;
+    }
     this.advanceAction(tick);
   }
   pose(view={}) {
